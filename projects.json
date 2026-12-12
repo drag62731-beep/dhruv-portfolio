@@ -1,0 +1,50 @@
+[
+  {
+    "id": "suryagrid-lead-qualifier",
+    "index": "01",
+    "category": "Technical Prototype",
+    "title": "SuryaGrid: 15/15 Verified AI Lead Qualifier Harness",
+    "short_title": "SuryaGrid AI Lead Qualifier",
+    "status": "15 / 15 Verified",
+    "status_tone": "success",
+    "summary": "A deterministic AI lead qualification harness that validates raw inquiry text, checks roof and bill readiness, enforces strict JSON output schemas, and routes qualified leads with zero silent failures.",
+    "workflow_problem": "Inbound solar inquiries arrive messy across WhatsApp and web forms: missing city, unparsed electricity bills, and inconsistent follow-up notes.",
+    "harness_solution": "Wrapped the model inside deterministic pre-checks, strict schema validation, fallback routing for incomplete leads, and a 15-case evaluation suite.",
+    "metrics": [
+      { "label": "Eval Suite", "value": "15 / 15" },
+      { "label": "Schema Integrity", "value": "100%" },
+      { "label": "Classification", "value": "Prototype" }
+    ],
+    "tech_pills": [
+      "Deterministic Guards",
+      "Schema Validation",
+      "15-Case Eval Harness",
+      "Human Handoff"
+    ],
+    "is_prototype": true
+  },
+  {
+    "id": "live-solar-owner-dashboard",
+    "index": "02",
+    "category": "Technical Prototype",
+    "title": "Live Solar Owner Dashboard: 0 Slop Audited",
+    "short_title": "Live Solar Owner Dashboard",
+    "status": "0 Slop Audited",
+    "status_tone": "info",
+    "summary": "A plain-stack operational dashboard for solar business owners to monitor qualified leads, daily pipeline status, and follow-up bottlenecks in one calm, tabular view.",
+    "workflow_problem": "Owners waste morning hours digging through chat threads and messy spreadsheets just to see which site surveys and quotes are actually moving.",
+    "harness_solution": "Built an editorial-grade interface in plain HTML, CSS, and vanilla JS with tabular numeric alignment, strict 375px mobile fit, and clean status filters.",
+    "metrics": [
+      { "label": "Slop Audit", "value": "0 Issues" },
+      { "label": "Mobile Floor", "value": "375 px" },
+      { "label": "Classification", "value": "Prototype" }
+    ],
+    "tech_pills": [
+      "Plain HTML/CSS/JS",
+      "Tabular Telemetry",
+      "Tokenized UI",
+      "375px Verified"
+    ],
+    "is_prototype": true
+  }
+]

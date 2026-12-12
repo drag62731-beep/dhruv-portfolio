@@ -1,0 +1,141 @@
+/* ==========================================================================
+   tokens.css — Single Source of Truth for Design Tokens
+   Theme: "4 PM Golden Sunlight + Black Pearl"
+   Rule: ZERO hardcoded #hex values are allowed anywhere outside this file.
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. COLORS — Backgrounds, Surfaces, Ink, Borders, Single Accent, Semantic
+     ------------------------------------------------------------------------ */
+  --bg-page: #F5EFE6;            /* 4 PM Sunlit Parchment */
+  --bg-surface: #FBF8F3;         /* Warm Linen */
+  --bg-surface-alt: #EFE6D8;     /* Subtle recessed linen well */
+  --bg-dark: #1B1917;            /* Black Pearl Charcoal */
+  --bg-dark-elevated: #282421;   /* Elevated Black Pearl for hover/nested contrast */
+
+  --ink-primary: #1B1917;        /* Black Pearl Charcoal */
+  --ink-muted: #5C554E;          /* Warm Slate */
+  --ink-on-dark: #FBF8F3;        /* Warm Linen text on dark surface */
+  --ink-on-dark-muted: #C9C0B4;  /* Soft Warm Stone text on dark surface */
+  --ink-on-accent: #FBF8F3;      /* High-contrast text on hover accent */
+
+  --border-hairline: #E2D8CA;    /* Warm Stone hairline */
+  --border-strong: #C5B7A5;      /* Stronger stone for outlines & focus borders */
+  --border-dark: #38332E;        /* Hairline divider inside Black Pearl blocks */
+
+  /* Single Brand Accent */
+  --accent-amber: #C86428;       /* 4 PM Amber */
+  --accent-amber-hover: #A94E18; /* Deep 4 PM Amber hover & accessible text accent */
+  --accent-amber-tint: #F4E6D8;  /* Warm amber soft tint for subtle active backgrounds */
+
+  /* Semantic Status Colors */
+  --color-success: #2F6F4E;
+  --color-success-bg: #E5EFE9;
+  --color-success-border: #B3D0BF;
+
+  --color-warning: #9A5B13;
+  --color-warning-bg: #F6ECDC;
+  --color-warning-border: #DEC297;
+
+  --color-danger: #B33A2B;
+  --color-danger-bg: #F7E5E3;
+  --color-danger-border: #DFB3AD;
+
+  --color-info: #2D5373;
+  --color-info-bg: #E6EEF4;
+  --color-info-border: #B4C8D8;
+
+  /* Architectural Grid & Stage Helpers */
+  --dot-grid-light: #D4C7B6;
+  --dot-grid-dark: #3E3934;
+  --grid-line-light: rgba(27, 25, 23, 0.06);
+  --grid-line-dark: rgba(251, 248, 243, 0.08);
+  --scrim-backdrop: rgba(27, 25, 23, 0.56);
+  --sticky-surface-bg: rgba(245, 239, 230, 0.94);
+
+  /* ------------------------------------------------------------------------
+     2. TYPOGRAPHY SCALE — 2 Fonts Max (Newsreader + Plus Jakarta Sans)
+     ------------------------------------------------------------------------ */
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --text-display: clamp(2.375rem, 1.5rem + 3.8vw, 4.5rem); /* 38px -> 72px */
+  --text-h1: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);         /* 32px -> 52px */
+  --text-h2: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);      /* 24px -> 36px */
+  --text-h3: clamp(1.1875rem, 1.08rem + 0.5vw, 1.5rem);    /* 19px -> 24px */
+  --text-body-lg: 1.125rem;                                /* 18px */
+  --text-body: 1rem;                                       /* 16px */
+  --text-small: 0.875rem;                                  /* 14px */
+  --text-label: 0.75rem;                                   /* 12px */
+
+  --leading-display: 1.04;
+  --leading-heading: 1.16;
+  --leading-subhead: 1.32;
+  --leading-body: 1.65;
+  --leading-compact: 1.4;
+
+  --tracking-display: -0.025em;
+  --tracking-heading: -0.015em;
+  --tracking-body: 0em;
+  --tracking-label: 0.08em;
+  --tracking-wide: 0.14em;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ------------------------------------------------------------------------
+     3. SPACING & CONCENTRIC RADII
+     ------------------------------------------------------------------------ */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+  --space-32: 8rem;     /* 128px */
+
+  --container-max: 1200px;
+  --container-narrow: 840px;
+  --gutter-mobile: 1.25rem;  /* 20px */
+  --gutter-desktop: 2.5rem;  /* 40px */
+  --tap-min: 44px;
+
+  /* Concentric Geometry: inner = outer - padding */
+  --radius-sharp: 2px;       /* Primary architectural Black Pearl buttons */
+  --radius-xs: 4px;          /* Inner badges inside padded 12px/16px frames */
+  --radius-inner: 8px;       /* Inner well inside 20px outer frame with 12px padding */
+  --radius-card: 16px;       /* Standard cards */
+  --radius-outer: 20px;      /* Outer showcase / stage frames */
+  --radius-pill: 9999px;     /* Nav pill CTA, MOTION toggle, status pills */
+
+  /* ------------------------------------------------------------------------
+     4. ELEVATION, Z-INDEX & MOTION VARIABLES (Phase 3 ready; static now)
+     ------------------------------------------------------------------------ */
+  --shadow-flat: none;
+  --shadow-card: 0 1px 2px rgba(27, 25, 23, 0.04), 0 8px 24px -12px rgba(27, 25, 23, 0.08);
+  --shadow-elevated: 0 12px 32px -12px rgba(27, 25, 23, 0.14);
+  --shadow-modal: 0 24px 64px -16px rgba(27, 25, 23, 0.28);
+  --focus-ring-shadow: 0 0 0 3px rgba(200, 100, 40, 0.35);
+
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-header: 40;
+  --z-drawer: 60;
+  --z-modal: 80;
+
+  --duration-instant: 0ms;
+  --duration-fast: 150ms;
+  --duration-base: 280ms;
+  --duration-slow: 520ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-linear: linear;
+}

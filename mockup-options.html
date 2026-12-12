@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" data-motion="off">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hero Layout Options (A / B / C) — Dhruv Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="mockup-options.css" />
+  </head>
+  <body>
+    <!-- Top Comparison Navigation -->
+    <header class="compare-header">
+      <div class="container compare-bar">
+        <a href="#option-a" class="compare-brand">
+          <span class="brand-mark" aria-hidden="true">D</span>
+          <span>Dhruv · Hero Layout Comparison (Static)</span>
+        </a>
+        <nav class="compare-nav" aria-label="Hero Option Anchors">
+          <a href="#option-a" class="compare-link">Option A</a>
+          <a href="#option-b" class="compare-link">Option B</a>
+          <a href="#option-c" class="compare-link">Option C</a>
+          <a href="design-system.html" class="compare-link compare-link--back">Design System</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- =================================================================
+           OPTION A: EDITORIAL SPLIT HERO
+           ================================================================= -->
+      <section id="option-a" class="option-band" aria-labelledby="heading-option-a">
+        <div class="container">
+          <div class="option-banner">
+            <h2 id="heading-option-a" class="option-banner-title">Option A — Editorial Split Hero</h2>
+            <span class="option-banner-tag">Left: Newsreader Headline + 2 CTAs · Right: Tall Dot-Structure Stage</span>
+          </div>
+
+          <div class="hero-a-grid">
+            <div class="hero-a-copy">
+              <span class="eyebrow">Dhruv · AI Systems &amp; Web Studio · Udaipur</span>
+              <h1 class="hero-a-title">
+                Workflow first, <em>technology</em> second.
+              </h1>
+              <p class="hero-lead">
+                An AI model is just the F1 engine; I engineer the car, safety hooks, and dashboard around it.
+                Verified AI workflow harnesses and high-craft websites built for real operations.
+              </p>
+              <div class="cta-row">
+                <a href="design-system.html#comp-form" class="btn btn-primary">
+                  <span>Start 4-Point Fit Check</span>
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="13 6 19 12 13 18" />
+                  </svg>
+                </a>
+                <a href="design-system.html#comp-cards" class="btn btn-secondary">
+                  See 3-Step Engagement
+                </a>
+              </div>
+              <p class="hero-footnote tabular-nums">
+                01 Build &amp; Integrate · 02 Train &amp; Automate · 03 Data-Driven Growth
+              </p>
+            </div>
+
+            <!-- Tall Framed 2D Dot-Structure Stage -->
+            <div class="stage-frame-light">
+              <div class="stage-well-light">
+                <div class="stage-meta-top tabular-nums">
+                  <span>Stage A · Tall Vertical Chassis</span>
+                  <span>Static 2D SVG</span>
+                </div>
+
+                <svg
+                  viewBox="0 0 360 400"
+                  role="img"
+                  aria-label="Vertical 2D geometric dot-structure diagram illustrating input guards, AI engine core, safety hooks, and owner dashboard"
+                >
+                  <!-- Tall background grid dots -->
+                  <circle cx="40" cy="40" r="2.5" class="svg-dot-light" />
+                  <circle cx="100" cy="40" r="2.5" class="svg-dot-light" />
+                  <circle cx="260" cy="40" r="2.5" class="svg-dot-light" />
+                  <circle cx="320" cy="40" r="2.5" class="svg-dot-light" />
+
+                  <circle cx="40" cy="120" r="2.5" class="svg-dot-light" />
+                  <circle cx="320" cy="120" r="2.5" class="svg-dot-light" />
+                  <circle cx="40" cy="200" r="2.5" class="svg-dot-light" />
+                  <circle cx="320" cy="200" r="2.5" class="svg-dot-light" />
+                  <circle cx="40" cy="280" r="2.5" class="svg-dot-light" />
+                  <circle cx="320" cy="280" r="2.5" class="svg-dot-light" />
+
+                  <circle cx="40" cy="360" r="2.5" class="svg-dot-light" />
+                  <circle cx="100" cy="360" r="2.5" class="svg-dot-light" />
+                  <circle cx="260" cy="360" r="2.5" class="svg-dot-light" />
+                  <circle cx="320" cy="360" r="2.5" class="svg-dot-light" />
+
+                  <!-- Vertical spine -->
+                  <line x1="180" y1="48" x2="180" y2="352" class="svg-stroke-hairline" stroke-width="1.5" stroke-dasharray="4 4" />
+
+                  <!-- Layer 1: Input Validation -->
+                  <rect x="70" y="54" width="220" height="58" rx="6" fill="none" class="svg-stroke-ink" stroke-width="1.25" />
+                  <circle cx="94" cy="83" r="5" class="svg-ink" />
+                  <text x="114" y="87" font-size="12" font-weight="600" class="svg-ink">01 · Input &amp; Schema Guard</text>
+
+                  <!-- Layer 2: F1 AI Engine -->
+                  <rect x="70" y="140" width="220" height="70" rx="6" fill="none" class="svg-stroke-accent" stroke-width="1.75" />
+                  <circle cx="94" cy="175" r="6" class="svg-accent" />
+                  <text x="114" y="172" font-size="12" font-weight="700" class="svg-ink">02 · AI Model (F1 Engine)</text>
+                  <text x="114" y="191" font-size="11" class="svg-ink-muted">Bounded inside harness rules</text>
+
+                  <!-- Layer 3: Safety Hooks -->
+                  <rect x="70" y="238" width="220" height="58" rx="6" fill="none" class="svg-stroke-ink" stroke-width="1.25" />
+                  <circle cx="94" cy="267" r="5" class="svg-accent" />
+                  <text x="114" y="271" font-size="12" font-weight="600" class="svg-ink">03 · Safety Hooks &amp; Handoff</text>
+
+                  <!-- Layer 4: Owner Dashboard Node -->
+                  <circle cx="180" cy="340" r="7" class="svg-ink" />
+                  <text x="180" y="368" text-anchor="middle" font-size="11" font-weight="600" class="svg-ink">04 · Owner Dashboard &amp; Ops Data</text>
+                </svg>
+
+                <div class="stage-meta-bottom tabular-nums">
+                  <span>SuryaGrid Eval: 15 / 15</span>
+                  <span>Udaipur, India</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           OPTION B: CENTERED MONUMENTAL EDITORIAL HERO
+           ================================================================= -->
+      <section id="option-b" class="option-band" aria-labelledby="heading-option-b">
+        <div class="container">
+          <div class="option-banner">
+            <h2 id="heading-option-b" class="option-banner-title">Option B — Centered Monumental Editorial Hero</h2>
+            <span class="option-banner-tag">Top Eyebrow + Huge Centered Display + Full-Width Stage + Proof Strip</span>
+          </div>
+
+          <div class="hero-b-wrap">
+            <header class="hero-b-header">
+              <span class="eyebrow">Dhruv · AI Systems &amp; Web Studio · Udaipur</span>
+              <h1 class="hero-b-title">
+                I engineer the car, safety hooks, and dashboard around the AI engine.
+              </h1>
+              <p class="hero-b-lead">
+                Workflow first, technology second. Verified AI harnesses and calm operational websites
+                that eliminate repetitive manual busywork without alienating your team.
+              </p>
+              <div class="cta-row cta-row--center">
+                <a href="design-system.html#comp-form" class="btn btn-primary">
+                  <span>Start Workflow Fit Check</span>
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="13 6 19 12 13 18" />
+                  </svg>
+                </a>
+                <a href="https://wa.me/919166124064" class="btn btn-secondary tabular-nums">
+                  WhatsApp +91 9166124064
+                </a>
+              </div>
+            </header>
+
+            <!-- Full-Width Framed Dot-Structure Stage -->
+            <div class="stage-frame-light">
+              <div class="stage-well-light">
+                <div class="stage-meta-top tabular-nums">
+                  <span>Stage B · Full-Width F1 Harness Blueprint</span>
+                  <span>Static 2D SVG Vector Stage</span>
+                </div>
+
+                <svg
+                  viewBox="0 0 960 220"
+                  role="img"
+                  aria-label="Horizontal 2D dot-structure pipeline diagram connecting Build & Integrate, Train & Automate, and Data-Driven Growth"
+                >
+                  <!-- Ambient coordinate dots -->
+                  <circle cx="80" cy="40" r="2.5" class="svg-dot-light" />
+                  <circle cx="240" cy="40" r="2.5" class="svg-dot-light" />
+                  <circle cx="480" cy="40" r="2.5" class="svg-dot-light" />
+                  <circle cx="720" cy="40" r="2.5" class="svg-dot-light" />
+                  <circle cx="880" cy="40" r="2.5" class="svg-dot-light" />
+
+                  <circle cx="80" cy="180" r="2.5" class="svg-dot-light" />
+                  <circle cx="240" cy="180" r="2.5" class="svg-dot-light" />
+                  <circle cx="480" cy="180" r="2.5" class="svg-dot-light" />
+                  <circle cx="720" cy="180" r="2.5" class="svg-dot-light" />
+                  <circle cx="880" cy="180" r="2.5" class="svg-dot-light" />
+
+                  <!-- Connecting Spine Segments (stop cleanly at node edges) -->
+                  <line x1="240" y1="110" x2="370" y2="110" class="svg-stroke-ink" stroke-width="1.5" />
+                  <line x1="590" y1="110" x2="720" y2="110" class="svg-stroke-ink" stroke-width="1.5" />
+
+                  <!-- Node 1 -->
+                  <rect x="60" y="72" width="180" height="76" rx="6" fill="none" class="svg-stroke-ink" stroke-width="1.25" />
+                  <circle cx="150" cy="110" r="4" class="svg-ink" />
+                  <text x="150" y="96" text-anchor="middle" font-size="11" font-weight="700" class="svg-ink">01 · BUILD &amp; INTEGRATE</text>
+                  <text x="150" y="134" text-anchor="middle" font-size="10" class="svg-ink-muted">Website + AI Harness</text>
+
+                  <!-- Node 2 (Amber Highlight: F1 Safety Chassis) -->
+                  <rect x="370" y="64" width="220" height="92" rx="6" fill="none" class="svg-stroke-accent" stroke-width="1.75" />
+                  <circle cx="480" cy="110" r="6" class="svg-accent" />
+                  <text x="480" y="92" text-anchor="middle" font-size="11" font-weight="700" class="svg-ink">02 · TRAIN &amp; AUTOMATE</text>
+                  <text x="480" y="138" text-anchor="middle" font-size="10" class="svg-ink-muted">Remove Busywork, Keep Team</text>
+
+                  <!-- Node 3 -->
+                  <rect x="720" y="72" width="180" height="76" rx="6" fill="none" class="svg-stroke-ink" stroke-width="1.25" />
+                  <circle cx="810" cy="110" r="4" class="svg-accent" />
+                  <text x="810" y="96" text-anchor="middle" font-size="11" font-weight="700" class="svg-ink">03 · DATA GROWTH</text>
+                  <text x="810" y="134" text-anchor="middle" font-size="10" class="svg-ink-muted">Spot Hidden Ops Leaks</text>
+                </svg>
+
+                <!-- Integrated Proof Numbers Strip -->
+                <div class="proof-strip tabular-nums">
+                  <div class="proof-cell">
+                    <span class="proof-value">01–03</span>
+                    <span class="proof-label">Structured Rollout</span>
+                  </div>
+                  <div class="proof-cell">
+                    <span class="proof-value">15 / 15</span>
+                    <span class="proof-label">Prototype Eval Pass</span>
+                  </div>
+                  <div class="proof-cell">
+                    <span class="proof-value">0 Slop</span>
+                    <span class="proof-label">Audited Interface Craft</span>
+                  </div>
+                  <div class="proof-cell">
+                    <span class="proof-value">4-Point</span>
+                    <span class="proof-label">Workflow Fit Check</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           OPTION C: ASYMMETRIC STUDIO HERO (BLACK PEARL STAGE CONTRAST)
+           ================================================================= -->
+      <section id="option-c" class="option-band" aria-labelledby="heading-option-c">
+        <div class="container">
+          <div class="option-banner">
+            <h2 id="heading-option-c" class="option-banner-title">Option C — Asymmetric Studio Hero</h2>
+            <span class="option-banner-tag">Top-Left Display · Bottom-Left Bio + CTAs · Right Floating Black Pearl Stage</span>
+          </div>
+
+          <div class="hero-c-grid">
+            <!-- Top-Left: Eyebrow + Big Display Type -->
+            <div class="hero-c-top-left">
+              <span class="eyebrow">Dhruv · Solo AI Systems &amp; Web Studio</span>
+              <h1 class="hero-c-title">
+                Workflow first, technology second.
+              </h1>
+            </div>
+
+            <!-- Bottom-Left: Bio + F1 Analogy + CTAs -->
+            <div class="hero-c-bottom-left">
+              <p class="hero-c-bio">
+                Based in Udaipur, Rajasthan — I build verified AI workflow harnesses and high-craft websites.
+                An AI model is just the F1 engine; I engineer the car, safety hooks, and dashboard around it so your team moves faster without friction.
+              </p>
+              <div class="cta-row">
+                <a href="design-system.html#comp-form" class="btn btn-primary">
+                  <span>Run 4-Point Fit Check</span>
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="13 6 19 12 13 18" />
+                  </svg>
+                </a>
+                <a href="mailto:bha201542@gmail.com" class="btn btn-ghost">
+                  <span>bha201542@gmail.com</span>
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="13 6 19 12 13 18" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right: Floating Dark Black Pearl Dot-Stage Frame -->
+            <div class="hero-c-right-stage">
+              <div class="stage-frame-dark">
+                <div class="stage-well-dark">
+                  <div class="stage-dark-top tabular-nums">
+                    <span>Black Pearl Chassis · 03</span>
+                    <span class="stage-dark-pill">
+                      <span class="stage-dark-dot" aria-hidden="true"></span>
+                      <span>Motion Ready (OFF)</span>
+                    </span>
+                  </div>
+
+                  <svg
+                    viewBox="0 0 380 310"
+                    role="img"
+                    aria-label="Dark Black Pearl 2D dot-structure diagram highlighting verified safety hooks around a central AI model"
+                  >
+                    <!-- Architectural Grid Dots on Dark Surface -->
+                    <circle cx="40" cy="36" r="2.5" class="svg-dot-dark" />
+                    <circle cx="110" cy="36" r="2.5" class="svg-dot-dark" />
+                    <circle cx="190" cy="36" r="2.5" class="svg-dot-dark" />
+                    <circle cx="270" cy="36" r="2.5" class="svg-dot-dark" />
+                    <circle cx="340" cy="36" r="2.5" class="svg-dot-dark" />
+
+                    <circle cx="40" cy="110" r="2.5" class="svg-dot-dark" />
+                    <circle cx="340" cy="110" r="2.5" class="svg-dot-dark" />
+
+                    <circle cx="40" cy="190" r="2.5" class="svg-dot-dark" />
+                    <circle cx="340" cy="190" r="2.5" class="svg-dot-dark" />
+
+                    <circle cx="40" cy="264" r="2.5" class="svg-dot-dark" />
+                    <circle cx="110" cy="264" r="2.5" class="svg-dot-dark" />
+                    <circle cx="190" cy="264" r="2.5" class="svg-dot-dark" />
+                    <circle cx="270" cy="264" r="2.5" class="svg-dot-dark" />
+                    <circle cx="340" cy="264" r="2.5" class="svg-dot-dark" />
+
+                    <!-- Outer Chassis Ring -->
+                    <rect x="64" y="64" width="252" height="172" rx="10" fill="none" class="svg-stroke-hairline-dark" stroke-width="1.25" />
+                    <!-- Inner Engine Housing -->
+                    <rect x="116" y="102" width="148" height="96" rx="6" fill="none" class="svg-stroke-accent" stroke-width="1.75" />
+
+                    <!-- Safety Hook Crosshairs -->
+                    <line x1="190" y1="46" x2="190" y2="102" class="svg-stroke-light" stroke-width="1.25" stroke-dasharray="3 3" />
+                    <line x1="190" y1="198" x2="190" y2="254" class="svg-stroke-light" stroke-width="1.25" stroke-dasharray="3 3" />
+                    <line x1="36" y1="150" x2="116" y2="150" class="svg-stroke-light" stroke-width="1.25" />
+                    <line x1="264" y1="150" x2="344" y2="150" class="svg-stroke-light" stroke-width="1.25" />
+
+                    <!-- Corner & Core Nodes -->
+                    <circle cx="64" cy="64" r="4" class="svg-ink-on-dark" />
+                    <circle cx="316" cy="64" r="4" class="svg-ink-on-dark" />
+                    <circle cx="64" cy="236" r="4" class="svg-ink-on-dark" />
+                    <circle cx="316" cy="236" r="4" class="svg-ink-on-dark" />
+
+                    <circle cx="116" cy="150" r="5" class="svg-accent" />
+                    <circle cx="190" cy="150" r="8" class="svg-accent" />
+                    <circle cx="264" cy="150" r="5" class="svg-accent" />
+
+                    <!-- Clean Dark Stage Typography -->
+                    <text x="190" y="132" text-anchor="middle" font-size="11" font-weight="600" class="svg-ink-on-dark">F1 ENGINE CORE</text>
+                    <text x="190" y="182" text-anchor="middle" font-size="10" class="svg-ink-on-dark-muted">SAFETY HOOKS + HARNESS</text>
+                  </svg>
+
+                  <div class="stage-dark-bottom tabular-nums">
+                    <span>4-Point Workflow Fit</span>
+                    <span>SuryaGrid 15/15 · 0 Slop</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

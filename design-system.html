@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="en" data-motion="off">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Design System — Dhruv (AI Systems &amp; Web Studio)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="design-system.css" />
+  </head>
+  <body>
+    <!-- ===================================================================
+         LIVE STICKY TOP NAVBAR (Component 01 Live Instance)
+         =================================================================== -->
+    <header class="site-header">
+      <div class="container navbar-inner">
+        <a href="#top" class="brand-link">
+          <span class="brand-mark" aria-hidden="true">D</span>
+          <span class="brand-text">
+            <span class="brand-name">Dhruv</span>
+            <span class="brand-sub">AI Systems &amp; Web Studio</span>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Design System Navigation">
+          <a href="#tokens" class="nav-link">4 Token Groups</a>
+          <a href="#components" class="nav-link">10 Components</a>
+          <a href="mockup-options.html" class="nav-link">Hero Options A/B/C</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="#comp-form" class="btn btn-pill nav-desktop-cta">Workflow Fit Check</a>
+          <button
+            type="button"
+            class="menu-toggle-btn"
+            id="nav-menu-toggle"
+            aria-expanded="false"
+            aria-controls="site-mobile-drawer"
+            aria-label="Toggle navigation menu"
+          >
+            <svg id="nav-icon-open" class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <line x1="4" y1="9" x2="20" y2="9" />
+              <line x1="4" y1="15" x2="20" y2="15" />
+            </svg>
+            <svg id="nav-icon-close" class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" hidden>
+              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="18" y1="6" x2="6" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="site-mobile-drawer" class="mobile-drawer" hidden>
+        <div class="container stack-sm">
+          <nav aria-label="Mobile Navigation" class="mobile-drawer-list">
+            <a href="#tokens" class="mobile-drawer-link">4 Token Groups</a>
+            <a href="#components" class="mobile-drawer-link">10 UI Components</a>
+            <a href="mockup-options.html" class="mobile-drawer-link">Hero Options (A / B / C)</a>
+            <a href="#comp-form" class="mobile-drawer-link">Workflow Fit Check</a>
+          </nav>
+          <a href="#comp-form" class="btn btn-primary">
+            <span>Start Workflow Fit Check</span>
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="13 6 19 12 13 18" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Intro Header -->
+      <section class="ds-intro">
+        <div class="container ds-intro-grid">
+          <div class="stack-sm">
+            <span class="eyebrow">4 PM Golden Sunlight + Black Pearl</span>
+            <h1 class="ds-hero-title">Design Tokens &amp; Static UI System</h1>
+            <p class="ds-hero-lead">
+              Single-page component reference for Dhruv (AI Systems &amp; Web Studio, Udaipur).
+              Strict plain HTML, CSS, and vanilla JavaScript — zero hardcoded hex values outside
+              <code class="token-code">tokens.css</code>, zero nested cards, and zero animations in Phase 1.
+            </p>
+            <div class="cluster">
+              <a href="mockup-options.html" class="btn btn-primary">
+                <span>Compare Hero Options A / B / C</span>
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="13 6 19 12 13 18" />
+                </svg>
+              </a>
+              <a href="#components" class="btn btn-secondary">Inspect 10 UI Components</a>
+            </div>
+          </div>
+
+          <aside class="ds-meta-box" aria-label="System Specifications">
+            <div class="ds-meta-row">
+              <span class="ds-meta-label">Architecture</span>
+              <span class="ds-meta-val">Plain HTML / CSS / Vanilla JS</span>
+            </div>
+            <div class="ds-meta-row">
+              <span class="ds-meta-label">Fonts (2 Max)</span>
+              <span class="ds-meta-val">Newsreader + Plus Jakarta Sans</span>
+            </div>
+            <div class="ds-meta-row">
+              <span class="ds-meta-label">Tap Floor &amp; Mobile Guard</span>
+              <span class="ds-meta-val tabular-nums">&gt;= 44px · 375px Zero Overflow</span>
+            </div>
+            <div class="ds-meta-row">
+              <span class="ds-meta-label">Motion Status</span>
+              <span class="ds-meta-val">OFF (Static Layout First)</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           PART 1: ALL 4 TOKEN GROUPS
+           =================================================================== -->
+      <section id="tokens" class="section">
+        <div class="container stack-lg">
+          <header class="section-header">
+            <span class="eyebrow">Part 01 · tokens.css</span>
+            <h2 class="section-title">All Four Design Token Groups</h2>
+            <p class="section-desc">
+              Every background, surface, border, typography scale, concentric radius, and elevation layer
+              lives in <code class="token-code">tokens.css</code>.
+            </p>
+          </header>
+
+          <!-- Token Group 1: Colors -->
+          <div class="token-group">
+            <h3 class="token-group-title">01. Color Palette — 4 PM Golden Sunlight + Black Pearl</h3>
+            <p class="token-group-sub">
+              Warm sunlit parchment canvas, crisp warm linen surfaces, high-contrast charcoal ink, and one unified 4 PM Amber brand accent.
+            </p>
+            <div class="grid-4">
+              <article class="swatch-card">
+                <div class="swatch-chip swatch--bg-page"></div>
+                <div class="swatch-meta">
+                  <span class="swatch-name">4 PM Sunlit Parchment</span>
+                  <code class="token-code">--bg-page · #F5EFE6</code>
+                </div>
+              </article>
+
+              <article class="swatch-card">
+                <div class="swatch-chip swatch--bg-surface"></div>
+                <div class="swatch-meta">
+                  <span class="swatch-name">Warm Linen Surface</span>
+                  <code class="token-code">--bg-surface · #FBF8F3</code>
+                </div>
+              </article>
+
+              <article class="swatch-card">
+                <div class="swatch-chip swatch--bg-surface-alt"></div>
+                <div class="swatch-meta">
+                  <span class="swatch-name">Recessed Linen Well</span>
+                  <code class="token-code">--bg-surface-alt · #EFE6D8</code>
+                </div>
+              </article>
+
+              <article class="swatch-card">
+                <div class="swatch-chip swatch--bg-dark"></div>
+                <div class="swatch-meta">
+                  <span class="swatch-name">Black Pearl Charcoal</span>
+                  <code class="token-code">--ink-primary / --bg-dark · #1B1917</code>
+                </div>
+              </article>
+
+              <article class="swatch-card">
+                <div class="swatch-chip swatch--ink-muted"></div>
+                <div class="swatch-meta">
+                  <span class="swatch-name">Warm Slate Muted Ink</span>
+                  <code class="token-code">--ink-muted · #5C554E</code>
+                </div>
+              </article>
+
+              <article class="swatch-card">
+                <div class="swatch-chip swatch--border-hairline"></div>
+                <div class="swatch-meta">
+                  <span class="swatch-name">Warm Stone Hairline</span>
+                  <code class="token-code">--border-hairline · #E2D8CA</code>
+                </div>
+              </article>
+
+              <article class="swatch-card">
+                <div class="swatch-chip swatch--accent-amber"></div>
+                <div class="swatch-meta">
+                  <span class="swatch-name">4 PM Amber (Single Accent)</span>
+                  <code class="token-code">--accent-amber · #C86428</code>
+                </div>
+              </article>
+
+              <article class="swatch-card">
+                <div class="swatch-chip swatch--accent-hover"></div>
+                <div class="swatch-meta">
+                  <span class="swatch-name">4 PM Amber Hover / Text</span>
+                  <code class="token-code">--accent-amber-hover · #A94E18</code>
+                </div>
+              </article>
+
+              <article class="swatch-card">
+                <div class="swatch-chip swatch--success"></div>
+                <div class="swatch-meta">
+                  <span class="swatch-name">Semantic Success</span>
+                  <code class="token-code">--color-success · #2F6F4E</code>
+                </div>
+              </article>
+
+              <article class="swatch-card">
+                <div class="swatch-chip swatch--warning"></div>
+                <div class="swatch-meta">
+                  <span class="swatch-name">Semantic Warning</span>
+                  <code class="token-code">--color-warning · #9A5B13</code>
+                </div>
+              </article>
+
+              <article class="swatch-card">
+                <div class="swatch-chip swatch--danger"></div>
+                <div class="swatch-meta">
+                  <span class="swatch-name">Semantic Danger</span>
+                  <code class="token-code">--color-danger · #B33A2B</code>
+                </div>
+              </article>
+
+              <article class="swatch-card">
+                <div class="swatch-chip swatch--info"></div>
+                <div class="swatch-meta">
+                  <span class="swatch-name">Semantic Info</span>
+                  <code class="token-code">--color-info · #2D5373</code>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Token Group 2: Typography Scale -->
+          <div class="token-group">
+            <h3 class="token-group-title">02. Typography Scale — Newsreader + Plus Jakarta Sans</h3>
+            <p class="token-group-sub">
+              Loaded with <code class="token-code">display=swap</code>. Tabular figures enforced on all operational numbers.
+            </p>
+            <div class="type-list">
+              <div class="type-row">
+                <div class="type-meta">
+                  <span class="swatch-name">Display</span>
+                  <code class="token-code">--text-display · lh 1.04 · ls -0.025em</code>
+                </div>
+                <p class="specimen-display">Workflow first, tech second.</p>
+              </div>
+              <div class="type-row">
+                <div class="type-meta">
+                  <span class="swatch-name">Heading 1</span>
+                  <code class="token-code">--text-h1 · lh 1.16 · ls -0.015em</code>
+                </div>
+                <p class="specimen-h1">Verified AI harnesses around the engine.</p>
+              </div>
+              <div class="type-row">
+                <div class="type-meta">
+                  <span class="swatch-name">Heading 2</span>
+                  <code class="token-code">--text-h2 · lh 1.16 · Newsreader</code>
+                </div>
+                <p class="specimen-h2">Three steps from integration to data clarity.</p>
+              </div>
+              <div class="type-row">
+                <div class="type-meta">
+                  <span class="swatch-name">Heading 3</span>
+                  <code class="token-code">--text-h3 · lh 1.32 · Newsreader</code>
+                </div>
+                <p class="specimen-h3">SuryaGrid — 15/15 Verified Lead Qualifier</p>
+              </div>
+              <div class="type-row">
+                <div class="type-meta">
+                  <span class="swatch-name">Body &amp; Lead</span>
+                  <code class="token-code">--text-body (16px) / --text-body-lg (18px) · lh 1.65</code>
+                </div>
+                <div class="stack-sm">
+                  <p class="specimen-body-lg">
+                    An AI model is just the F1 engine; I engineer the car, safety hooks, and dashboard around it.
+                  </p>
+                  <p class="specimen-body">
+                    Built for founders and operating teams in Udaipur and beyond who want tools staff actually trust.
+                  </p>
+                </div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta">
+                  <span class="swatch-name">Small &amp; Label</span>
+                  <code class="token-code">--text-small (14px) / --text-label (12px · ls 0.14em)</code>
+                </div>
+                <div class="stack-sm">
+                  <p class="specimen-small">Secondary operational notes, hints, and card captions stay crisp in Warm Slate.</p>
+                  <p class="specimen-label">01 · TECHNICAL PROTOTYPE · UDAIPUR, IN</p>
+                </div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta">
+                  <span class="swatch-name">Tabular Numbers</span>
+                  <code class="token-code">font-variant-numeric: tabular-nums</code>
+                </div>
+                <div class="tabular-demo-bar tabular-nums">
+                  <span>01</span>
+                  <span>02</span>
+                  <span>03</span>
+                  <span>15 / 15</span>
+                  <span>375 px</span>
+                  <span>+91 9166124064</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Token Group 3: Spacing & Concentric Radii -->
+          <div class="token-group">
+            <h3 class="token-group-title">03. Spacing Scale (4px–128px) &amp; Concentric Radii</h3>
+            <p class="token-group-sub">
+              Max container width <code class="token-code">1200px</code>. Outer frames follow <code class="token-code">inner = outer - padding</code> so corners align cleanly.
+            </p>
+            <div class="grid-2">
+              <div class="spacing-list">
+                <div class="spacing-row tabular-nums">
+                  <code class="token-code">--space-1</code>
+                  <span>4 px</span>
+                  <div class="spacing-bar sp-4"></div>
+                </div>
+                <div class="spacing-row tabular-nums">
+                  <code class="token-code">--space-2</code>
+                  <span>8 px</span>
+                  <div class="spacing-bar sp-8"></div>
+                </div>
+                <div class="spacing-row tabular-nums">
+                  <code class="token-code">--space-3</code>
+                  <span>12 px</span>
+                  <div class="spacing-bar sp-12"></div>
+                </div>
+                <div class="spacing-row tabular-nums">
+                  <code class="token-code">--space-4</code>
+                  <span>16 px</span>
+                  <div class="spacing-bar sp-16"></div>
+                </div>
+                <div class="spacing-row tabular-nums">
+                  <code class="token-code">--space-6</code>
+                  <span>24 px</span>
+                  <div class="spacing-bar sp-24"></div>
+                </div>
+                <div class="spacing-row tabular-nums">
+                  <code class="token-code">--space-8</code>
+                  <span>32 px</span>
+                  <div class="spacing-bar sp-32"></div>
+                </div>
+                <div class="spacing-row tabular-nums">
+                  <code class="token-code">--space-12</code>
+                  <span>48 px</span>
+                  <div class="spacing-bar sp-48"></div>
+                </div>
+                <div class="spacing-row tabular-nums">
+                  <code class="token-code">--space-16</code>
+                  <span>64 px</span>
+                  <div class="spacing-bar sp-64"></div>
+                </div>
+                <div class="spacing-row tabular-nums">
+                  <code class="token-code">--space-24</code>
+                  <span>96 px</span>
+                  <div class="spacing-bar sp-96"></div>
+                </div>
+                <div class="spacing-row tabular-nums">
+                  <code class="token-code">--space-32</code>
+                  <span>128 px</span>
+                  <div class="spacing-bar sp-128"></div>
+                </div>
+              </div>
+
+              <div class="stack-md">
+                <div class="concentric-demo">
+                  <div class="concentric-inner">
+                    <strong class="swatch-name">Concentric Formula: 20px outer − 12px pad = 8px inner</strong>
+                    <code class="token-code">--radius-outer: 20px / --space-3: 12px / --radius-inner: 8px</code>
+                    <p class="card-muted">
+                      Visual preview of stage/frame geometry. Cards themselves stay strictly single-level (no cards inside cards).
+                    </p>
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div class="radius-chip rad-sharp">
+                    <span class="swatch-name">Sharp CTA</span>
+                    <code class="token-code">--radius-sharp · 2px</code>
+                  </div>
+                  <div class="radius-chip rad-inner">
+                    <span class="swatch-name">Inner Control</span>
+                    <code class="token-code">--radius-inner · 8px</code>
+                  </div>
+                  <div class="radius-chip rad-card">
+                    <span class="swatch-name">Card Surface</span>
+                    <code class="token-code">--radius-card · 16px</code>
+                  </div>
+                  <div class="radius-chip rad-pill">
+                    <span class="swatch-name">Pill Switch / CTA</span>
+                    <code class="token-code">--radius-pill · 9999px</code>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Token Group 4: Elevation & Motion Variables -->
+          <div class="token-group">
+            <h3 class="token-group-title">04. Elevation, Z-Index &amp; Motion Variables</h3>
+            <p class="token-group-sub">
+              Flat-first paper hierarchy with reserved Phase 3 timing curves (currently inactive in Static Layout First mode).
+            </p>
+            <div class="stack-md">
+              <div class="grid-4">
+                <div class="elevation-card elev-flat">
+                  <span class="swatch-name">Flat</span>
+                  <code class="token-code">--shadow-flat</code>
+                  <span class="card-muted">Default hairline layout blocks.</span>
+                </div>
+                <div class="elevation-card elev-card">
+                  <span class="swatch-name">Card</span>
+                  <code class="token-code">--shadow-card</code>
+                  <span class="card-muted">Subtle lift for cards on parchment.</span>
+                </div>
+                <div class="elevation-card elev-elevated">
+                  <span class="swatch-name">Elevated</span>
+                  <code class="token-code">--shadow-elevated</code>
+                  <span class="card-muted">Sticky bars &amp; floating dot-stages.</span>
+                </div>
+                <div class="elevation-card elev-modal">
+                  <span class="swatch-name">Modal / Drawer</span>
+                  <code class="token-code">--shadow-modal</code>
+                  <span class="card-muted">Project inspection overlay depth.</span>
+                </div>
+              </div>
+
+              <div class="token-table-wrap">
+                <table class="token-table tabular-nums">
+                  <thead>
+                    <tr>
+                      <th>Token</th>
+                      <th>Value</th>
+                      <th>Layer / Phase 3 Role</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code class="token-code">--z-base / --z-sticky / --z-header</code></td>
+                      <td>1 / 20 / 40</td>
+                      <td>Base document flow, sticky section cues, persistent top bar</td>
+                    </tr>
+                    <tr>
+                      <td><code class="token-code">--z-drawer / --z-modal</code></td>
+                      <td>60 / 80</td>
+                      <td>Mobile menu drawer and Project Detail inspection dialog</td>
+                    </tr>
+                    <tr>
+                      <td><code class="token-code">--duration-fast / --duration-base / --duration-slow</code></td>
+                      <td>150ms / 280ms / 520ms</td>
+                      <td>Reserved for Phase 3 GSAP &amp; micro-state transitions (inactive now)</td>
+                    </tr>
+                    <tr>
+                      <td><code class="token-code">--ease-standard</code></td>
+                      <td>cubic-bezier(0.22, 1, 0.36, 1)</td>
+                      <td>Decelerated editorial curve governed by <code class="token-code">gsap.matchMedia()</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           PART 2: ALL 10 UI COMPONENTS
+           =================================================================== -->
+      <section id="components" class="section">
+        <div class="container stack-lg">
+          <header class="section-header">
+            <span class="eyebrow">Part 02 · Component Matrix</span>
+            <h2 class="section-title">All Ten UI Components</h2>
+            <p class="section-desc">
+              Complete static component suite with semantic markup, <code class="token-code">&gt;= 44px</code> mobile touch targets,
+              and <code class="token-code">:focus-visible</code> keyboard rings.
+            </p>
+          </header>
+
+          <!-- COMPONENT 01: Sticky Top Navbar + Static Mobile Menu Drawer Preview -->
+          <article class="component-block" id="comp-navbar">
+            <div class="component-head">
+              <h3 class="component-title">Sticky Top Navbar &amp; Mobile Menu Drawer</h3>
+              <span class="component-index tabular-nums">COMPONENT 01 / 10</span>
+            </div>
+            <p class="card-muted">
+              Desktop sticky bar + static <code class="token-code">375px</code> previews showing both the collapsed <code class="token-code">=</code> trigger and open drawer with <code class="token-code">X</code> close button.
+            </p>
+
+            <div class="surface-stage stack-md">
+              <span class="eyebrow eyebrow-neutral">Desktop Sticky Bar Anatomy</span>
+              <div class="preview-bar">
+                <div class="cluster">
+                  <span class="brand-mark" aria-hidden="true">D</span>
+                  <span class="brand-name">Dhruv</span>
+                  <span class="tech-pill">Udaipur, IN</span>
+                </div>
+                <div class="cluster">
+                  <span class="nav-link">Process</span>
+                  <span class="nav-link">Capabilities</span>
+                  <span class="nav-link">Prototypes</span>
+                  <span class="btn btn-pill">Start Fit Check</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <!-- Static Mobile Closed (= icon) -->
+              <div class="preview-mobile-frame" aria-label="Static Preview: Mobile Navbar Closed">
+                <div class="preview-mobile-bar">
+                  <div class="cluster">
+                    <span class="brand-mark" aria-hidden="true">D</span>
+                    <span class="brand-name">Dhruv</span>
+                  </div>
+                  <button type="button" class="menu-toggle-btn" aria-label="Static closed menu icon preview">
+                    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <line x1="4" y1="9" x2="20" y2="9" />
+                      <line x1="4" y1="15" x2="20" y2="15" />
+                    </svg>
+                  </button>
+                </div>
+                <div class="preview-mobile-body">
+                  <span class="eyebrow eyebrow-neutral">375px Collapsed State (=)</span>
+                  <p class="card-muted">
+                    2-line <code class="token-code">=</code> hamburger icon inside a 44x44px touch target.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Static Mobile Open (X icon) -->
+              <div class="preview-mobile-frame" aria-label="Static Preview: Mobile Menu Drawer Open">
+                <div class="preview-mobile-bar">
+                  <div class="cluster">
+                    <span class="brand-mark" aria-hidden="true">D</span>
+                    <span class="brand-name">Dhruv</span>
+                  </div>
+                  <button type="button" class="menu-toggle-btn" aria-label="Static open close X icon preview">
+                    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <line x1="6" y1="6" x2="18" y2="18" />
+                      <line x1="18" y1="6" x2="6" y2="18" />
+                    </svg>
+                  </button>
+                </div>
+                <div class="preview-mobile-body">
+                  <span class="eyebrow">375px Open Drawer (X)</span>
+                  <div class="preview-drawer-item">
+                    <span>01 · 3-Step Engagement</span>
+                    <span aria-hidden="true">-&gt;</span>
+                  </div>
+                  <div class="preview-drawer-item">
+                    <span>02 · Workflow Fit Check</span>
+                    <span aria-hidden="true">-&gt;</span>
+                  </div>
+                  <div class="preview-drawer-item">
+                    <span>03 · Technical Prototypes</span>
+                    <span aria-hidden="true">-&gt;</span>
+                  </div>
+                  <div class="preview-drawer-footer tabular-nums">
+                    WhatsApp +91 9166124064 · bha201542@gmail.com
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- COMPONENT 02: Buttons -->
+          <article class="component-block" id="comp-buttons">
+            <div class="component-head">
+              <h3 class="component-title">Buttons &amp; Interactive States</h3>
+              <span class="component-index tabular-nums">COMPONENT 02 / 10</span>
+            </div>
+            <div class="surface-stage stack-md">
+              <div class="cluster">
+                <button type="button" class="btn btn-primary">
+                  <span>Primary Black Pearl + 4 PM Amber</span>
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="13 6 19 12 13 18" />
+                  </svg>
+                </button>
+
+                <button type="button" class="btn btn-secondary">
+                  <span>Secondary / Outline</span>
+                </button>
+
+                <button type="button" class="btn btn-pill">
+                  <span>Top Nav Pill CTA</span>
+                </button>
+
+                <a href="#comp-cards" class="btn btn-ghost">
+                  <span>Ghost / Arrow Link</span>
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="13 6 19 12 13 18" />
+                  </svg>
+                </a>
+
+                <button type="button" class="btn btn-primary" disabled>
+                  <span>Disabled State</span>
+                </button>
+
+                <button type="button" class="btn btn-loading" aria-busy="true">
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <circle cx="12" cy="12" r="8" stroke-dasharray="32 18" />
+                  </svg>
+                  <span>Loading State (Static)</span>
+                </button>
+              </div>
+              <p class="card-muted">
+                Every button satisfies <code class="token-code">min-height: 44px</code> and displays a visible 4 PM Amber focus ring on keyboard <kbd>Tab</kbd>.
+              </p>
+            </div>
+          </article>
+
+          <!-- COMPONENT 03: Eyebrow Tags, Status Dots, and Tech Pills -->
+          <article class="component-block" id="comp-badges">
+            <div class="component-head">
+              <h3 class="component-title">Eyebrow Tags, Status Dots &amp; Tech Pills</h3>
+              <span class="component-index tabular-nums">COMPONENT 03 / 10</span>
+            </div>
+            <div class="surface-stage stack-md">
+              <div class="stack-sm">
+                <span class="eyebrow">Workflow First, Technology Second</span>
+                <span class="eyebrow eyebrow-neutral">01 · Technical Prototype · Placed Last</span>
+              </div>
+
+              <div class="cluster tabular-nums">
+                <span class="status-badge status-badge--success">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span>15 / 15 Verified</span>
+                </span>
+                <span class="status-badge">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span>Static Phase 1</span>
+                </span>
+                <span class="status-badge status-badge--warning">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span>Needs Review</span>
+                </span>
+                <span class="status-badge status-badge--danger">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span>Schema Mismatch</span>
+                </span>
+                <span class="status-badge status-badge--info">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span>0 Slop Audited</span>
+                </span>
+              </div>
+
+              <div class="cluster">
+                <span class="tech-pill">Deterministic Guards</span>
+                <span class="tech-pill">Schema Validation</span>
+                <span class="tech-pill">Plain HTML / CSS / JS</span>
+                <span class="tech-pill">Tabular Telemetry</span>
+                <span class="tech-pill">375px Verified</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- COMPONENT 04: Cards (Proof Metric, 3-Step Process, Project Prototype) -->
+          <article class="component-block" id="comp-cards">
+            <div class="component-head">
+              <h3 class="component-title">Cards: Proof Metric, 3-Step Process &amp; Project Prototype</h3>
+              <span class="component-index tabular-nums">COMPONENT 04 / 10</span>
+            </div>
+            <p class="card-muted">
+              Single-level elevation directly on parchment canvas — zero nested cards-inside-cards.
+            </p>
+
+            <!-- Proof Metric + Project Prototype -->
+            <div class="grid-3">
+              <!-- Proof Metric Card -->
+              <article class="card">
+                <span class="eyebrow">Proof Metric Card</span>
+                <p class="card-metric-value tabular-nums">15 / 15</p>
+                <p class="card-metric-label">Verified Lead Qualifier Scenarios</p>
+                <p class="card-muted">
+                  Deterministic schema validation, roof/bill checks, and safe human fallback tested across all 15 edge cases.
+                </p>
+                <div class="card-footer">
+                  <span class="status-badge status-badge--success">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span>Eval Harness</span>
+                  </span>
+                  <span class="token-code tabular-nums">100% Pass</span>
+                </div>
+              </article>
+
+              <!-- Project Prototype Card 1 -->
+              <article class="card">
+                <div class="cluster">
+                  <span class="eyebrow eyebrow-neutral">Technical Prototype</span>
+                  <span class="status-badge status-badge--success tabular-nums">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span>15 / 15 Verified</span>
+                  </span>
+                </div>
+                <h4 class="card-title">SuryaGrid — AI Lead Qualifier Harness</h4>
+                <p class="card-muted">
+                  Validates noisy solar inquiries into clean JSON payloads before sales staff touch them.
+                </p>
+                <div class="prototype-stat-strip tabular-nums">
+                  <div class="prototype-stat-item">
+                    <span class="prototype-stat-k">Eval</span>
+                    <span class="prototype-stat-v">15 / 15</span>
+                  </div>
+                  <div class="prototype-stat-item">
+                    <span class="prototype-stat-k">Schema</span>
+                    <span class="prototype-stat-v">Strict</span>
+                  </div>
+                  <div class="prototype-stat-item">
+                    <span class="prototype-stat-k">Scope</span>
+                    <span class="prototype-stat-v">Prototype</span>
+                  </div>
+                </div>
+                <div class="cluster">
+                  <span class="tech-pill">Safety Hooks</span>
+                  <span class="tech-pill">Lead Triage</span>
+                </div>
+                <div class="card-footer">
+                  <button type="button" class="btn btn-ghost js-open-project-modal">
+                    <span>Inspect Drawer Preview</span>
+                    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="13 6 19 12 13 18" />
+                    </svg>
+                  </button>
+                </div>
+              </article>
+
+              <!-- Project Prototype Card 2 -->
+              <article class="card">
+                <div class="cluster">
+                  <span class="eyebrow eyebrow-neutral">Technical Prototype</span>
+                  <span class="status-badge status-badge--info tabular-nums">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span>0 Slop Audited</span>
+                  </span>
+                </div>
+                <h4 class="card-title">Live Solar Owner Dashboard</h4>
+                <p class="card-muted">
+                  Plain-stack operational view giving business owners calm daily clarity without visual noise.
+                </p>
+                <div class="prototype-stat-strip tabular-nums">
+                  <div class="prototype-stat-item">
+                    <span class="prototype-stat-k">Audit</span>
+                    <span class="prototype-stat-v">0 Issues</span>
+                  </div>
+                  <div class="prototype-stat-item">
+                    <span class="prototype-stat-k">Floor</span>
+                    <span class="prototype-stat-v">375 px</span>
+                  </div>
+                  <div class="prototype-stat-item">
+                    <span class="prototype-stat-k">Scope</span>
+                    <span class="prototype-stat-v">Prototype</span>
+                  </div>
+                </div>
+                <div class="cluster">
+                  <span class="tech-pill">Plain HTML/CSS/JS</span>
+                  <span class="tech-pill">Tabular UI</span>
+                </div>
+                <div class="card-footer">
+                  <button type="button" class="btn btn-ghost js-open-project-modal">
+                    <span>Inspect Drawer Preview</span>
+                    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="13 6 19 12 13 18" />
+                    </svg>
+                  </button>
+                </div>
+              </article>
+            </div>
+
+            <!-- 3-Step Process Cards -->
+            <div class="grid-3">
+              <article class="card step-card step-card--accent">
+                <span class="step-num tabular-nums">STEP 01 · BUILD &amp; INTEGRATE</span>
+                <h4 class="card-title">Custom Websites + Verified Harnesses</h4>
+                <p class="card-muted">
+                  Engineer the web storefront and AI safety harness around how your team actually works — deterministic checks first, model second.
+                </p>
+              </article>
+
+              <article class="card step-card">
+                <span class="step-num tabular-nums">STEP 02 · TRAIN &amp; AUTOMATE</span>
+                <h4 class="card-title">Eliminate Busywork Without Alienating Staff</h4>
+                <p class="card-muted">
+                  Upskill owners and team members hands-on so repetitive triage, formatting, and follow-ups disappear smoothly.
+                </p>
+              </article>
+
+              <article class="card step-card">
+                <span class="step-num tabular-nums">STEP 03 · DATA-DRIVEN GROWTH</span>
+                <h4 class="card-title">Uncover Hidden Sales &amp; Ops Leaks</h4>
+                <p class="card-muted">
+                  Once daily workflows are trusted, inspect clean operational logs to spot drop-offs, slow quotes, and revenue leaks.
+                </p>
+              </article>
+            </div>
+          </article>
+
+          <!-- COMPONENT 05: Interactive Capability Tabs (with aria-pressed) -->
+          <article class="component-block" id="comp-tabs">
+            <div class="component-head">
+              <h3 class="component-title">Interactive Capability Tabs</h3>
+              <span class="component-index tabular-nums">COMPONENT 05 / 10</span>
+            </div>
+            <div class="surface-stage">
+              <div class="tabs-bar" role="group" aria-label="Studio Capability Areas">
+                <button
+                  type="button"
+                  class="tab-btn js-cap-tab"
+                  aria-pressed="true"
+                  data-tab-target="cap-panel-1"
+                >
+                  01 · AI Workflow Harnesses
+                </button>
+                <button
+                  type="button"
+                  class="tab-btn js-cap-tab"
+                  aria-pressed="false"
+                  data-tab-target="cap-panel-2"
+                >
+                  02 · High-Craft Websites
+                </button>
+                <button
+                  type="button"
+                  class="tab-btn js-cap-tab"
+                  aria-pressed="false"
+                  data-tab-target="cap-panel-3"
+                >
+                  03 · Training &amp; Leak Audits
+                </button>
+              </div>
+
+              <div id="cap-panel-1" class="tab-panel">
+                <span class="eyebrow">F1 Car Engineering</span>
+                <h4 class="card-title">Verified Harnesses Around the Model</h4>
+                <p class="card-muted">
+                  An AI model is just the F1 engine; I engineer the car, safety hooks, and dashboard around it.
+                  Every output passes strict schema validation, boundary rules, and explicit fallback routing.
+                </p>
+              </div>
+
+              <div id="cap-panel-2" class="tab-panel" hidden>
+                <span class="eyebrow">Editorial Precision</span>
+                <h4 class="card-title">Fast, Zero-Slop Web Interfaces</h4>
+                <p class="card-muted">
+                  Built with clean semantic HTML, tokenized CSS, and crisp tabular numbers so business owners and
+                  customers reach clear answers at 375px mobile and 1440px desktop alike.
+                </p>
+              </div>
+
+              <div id="cap-panel-3" class="tab-panel" hidden>
+                <span class="eyebrow">Human-First Rollout</span>
+                <h4 class="card-title">Team Adoption Before Analytics</h4>
+                <p class="card-muted">
+                  Automation only sticks when staff feel supported rather than replaced. Once daily work flows cleanly,
+                  clean logs reveal where leads stall or margin leaks.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- COMPONENT 06: Expandable Accordion Row -->
+          <article class="component-block" id="comp-accordion">
+            <div class="component-head">
+              <h3 class="component-title">Expandable Accordion Rows</h3>
+              <span class="component-index tabular-nums">COMPONENT 06 / 10</span>
+            </div>
+            <div class="accordion-list">
+              <div class="accordion-item">
+                <button
+                  type="button"
+                  class="accordion-trigger js-accordion-trigger"
+                  aria-expanded="true"
+                  aria-controls="acc-panel-1"
+                >
+                  <span>Why &ldquo;Workflow first, technology second&rdquo;?</span>
+                  <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <line x1="12" y1="5" x2="12" y2="19" class="acc-plus-vert" hidden />
+                  </svg>
+                </button>
+                <div id="acc-panel-1" class="accordion-panel">
+                  Dropping an LLM chatbox on top of messy operations just automates confusion faster. Mapping bottlenecks,
+                  ownership, and failure paths first ensures technology amplifies an already sound workflow.
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <button
+                  type="button"
+                  class="accordion-trigger js-accordion-trigger"
+                  aria-expanded="false"
+                  aria-controls="acc-panel-2"
+                >
+                  <span>What does the F1 Engine vs. F1 Car analogy mean?</span>
+                  <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <line x1="12" y1="5" x2="12" y2="19" class="acc-plus-vert" />
+                  </svg>
+                </button>
+                <div id="acc-panel-2" class="accordion-panel" hidden>
+                  Everyone buys the same frontier AI engine. The advantage comes from the chassis around it:
+                  input validation, safety hooks, deterministic evaluations, and an owner dashboard that shows truth in seconds.
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <button
+                  type="button"
+                  class="accordion-trigger js-accordion-trigger"
+                  aria-expanded="false"
+                  aria-controls="acc-panel-3"
+                >
+                  <span>Can Technical Prototypes be hidden with one switch?</span>
+                  <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <line x1="12" y1="5" x2="12" y2="19" class="acc-plus-vert" />
+                  </svg>
+                </button>
+                <div id="acc-panel-3" class="accordion-panel" hidden>
+                  Yes. Both SuryaGrid and Live Solar Owner Dashboard are clearly labeled Technical Prototypes at the end of the page
+                  and controlled by a single <code class="token-code">show_prototypes</code> boolean in <code class="token-code">site_config.json</code>.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- COMPONENT 07: Project Detail Drawer / Modal Preview -->
+          <article class="component-block" id="comp-drawer">
+            <div class="component-head">
+              <h3 class="component-title">Project Detail Drawer / Modal Preview</h3>
+              <span class="component-index tabular-nums">COMPONENT 07 / 10</span>
+            </div>
+            <div class="cluster">
+              <button type="button" class="btn btn-primary js-open-project-modal">
+                <span>Open Interactive Modal Dialog</span>
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="13 6 19 12 13 18" />
+                </svg>
+              </button>
+              <span class="card-muted">Below is the static always-visible anatomy preview of the inspection drawer.</span>
+            </div>
+
+            <!-- Static Drawer Preview -->
+            <div class="drawer-static-shell" aria-label="Static Project Detail Drawer Preview">
+              <div class="drawer-head">
+                <div class="stack-sm">
+                  <span class="eyebrow">Technical Prototype · Project 01</span>
+                  <h4 class="card-title">SuryaGrid — 15/15 Verified AI Lead Qualifier Harness</h4>
+                </div>
+                <button type="button" class="menu-toggle-btn" aria-label="Drawer close icon preview">
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                  </svg>
+                </button>
+              </div>
+              <div class="drawer-body">
+                <div class="drawer-split">
+                  <div class="drawer-block">
+                    <span class="specimen-label">Workflow Bottleneck</span>
+                    <p class="card-muted">
+                      Unstructured solar inquiries arrive missing roof size, city, or bill totals, slowing human follow-up.
+                    </p>
+                  </div>
+                  <div class="drawer-block">
+                    <span class="specimen-label">Harness Architecture</span>
+                    <p class="card-muted">
+                      Deterministic pre-validation, strict JSON schema output, and explicit human fallback for edge cases.
+                    </p>
+                  </div>
+                </div>
+                <div class="cluster">
+                  <span class="status-badge status-badge--success tabular-nums">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span>15 / 15 Eval Cases Passed</span>
+                  </span>
+                  <span class="tech-pill">Schema Guard</span>
+                  <span class="tech-pill">Human Fallback</span>
+                </div>
+              </div>
+              <div class="drawer-foot">
+                <span class="card-muted">Source: <code class="token-code">projects.json</code></span>
+                <a href="#comp-form" class="btn btn-primary">
+                  <span>Request Similar Harness</span>
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="13 6 19 12 13 18" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- COMPONENT 08: Complete Form Suite -->
+          <article class="component-block" id="comp-form">
+            <div class="component-head">
+              <h3 class="component-title">Complete Form Suite — 4-Point Workflow Fit Check</h3>
+              <span class="component-index tabular-nums">COMPONENT 08 / 10</span>
+            </div>
+
+            <div class="surface-stage stack-md">
+              <form class="form-grid" id="ds-fit-form" novalidate>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="fit-business-type" class="field-label">01. Business Type &amp; Your Name</label>
+                    <input
+                      id="fit-business-type"
+                      name="business_type"
+                      type="text"
+                      class="input"
+                      placeholder="e.g., Solar EPC · Aarav"
+                      required
+                    />
+                  </div>
+
+                  <div class="field">
+                    <label for="fit-team-size" class="field-label">02. Team Size</label>
+                    <select id="fit-team-size" name="team_size" class="select">
+                      <option value="">Select team size...</option>
+                      <option value="solo">Solo Founder</option>
+                      <option value="2-5">2–5 People</option>
+                      <option value="6-20">6–20 People</option>
+                      <option value="20+">20+ Team Members</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="fit-contact" class="field-label">Email or WhatsApp Number</label>
+                    <input
+                      id="fit-contact"
+                      name="contact"
+                      type="text"
+                      class="input"
+                      placeholder="+91 9166124064 or name@company.com"
+                      required
+                    />
+                  </div>
+
+                  <!-- Inline Error State Specimen -->
+                  <div class="field">
+                    <label for="fit-error-demo" class="field-label">Inline Error State Specimen</label>
+                    <input
+                      id="fit-error-demo"
+                      type="email"
+                      class="input"
+                      value="invalid-email@"
+                      aria-invalid="true"
+                      aria-describedby="fit-error-msg"
+                    />
+                    <p id="fit-error-msg" class="field-error">
+                      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <line x1="12" y1="8" x2="12" y2="12" />
+                        <line x1="12" y1="16" x2="12.01" y2="16" />
+                      </svg>
+                      <span>Please enter a valid email address or 10-digit WhatsApp number.</span>
+                    </p>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="fit-manual-work" class="field-label">
+                    03 &amp; 04. Repetitive Manual Work &amp; Technical Fit -&gt; Data Growth
+                  </label>
+                  <textarea
+                    id="fit-manual-work"
+                    name="manual_work"
+                    class="textarea"
+                    placeholder="Where do hours leak each week (lead triage, quote follow-ups, spreadsheet sync), and which tools does your team already use?"
+                  ></textarea>
+                </div>
+
+                <div class="cluster">
+                  <button type="submit" class="btn btn-primary">
+                    <span>Run Workflow Fit Check</span>
+                    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="13 6 19 12 13 18" />
+                    </svg>
+                  </button>
+                  <span class="field-hint">Static validation preview — Phase 4 connects live API routing.</span>
+                </div>
+              </form>
+
+              <div class="banner-success" role="status" id="ds-form-banner">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <polyline points="8.5 12.5 11 15 15.5 9.5" />
+                </svg>
+                <span id="ds-form-banner-text">
+                  <strong>Success Banner Specimen:</strong> Fit check captured cleanly — Dhruv replies from Udaipur via WhatsApp (+91 9166124064) or email within 24 hours.
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- COMPONENT 09: Master "MOTION ON / OFF" Pill Toggle + Reserved 2D SVG Dot-Structure Stage -->
+          <article class="component-block" id="comp-motion-stage">
+            <div class="component-head">
+              <h3 class="component-title">Master MOTION ON / OFF Pill &amp; 2D SVG Dot-Structure Stage</h3>
+              <span class="component-index tabular-nums">COMPONENT 09 / 10</span>
+            </div>
+
+            <div class="surface-stage motion-control-row">
+              <div class="stack-sm">
+                <span class="eyebrow">Phase 3 Master Guardrail</span>
+                <p class="card-muted" id="motion-status-readout">
+                  Current state: <strong>OFF</strong> — Static Layout First (auto-OFF on <code class="token-code">pointer: coarse</code> &amp; reduced motion).
+                </p>
+              </div>
+              <button
+                type="button"
+                class="motion-pill-toggle"
+                id="master-motion-toggle"
+                aria-pressed="false"
+              >
+                <span class="motion-pill-track" aria-hidden="true">
+                  <span class="motion-pill-thumb"></span>
+                </span>
+                <span id="motion-toggle-label">MOTION OFF</span>
+              </button>
+            </div>
+
+            <!-- Reserved 2D SVG Dot-Structure Stage Placeholder -->
+            <div class="dot-stage-outer">
+              <div class="dot-stage-well">
+                <div class="dot-stage-topbar tabular-nums">
+                  <span>Reserved 2D SVG Dot-Structure Stage</span>
+                  <span>F1 Harness Topology · Static Vector Grid</span>
+                </div>
+
+                <svg
+                  class="dot-stage-svg"
+                  viewBox="0 0 640 220"
+                  role="img"
+                  aria-label="Static 2D architectural dot-structure diagram illustrating AI safety harness nodes around a core model engine"
+                >
+                  <!-- Structural guide lines -->
+                  <line x1="60" y1="110" x2="580" y2="110" class="svg-stroke-hairline" stroke-width="1" stroke-dasharray="4 4" />
+                  <line x1="320" y1="24" x2="320" y2="196" class="svg-stroke-hairline" stroke-width="1" stroke-dasharray="4 4" />
+                  <rect x="210" y="54" width="220" height="112" rx="8" fill="none" class="svg-stroke-ink" stroke-width="1.25" />
+                  <rect x="268" y="82" width="104" height="56" rx="4" fill="none" class="svg-stroke-accent" stroke-width="1.5" />
+
+                  <!-- Background Architectural Dot Grid -->
+                  <circle cx="80" cy="44" r="2.5" class="svg-dot-muted" />
+                  <circle cx="120" cy="44" r="2.5" class="svg-dot-muted" />
+                  <circle cx="160" cy="44" r="2.5" class="svg-dot-muted" />
+                  <circle cx="480" cy="44" r="2.5" class="svg-dot-muted" />
+                  <circle cx="520" cy="44" r="2.5" class="svg-dot-muted" />
+                  <circle cx="560" cy="44" r="2.5" class="svg-dot-muted" />
+
+                  <circle cx="80" cy="176" r="2.5" class="svg-dot-muted" />
+                  <circle cx="120" cy="176" r="2.5" class="svg-dot-muted" />
+                  <circle cx="160" cy="176" r="2.5" class="svg-dot-muted" />
+                  <circle cx="480" cy="176" r="2.5" class="svg-dot-muted" />
+                  <circle cx="520" cy="176" r="2.5" class="svg-dot-muted" />
+                  <circle cx="560" cy="176" r="2.5" class="svg-dot-muted" />
+
+                  <!-- Flow Lines -->
+                  <line x1="110" y1="110" x2="210" y2="110" class="svg-stroke-ink" stroke-width="1.5" />
+                  <line x1="430" y1="110" x2="530" y2="110" class="svg-stroke-ink" stroke-width="1.5" />
+
+                  <!-- Input, Safety Hook, Model Core & Output Nodes -->
+                  <circle cx="110" cy="110" r="6" class="svg-dot-ink" />
+                  <circle cx="210" cy="110" r="5" class="svg-dot-accent" />
+                  <circle cx="320" cy="110" r="8" class="svg-dot-accent" />
+                  <circle cx="430" cy="110" r="5" class="svg-dot-accent" />
+                  <circle cx="530" cy="110" r="6" class="svg-dot-ink" />
+
+                  <!-- Labels -->
+                  <text x="110" y="136" text-anchor="middle" font-size="11" class="svg-dot-ink">Raw Input</text>
+                  <text x="320" y="100" text-anchor="middle" font-size="11" class="svg-dot-ink">Model + Harness</text>
+                  <text x="530" y="136" text-anchor="middle" font-size="11" class="svg-dot-ink">Verified Output</text>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <!-- COMPONENT 10: Hairline Dividers & Studio Footer -->
+          <article class="component-block" id="comp-footer">
+            <div class="component-head">
+              <h3 class="component-title">Hairline Dividers &amp; Studio Footer</h3>
+              <span class="component-index tabular-nums">COMPONENT 10 / 10</span>
+            </div>
+
+            <div class="surface-stage stack-md">
+              <span class="eyebrow eyebrow-neutral">Hairline Divider Variants</span>
+              <hr class="hairline-rule" />
+              <div class="hairline-labeled">
+                <span>01 / Hairline Labeled Section Rule</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Studio Footer (Component 10 Full Instance) -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="stack-sm">
+            <div class="cluster">
+              <span class="brand-mark" aria-hidden="true">D</span>
+              <span class="brand-name">Dhruv — AI Systems &amp; Web Studio</span>
+            </div>
+            <p class="card-muted">
+              Workflow first, technology second. Udaipur, Rajasthan, India.
+            </p>
+          </div>
+
+          <div>
+            <p class="footer-heading">Direct Contact</p>
+            <ul>
+              <li>
+                <a href="https://wa.me/919166124064" class="footer-link tabular-nums">
+                  WhatsApp +91 9166124064
+                </a>
+              </li>
+              <li>
+                <a href="mailto:bha201542@gmail.com" class="footer-link">
+                  bha201542@gmail.com
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="footer-heading">Phase 1 Pages</p>
+            <ul>
+              <li><a href="design-system.html" class="footer-link">design-system.html</a></li>
+              <li><a href="mockup-options.html" class="footer-link">mockup-options.html (A / B / C)</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom tabular-nums">
+          <span>Dhruv Studio · Static Layout First (Phase 1)</span>
+          <span>Zero Hardcoded Hex · 375px Overflow Verified</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Interactive Project Detail Modal (Component 07 Live Instance) -->
+    <dialog id="project-detail-dialog" class="project-dialog" aria-labelledby="dialog-title">
+      <div class="drawer-head">
+        <div class="stack-sm">
+          <span class="eyebrow">Technical Prototype · Interactive Modal</span>
+          <h3 id="dialog-title" class="card-title">SuryaGrid — 15/15 Verified AI Lead Qualifier Harness</h3>
+        </div>
+        <button
+          type="button"
+          class="menu-toggle-btn"
+          id="close-project-dialog"
+          aria-label="Close project detail modal"
+        >
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="drawer-body">
+        <p class="card-muted">
+          Demonstrates how an AI model sits inside deterministic validation hooks, clean data schemas,
+          and human handoff controls so operational teams never receive silent garbage.
+        </p>
+        <div class="drawer-split">
+          <div class="drawer-block">
+            <span class="specimen-label">Problem</span>
+            <p class="card-muted">Noisy inquiry messages lack clean qualification metadata.</p>
+          </div>
+          <div class="drawer-block">
+            <span class="specimen-label">Verification</span>
+            <p class="card-muted tabular-nums">15 / 15 evaluation cases passed with strict schema integrity.</p>
+          </div>
+        </div>
+      </div>
+      <div class="drawer-foot">
+        <span class="status-badge status-badge--success tabular-nums">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Technical Prototype</span>
+        </span>
+        <button type="button" class="btn btn-secondary" id="close-project-dialog-btn">Close Preview</button>
+      </div>
+    </dialog>
+
+    <!-- Static DOM State Script Only (Zero Animations / Zero GSAP / Zero Canvas) -->
+    <script>
+      (function () {
+        // 1. Mobile Navigation Drawer Toggle (= <-> X)
+        var menuBtn = document.getElementById("nav-menu-toggle");
+        var mobileDrawer = document.getElementById("site-mobile-drawer");
+        var iconOpen = document.getElementById("nav-icon-open");
+        var iconClose = document.getElementById("nav-icon-close");
+        function setDrawerState(open) {
+          if (!menuBtn || !mobileDrawer) return;
+          menuBtn.setAttribute("aria-expanded", String(open));
+          mobileDrawer.hidden = !open;
+          if (iconOpen) iconOpen.hidden = open;
+          if (iconClose) iconClose.hidden = !open;
+        }
+        if (menuBtn && mobileDrawer) {
+          menuBtn.addEventListener("click", function () {
+            var expanded = menuBtn.getAttribute("aria-expanded") === "true";
+            setDrawerState(!expanded);
+          });
+          mobileDrawer.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+              setDrawerState(false);
+            });
+          });
+        }
+
+        // 2. Interactive Capability Tabs (aria-pressed)
+        var capTabs = document.querySelectorAll(".js-cap-tab");
+        capTabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            var targetId = tab.getAttribute("data-tab-target");
+            capTabs.forEach(function (btn) {
+              var active = btn === tab;
+              btn.setAttribute("aria-pressed", String(active));
+              var panelId = btn.getAttribute("data-tab-target");
+              var panel = document.getElementById(panelId);
+              if (panel) {
+                panel.hidden = !active;
+              }
+            });
+          });
+        });
+
+        // 3. Expandable Accordion Rows
+        var accTriggers = document.querySelectorAll(".js-accordion-trigger");
+        accTriggers.forEach(function (trigger) {
+          trigger.addEventListener("click", function () {
+            var expanded = trigger.getAttribute("aria-expanded") === "true";
+            var panelId = trigger.getAttribute("aria-controls");
+            var panel = document.getElementById(panelId);
+            var plusVert = trigger.querySelector(".acc-plus-vert");
+            trigger.setAttribute("aria-expanded", String(!expanded));
+            if (panel) {
+              panel.hidden = expanded;
+            }
+            if (plusVert) {
+              if (expanded) {
+                plusVert.removeAttribute("hidden");
+              } else {
+                plusVert.setAttribute("hidden", "");
+              }
+            }
+          });
+        });
+
+        // 4. Interactive Project Detail Modal
+        var dialog = document.getElementById("project-detail-dialog");
+        var openBtns = document.querySelectorAll(".js-open-project-modal");
+        var closeBtnX = document.getElementById("close-project-dialog");
+        var closeBtnFoot = document.getElementById("close-project-dialog-btn");
+
+        if (dialog && typeof dialog.showModal === "function") {
+          openBtns.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              dialog.showModal();
+            });
+          });
+          [closeBtnX, closeBtnFoot].forEach(function (btn) {
+            if (btn) {
+              btn.addEventListener("click", function () {
+                dialog.close();
+              });
+            }
+          });
+        }
+
+        // 5. Master MOTION ON / OFF Toggle (State Readout Only in Phase 1)
+        var motionToggle = document.getElementById("master-motion-toggle");
+        var motionLabel = document.getElementById("motion-toggle-label");
+        var motionReadout = document.getElementById("motion-status-readout");
+        if (motionToggle && motionLabel && motionReadout) {
+          motionToggle.addEventListener("click", function () {
+            var isPressed = motionToggle.getAttribute("aria-pressed") === "true";
+            var next = !isPressed;
+            motionToggle.setAttribute("aria-pressed", String(next));
+            document.documentElement.setAttribute("data-motion", next ? "on" : "off");
+            motionLabel.textContent = next ? "MOTION ON (PHASE 3)" : "MOTION OFF";
+            motionReadout.innerHTML = next
+              ? 'Current state: <strong>ON (Preview Switch)</strong> — Motion curves remain inactive until Phase 3 GSAP integration.'
+              : 'Current state: <strong>OFF</strong> — Static Layout First (auto-OFF on <code class="token-code">pointer: coarse</code> &amp; reduced motion).';
+          });
+        }
+
+        // 6. Form Demo Submit Handler
+        var fitForm = document.getElementById("ds-fit-form");
+        var fitBannerText = document.getElementById("ds-form-banner-text");
+        if (fitForm && fitBannerText) {
+          fitForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            var businessInput = document.getElementById("fit-business-type");
+            var contactInput = document.getElementById("fit-contact");
+            if (!businessInput.value.trim() || !contactInput.value.trim()) {
+              fitBannerText.innerHTML =
+                "<strong>Static Form Check:</strong> Fill in Business Type and Email/WhatsApp to simulate valid submission.";
+              return;
+            }
+            fitBannerText.innerHTML =
+              "<strong>Fit Check Ready:</strong> Static validation passed for " +
+              businessInput.value.trim().replace(/</g, "&lt;") +
+              ". Phase 4 connects live submission.";
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
