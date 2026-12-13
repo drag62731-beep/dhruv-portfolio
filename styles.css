@@ -628,11 +628,30 @@ a {
 .dot-stage-slot {
   width: 100%;
   min-width: 0;
+  position: relative;
+  flex-shrink: 0;
 }
 
-.stage-svg {
+.dot-stage-slot--hero {
+  aspect-ratio: 380 / 310;
+}
+
+.dot-stage-slot--disciplines {
+  aspect-ratio: 380 / 260;
+}
+
+.stage-canvas,
+.dot-stage-slot .stage-svg,
+.dot-stage-slot .hero-ship-fallback {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
+  height: 100%;
+  display: block;
+}
+
+.stage-canvas {
+  border-radius: var(--radius-inner);
 }
 
 .dot-stage-bottombar {
@@ -646,14 +665,105 @@ a {
   color: var(--ink-on-dark-muted);
 }
 
+/* Stage 1 Black Pearl: transparent ship render over the parchment page */
+.hero-ship-stage {
+  background: transparent;
+  color: var(--ink-primary);
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+.hero-ship-stage .dot-stage-well {
+  position: relative;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+
+.hero-ship-stage .dot-stage-topbar,
+.hero-ship-stage .dot-stage-bottombar {
+  color: var(--ink-muted);
+}
+
+.hero-ship-stage .stage-status-pill {
+  background: transparent;
+  border-color: var(--border-hairline);
+  color: var(--ink-primary);
+}
+
+.hero-ship-stage .dot-stage-bottombar {
+  border-top-color: var(--border-hairline);
+}
+
+@media (min-width: 768px) and (pointer: fine) {
+  .hero-ship-stage .dot-stage-slot--hero {
+    aspect-ratio: 6 / 5;
+  }
+
+  .hero-ship-stage .dot-stage-slot--hero::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: -18%;
+    left: -8%;
+    width: 88%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+      ellipse at center,
+      color-mix(in srgb, var(--accent-gold) 26%, transparent) 0%,
+      color-mix(in srgb, var(--accent-amber) 12%, transparent) 38%,
+      transparent 74%
+    );
+    pointer-events: none;
+  }
+}
+
+.hero-ship-stage .hero-ship-canvas,
+.hero-ship-stage .stage-svg,
+.hero-ship-stage .hero-ship-fallback {
+  z-index: 1;
+  background: transparent;
+  pointer-events: none;
+  object-fit: contain;
+}
+
+.hero-ship-stage .hero-ship-canvas {
+  border-radius: 0;
+}
+
+.hero-ship-stage .svg-dot-dark {
+  fill: var(--dot-grid-light);
+}
+
+.hero-ship-stage .svg-stroke-hairline-dark {
+  stroke: var(--border-hairline);
+}
+
+.hero-ship-stage .svg-stroke-light {
+  stroke: var(--ink-primary);
+}
+
+.hero-ship-stage .svg-stroke-gold {
+  stroke: var(--accent-gold);
+}
+
+.hero-ship-stage .hero-ship-fallback[hidden] {
+  display: none !important;
+}
+
 /* SVG Token Helpers */
 .svg-dot-dark { fill: var(--dot-grid-dark); }
 .svg-ink-on-dark { fill: var(--ink-on-dark); }
 .svg-ink-on-dark-muted { fill: var(--ink-on-dark-muted); }
 .svg-accent { fill: var(--accent-amber); }
+.svg-gold { fill: var(--accent-gold); }
 .svg-stroke-hairline-dark { stroke: var(--border-dark); }
 .svg-stroke-light { stroke: var(--ink-on-dark); }
 .svg-stroke-accent { stroke: var(--accent-amber); }
+.svg-stroke-gold { stroke: var(--accent-gold); }
 
 /* 3-Column Horizontal Promise Strip Below Hero */
 .promise-strip {
@@ -1464,13 +1574,17 @@ dialog.project-dialog::backdrop {
   color: var(--ink-on-dark-muted);
 }
 
-/* Desktop-Only Bottom-Right MOTION OFF Pill Button (>= 1024px) */
+/* Fine-pointer MOTION Toggle (desktop and split-screen, >= 768px) */
 .motion-pill-desktop {
   display: none;
 }
 
-@media (min-width: 1024px) {
-  .motion-pill-desktop {
+@media (min-width: 768px) and (pointer: fine) {
+  html[data-ship-eligible="true"] .motion-pill-desktop {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 900;
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
@@ -1478,8 +1592,9 @@ dialog.project-dialog::backdrop {
     padding: 0 var(--space-4);
     border-radius: var(--radius-pill);
     border: 1px solid var(--border-dark);
-    background-color: var(--bg-dark-elevated);
+    background-color: var(--bg-dark);
     color: var(--ink-on-dark);
+    box-shadow: var(--shadow-elevated);
     font-size: var(--text-label);
     font-weight: var(--weight-semibold);
     letter-spacing: var(--tracking-label);
@@ -1487,15 +1602,20 @@ dialog.project-dialog::backdrop {
     cursor: pointer;
   }
 
-  .motion-pill-desktop:hover {
+  html[data-ship-eligible="true"] .motion-pill-desktop:hover {
     border-color: var(--accent-amber);
+    background-color: var(--bg-dark-elevated);
   }
 
-  .motion-pill-dot {
+  html[data-ship-eligible="true"] .motion-pill-dot {
     width: 8px;
     height: 8px;
     border-radius: var(--radius-pill);
     background-color: var(--ink-on-dark-muted);
+  }
+
+  .motion-pill-desktop[aria-pressed="true"] {
+    border-color: var(--accent-amber);
   }
 
   .motion-pill-desktop[aria-pressed="true"] .motion-pill-dot {

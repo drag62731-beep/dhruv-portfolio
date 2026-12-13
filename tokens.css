@@ -28,6 +28,7 @@
   --accent-amber: #C86428;       /* 4 PM Amber */
   --accent-amber-hover: #A94E18; /* Deep 4 PM Amber hover & accessible text accent */
   --accent-amber-tint: #F4E6D8;  /* Warm amber soft tint for subtle active backgrounds */
+  --accent-gold: #E29855;        /* Sunlit Gold for 4 PM particle stages */
 
   /* Semantic Status Colors */
   --color-success: #2F6F4E;

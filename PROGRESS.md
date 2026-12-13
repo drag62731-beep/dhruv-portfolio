@@ -2,7 +2,7 @@
 
 **Active Workspace:** `C:\Users\lenovo\Desktop\dhruv-portfolio`  
 **Stack:** Plain HTML, CSS, Vanilla JS (Static Layout First)  
-**Last Updated:** 2026-12-12  
+**Last Updated:** 2026-12-13
 **Current Phase:** Phase 2 Complete — Full Static Single-Page Website Built & Audited (0 Slop)
 
 ---
@@ -30,9 +30,12 @@
 - [x] Verify desktop (`1440px`) and mobile (`375px`) zero overflow, `>= 44px` tap targets, and all interactive controls in headless Chrome
 
 ## Phase 3: Master Motion Switch & 2D/3D Dot-Structure Stage
-- [ ] Implement `MOTION ON / OFF` master switch (`js/motion.js`) with auto-OFF for `(pointer: coarse)` and `(prefers-reduced-motion: reduce)`
-- [ ] Implement interactive 2D/3D dot-particle visuals inside `#hero-dot-stage` and `#disciplines-dot-stage`
-- [ ] Add `gsap.matchMedia()` + Lenis animations with full `.revert()` cleanup (no stuck blur or opacity)
+- [x] Move master `MOTION ON / OFF` pill toggle outside footer flow to fixed bottom-right corner (`right: 24px; bottom: 24px; z-index: 900` on `>= 768px` fine-pointer screens, hidden below that) with `localStorage` persistence, OFF by default at `768–1023px`, and auto-OFF on touchscreens / reduced motion
+- [x] Replace Stage 1 (`#hero-dot-stage`) with a transparent Three.js Black Pearl hero (`js/ship-hero.js`): auto-centered and framed local GLB, token-based warm lighting, restrained parchment haze, motion-toggle-aware ocean sway and camera parallax, visibility/resize pausing, and static SVG fallback on unsupported devices or load errors
+- [x] Refine Stage 1 for directional late-afternoon lighting and unified `768px` gating: Three.js/GLB load only with a fine pointer and WebGL, the motion toggle follows the same published capability state, and resize/pointer-query changes switch cleanly between live canvas and fallback
+- [ ] Replace the Stage 1 SVG fallback with `assets/ship-fallback.png` (transparent render, under `200 KB`); the requested PNG has not been produced, so the working SVG fallback remains in use
+- [x] Rewrite Stage 2 (`#disciplines-dot-stage`) in `js/particles.js`: `~2,800` micro-dots (`0.8-1.4px`) 3D math surface fields (`Build` undulating wave grid, `Train` radial ripple bowl, `Grow` breathing 3D spherical constellation) with Gaussian cursor ripple + matching geometric 2D fallback SVGs (nested squares, concentric circles, overlapping orbital ellipses)
+- [ ] Add GSAP (`gsap.matchMedia()` + `.revert()` cleanup) & Lenis scroll motion if requested
 
 ## Phase 4: Workflow Fit Check API & Contact Routing
 - [ ] Build `api/` handler (or static-friendly webhook/WhatsApp prefill + email dispatch) for the Diagnostic Contact Form
@@ -46,5 +49,10 @@
 ---
 
 ## Hot-Swap Handoff Notes
-- **Phase 2 Complete:** Full static `index.html`, `styles.css`, and `js/main.js` are verified with `@gessobuild/anti-slop` (0 slop) and headless Chrome (`375px` and `1440px`, 0 overflow, all interactive flows tested).
-- **Next step:** Begin Phase 3 (`MOTION ON / OFF` switch + GSAP `gsap.matchMedia()` + reserved dot-stage interactive visuals) when requested.
+- **Phase 3 on `feat/motion`:** Stage 1 now renders `assets/models/the_black_pearl.glb` in a transparent Three.js scene with a token-based warm rim light, a static SVG fallback, and motion/visibility/resize controls in `js/ship-hero.js`. Stage 2 remains the 3,000-dot 3D mathematical fields (`Build` wave grid, `Train` ripple bowl, `Grow` spherical cloud) in `js/particles.js`.
+- **Modified for Stage 1:** `index.html`, `styles.css`, `js/particles.js`, `js/ship-hero.js`, `CREDITS.md`, and this handoff file.
+- **Stage 1 breakpoint follow-up (2026-12-13):** `js/ship-hero.js` publishes WebGL/device eligibility on `<html>`, aborts an in-flight GLB fetch when viewport/pointer eligibility is lost, and reacts to both `matchMedia` changes and `resize`. `js/main.js` uses the same eligibility for toggle visibility/state and listens for device, breakpoint, reduced-motion, and resize changes. CSS shows the toggle only at `>=768px` with a fine pointer and supported WebGL. With no saved preference, it is `OFF` at `768–1023px` and `ON` at `>=1024px`; reduced motion forces `OFF`. Pointer tracking is disabled under reduced motion. Stage 2 (`js/particles.js`) and `tokens.css` were not changed for this follow-up.
+- **Runtime verification (2026-12-13, Chromium fine-pointer environment):** At `375x812`, `innerWidth=375`, fine=`true`, coarse=`false`, WebGL=`true`, model=`skipped`, toggle display=`none`, state=`OFF`, `clientWidth=scrollWidth=360`; the page asset inventory contained no Three.js module or GLB. At `768x900`, values were `768`, `true`, `false`, `true`, `loaded`, `flex`, `OFF`; the canvas was visible, fallback hidden, and clicking changed motion to `ON`. At `820x900`, values were `820`, `true`, `false`, `true`, `loaded`, `flex`, `OFF`; clicking changed motion to `ON`. At `1440x900`, values were `1440`, `true`, `false`, `true`, `loaded`, `flex`, `ON` with `prefers-reduced-motion=false`. Each larger viewport loaded Three.js and the GLB. A live resize from `767px` to `768px` returned from static fallback/hidden toggle/OFF to live model/visible toggle. The browser test surface did not offer coarse-pointer emulation; reported pointer values are the actual fine-pointer environment values. All checked widths had `scrollWidth === clientWidth` (no horizontal overflow). `node --check` passes for both changed JavaScript files, and `styles.css` contains no hardcoded `#hex` values.
+- **Open fallback item:** The browser API could not save an element screenshot to a path with `omitBackground`, and Playwright/PNG optimization packages were not available locally. Attempts to install them in a temporary directory stalled under network restrictions. No `assets/ship-fallback.png` was created; the working static SVG remains in place and the PNG checkbox stays open. Exact next action: use Playwright `page.addStyleTag()` to temporarily make `html`, `body`, `.hero-ship-stage`, and `.hero-ship-stage .dot-stage-well` transparent, then run `await page.locator("#hero-particle-canvas").screenshot({ path: "assets/ship-fallback.png", omitBackground: true })`; optimize below `200 KB`, replace the SVG with the requested `<img>`, then recheck the phone view and network list.
+- **Modified for this follow-up:** `js/ship-hero.js`, `js/main.js`, `styles.css`, and this handoff file. `index.html` and all Stage 2 files were left unchanged because the PNG was not available to reference safely.
+- **Next step:** Complete the transparent PNG fallback item before considering this Stage 1 refinement fully done. Add GSAP (`gsap.matchMedia()` + `.revert()` cleanup) and Lenis scroll motion only if requested, or proceed to Phase 4.

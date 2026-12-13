@@ -67,3 +67,6 @@ When Phase 3 begins, all motion must follow these non-negotiable safety rules:
 ---
 
 ## Never Repeat These Bugs (Mitchell Hashimoto Log)
+
+- **SVG `hidden` property vs HTML attribute:** `SVGElement` does NOT inherit `HTMLElement.prototype.hidden`. Setting `svgEl.hidden = true` creates a plain JS property without adding the `hidden` attribute, so `[hidden] { display: none !important; }` never applies and the SVG stays visible. Always use `el.setAttribute("hidden", "")` and `el.removeAttribute("hidden")` when toggling visibility on `<svg>` elements.
+- **Canvas `ResizeObserver` feedback loop:** Setting `canvas.height = rect.height * dpr` while `<canvas>` is in normal document flow inside an `aspect-ratio` flex item alters its intrinsic height, re-triggering `ResizeObserver` until canvas allocation fails. Always position `<canvas>` with `position: absolute; inset: 0; width: 100%; height: 100%;` inside a `position: relative; aspect-ratio: ...; flex-shrink: 0;` wrapper and guard `resize()` against unchanged integer pixel dimensions.

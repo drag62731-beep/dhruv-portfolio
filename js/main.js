@@ -73,6 +73,15 @@
     }
   ];
 
+  function setElHidden(el, hide) {
+    if (!el) return;
+    if (hide) {
+      el.setAttribute("hidden", "");
+    } else {
+      el.removeAttribute("hidden");
+    }
+  }
+
   function escapeHtml(text) {
     return String(text)
       .replace(/&/g, "&amp;")
@@ -113,8 +122,8 @@
       drawer.hidden = !open;
       toggleBtn.setAttribute("aria-expanded", String(open));
       toggleBtn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
-      if (iconBars) iconBars.hidden = open;
-      if (iconClose) iconClose.hidden = !open;
+      setElHidden(iconBars, open);
+      setElHidden(iconClose, !open);
       if (open && closeBtn) {
         closeBtn.focus();
       }
@@ -181,6 +190,11 @@
     tabs.forEach(function (tab) {
       tab.addEventListener("click", function () {
         var key = tab.getAttribute("data-discipline");
+        var particlesActive =
+          window.DhruvParticles && typeof window.DhruvParticles.isActive === "function"
+            ? window.DhruvParticles.isActive()
+            : false;
+
         tabs.forEach(function (btn) {
           var isSelected = btn === tab;
           btn.setAttribute("aria-pressed", String(isSelected));
@@ -188,8 +202,13 @@
           var panel = document.getElementById("discipline-panel-" + btnKey);
           var svg = document.getElementById("discipline-svg-" + btnKey);
           if (panel) panel.hidden = !isSelected;
-          if (svg) svg.hidden = !isSelected;
+          if (svg) setElHidden(svg, particlesActive || !isSelected);
         });
+
+        if (window.DhruvParticles && typeof window.DhruvParticles.setDiscipline === "function") {
+          window.DhruvParticles.setDiscipline(key);
+        }
+
         if (meta[key]) {
           if (stageTag) stageTag.textContent = meta[key].tag;
           if (stageFooter) stageFooter.textContent = meta[key].footer;
@@ -676,27 +695,89 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Static Desktop Footer MOTION Pill (Phase 3 Reservation)
+     6. Master MOTION ON / OFF Switch (Desktop & Reduced-Motion Aware)
      ------------------------------------------------------------------------ */
-  function initMotionPillReservation() {
+  function initMotionSwitch() {
     var pill = document.getElementById("motion-toggle-pill");
     var label = document.getElementById("motion-pill-label");
-    if (!pill || !label) return;
+    var STORAGE_KEY = "dhruv_motion_pref";
+    var desktopQuery = window.matchMedia("(min-width: 768px)");
+    var finePointerQuery = window.matchMedia("(pointer: fine)");
+    var coarsePointerQuery = window.matchMedia("(pointer: coarse)");
+    var desktopDefaultQuery = window.matchMedia("(min-width: 1024px)");
+    var reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    pill.addEventListener("click", function () {
-      var pressed = pill.getAttribute("aria-pressed") === "true";
-      var next = !pressed;
-      pill.setAttribute("aria-pressed", String(next));
-      document.documentElement.setAttribute("data-motion", next ? "on" : "off");
-      label.textContent = next ? "MOTION ON (PHASE 3)" : "MOTION OFF";
-    });
+    function readPref() {
+      try {
+        return window.localStorage.getItem(STORAGE_KEY);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function writePref(val) {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, val);
+      } catch (e) {
+        /* ignore storage restrictions */
+      }
+    }
+
+    function canRunMotion() {
+      return (
+        desktopQuery.matches &&
+        finePointerQuery.matches &&
+        !coarsePointerQuery.matches &&
+        !reducedMotionQuery.matches &&
+        document.documentElement.getAttribute("data-ship-eligible") === "true"
+      );
+    }
+
+    function applyMotionState() {
+      var pref = readPref();
+      var active = canRunMotion() && (pref === "on" || (pref !== "off" && desktopDefaultQuery.matches));
+      document.documentElement.setAttribute("data-motion", active ? "on" : "off");
+      if (pill) pill.setAttribute("aria-pressed", String(active));
+      if (label) label.textContent = active ? "MOTION ON" : "MOTION OFF";
+      if (window.DhruvParticles && typeof window.DhruvParticles.syncState === "function") {
+        window.DhruvParticles.syncState();
+      }
+    }
+
+    if (pill) {
+      pill.addEventListener("click", function () {
+        if (!canRunMotion()) {
+          applyMotionState();
+          return;
+        }
+        var current = document.documentElement.getAttribute("data-motion") === "on";
+        var next = !current;
+        writePref(next ? "on" : "off");
+        applyMotionState();
+      });
+    }
+
+    [desktopQuery, finePointerQuery, coarsePointerQuery, desktopDefaultQuery, reducedMotionQuery].forEach(
+      function (query) {
+        if (typeof query.addEventListener === "function") {
+          query.addEventListener("change", applyMotionState);
+        } else if (typeof query.addListener === "function") {
+          query.addListener(applyMotionState);
+        }
+      }
+    );
+
+    document.addEventListener("shipcapabilitychange", applyMotionState);
+    window.addEventListener("resize", applyMotionState, { passive: true });
+
+    applyMotionState();
   }
 
   async function bootstrap() {
     initMobileDrawer();
     initDisciplineTabs();
     initProcessShowcase();
-    initMotionPillReservation();
+    initMotionSwitch();
 
     var results = await Promise.all([
       loadJson("site_config.json", FALLBACK_CONFIG),

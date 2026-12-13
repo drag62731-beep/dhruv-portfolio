@@ -3,6 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"
+        }
+      }
+    </script>
     <title>Dhruv | Long-Term Automation &amp; Web Partner</title>
     <meta
       name="description"
@@ -144,64 +152,56 @@
               </div>
             </div>
 
-            <!-- Floating Dark Black Pearl Stage (Reserved for Phase 3 3D Dot Visual) -->
+            <!-- Floating Black Pearl Stage -->
             <div class="hero-right-stage">
-              <div id="hero-dot-stage" class="dot-stage-dark" aria-label="Reserved Hero Dot-Structure Stage">
+              <div id="hero-dot-stage" class="dot-stage-dark hero-ship-stage" aria-label="Black Pearl ship hero visual">
                 <div class="dot-stage-well">
                   <div class="dot-stage-topbar tabular-nums">
                     <span>HARNESS ARCHITECTURE</span>
                     <span class="stage-status-pill">
                       <span class="stage-status-dot" aria-hidden="true"></span>
-                      <span>STATIC STAGE</span>
+                      <span id="hero-stage-mode-label">STATIC SVG FALLBACK</span>
                     </span>
                   </div>
 
-                  <div class="dot-stage-slot" data-phase3-stage="hero">
+                  <div class="dot-stage-slot dot-stage-slot--hero" data-phase3-stage="hero">
+                    <canvas id="hero-particle-canvas" class="stage-canvas hero-ship-canvas" aria-hidden="true" hidden></canvas>
                     <svg
+                      id="hero-fallback-svg"
                       class="stage-svg"
                       viewBox="0 0 380 310"
                       role="img"
-                      aria-label="2D architectural diagram showing an AI model enclosed by deterministic safety hooks and an owner dashboard"
+                      aria-label="Minimal 2D architectural line-art silhouette of a three-mast tall ship"
                     >
-                      <circle cx="42" cy="36" r="2.5" class="svg-dot-dark" />
-                      <circle cx="116" cy="36" r="2.5" class="svg-dot-dark" />
-                      <circle cx="190" cy="36" r="2.5" class="svg-dot-dark" />
-                      <circle cx="264" cy="36" r="2.5" class="svg-dot-dark" />
-                      <circle cx="338" cy="36" r="2.5" class="svg-dot-dark" />
-
-                      <circle cx="42" cy="150" r="2.5" class="svg-dot-dark" />
-                      <circle cx="338" cy="150" r="2.5" class="svg-dot-dark" />
-
-                      <circle cx="42" cy="268" r="2.5" class="svg-dot-dark" />
-                      <circle cx="116" cy="268" r="2.5" class="svg-dot-dark" />
-                      <circle cx="190" cy="268" r="2.5" class="svg-dot-dark" />
-                      <circle cx="264" cy="268" r="2.5" class="svg-dot-dark" />
-                      <circle cx="338" cy="268" r="2.5" class="svg-dot-dark" />
-
-                      <rect x="64" y="64" width="252" height="172" rx="10" fill="none" class="svg-stroke-hairline-dark" stroke-width="1.25" />
-                      <rect x="116" y="102" width="148" height="96" rx="6" fill="none" class="svg-stroke-accent" stroke-width="1.75" />
-
-                      <line x1="190" y1="46" x2="190" y2="102" class="svg-stroke-light" stroke-width="1.25" stroke-dasharray="3 3" />
-                      <line x1="190" y1="198" x2="190" y2="254" class="svg-stroke-light" stroke-width="1.25" stroke-dasharray="3 3" />
-                      <line x1="46" y1="150" x2="116" y2="150" class="svg-stroke-light" stroke-width="1.25" />
-                      <line x1="264" y1="150" x2="334" y2="150" class="svg-stroke-light" stroke-width="1.25" />
-
-                      <circle cx="64" cy="64" r="4" class="svg-ink-on-dark" />
-                      <circle cx="316" cy="64" r="4" class="svg-ink-on-dark" />
-                      <circle cx="64" cy="236" r="4" class="svg-ink-on-dark" />
-                      <circle cx="316" cy="236" r="4" class="svg-ink-on-dark" />
-
-                      <circle cx="116" cy="150" r="5" class="svg-accent" />
-                      <circle cx="190" cy="150" r="8" class="svg-accent" />
-                      <circle cx="264" cy="150" r="5" class="svg-accent" />
-
-                      <text x="190" y="132" text-anchor="middle" font-size="11" font-weight="600" class="svg-ink-on-dark">AI ENGINE CORE</text>
-                      <text x="190" y="182" text-anchor="middle" font-size="10" class="svg-ink-on-dark-muted">SAFETY HOOKS + HARNESS</text>
+                      <circle cx="38" cy="36" r="2" class="svg-dot-dark" />
+                      <circle cx="114" cy="36" r="2" class="svg-dot-dark" />
+                      <circle cx="196" cy="36" r="2" class="svg-dot-dark" />
+                      <circle cx="274" cy="36" r="2" class="svg-dot-dark" />
+                      <circle cx="342" cy="36" r="2" class="svg-dot-dark" />
+                      <circle cx="38" cy="274" r="2" class="svg-dot-dark" />
+                      <circle cx="342" cy="274" r="2" class="svg-dot-dark" />
+                      <line x1="34" y1="252" x2="346" y2="252" class="svg-stroke-hairline-dark" stroke-width="1" stroke-dasharray="3 4" />
+                      <line x1="114" y1="214" x2="114" y2="96" class="svg-stroke-light" stroke-width="1.35" />
+                      <line x1="196" y1="224" x2="196" y2="48" class="svg-stroke-light" stroke-width="1.5" />
+                      <line x1="274" y1="215" x2="274" y2="76" class="svg-stroke-light" stroke-width="1.35" />
+                      <line x1="100" y1="112" x2="138" y2="112" class="svg-stroke-light" stroke-width="1.15" />
+                      <line x1="176" y1="64" x2="224" y2="64" class="svg-stroke-light" stroke-width="1.15" />
+                      <line x1="170" y1="120" x2="236" y2="120" class="svg-stroke-light" stroke-width="1.25" />
+                      <line x1="256" y1="92" x2="304" y2="92" class="svg-stroke-light" stroke-width="1.15" />
+                      <path d="M114 114 Q142 148 114 188 L154 184 Q170 148 144 114 Z" fill="none" class="svg-stroke-gold" stroke-width="1.35" stroke-linejoin="round" />
+                      <path d="M196 122 Q232 160 196 202 L242 197 Q262 158 238 122 Z" fill="none" class="svg-stroke-accent" stroke-width="1.65" stroke-linejoin="round" />
+                      <path d="M196 66 Q224 90 196 114 L230 111 Q244 90 226 66 Z" fill="none" class="svg-stroke-accent" stroke-width="1.45" stroke-linejoin="round" />
+                      <path d="M274 94 Q306 136 274 186 L314 182 Q332 136 306 94 Z" fill="none" class="svg-stroke-gold" stroke-width="1.35" stroke-linejoin="round" />
+                      <path d="M274 80 L344 184 L300 206" fill="none" class="svg-stroke-hairline-dark" stroke-width="1.15" />
+                      <path d="M56 198 L98 198 L104 214 Q196 226 306 208 L290 244 Q184 250 74 244 L56 198 Z" fill="none" class="svg-stroke-light" stroke-width="1.5" stroke-linejoin="round" />
+                      <line x1="306" y1="208" x2="352" y2="182" class="svg-stroke-light" stroke-width="1.5" stroke-linecap="round" />
+                      <line x1="68" y1="229" x2="294" y2="226" class="svg-stroke-accent" stroke-width="1.25" />
+                      <circle cx="62" cy="192" r="3" class="svg-accent" />
                     </svg>
                   </div>
 
                   <div class="dot-stage-bottombar tabular-nums">
-                    <span>Workflow First, Tech Second</span>
+                    <span>NAVIGATING COMPLEX WORKFLOWS</span>
                     <span>Build · Train · Grow</span>
                   </div>
                 </div>
@@ -271,102 +271,87 @@
               <div class="dot-stage-well">
                 <div class="dot-stage-topbar tabular-nums">
                   <span id="discipline-stage-tag">DISCIPLINE 01 · BUILD</span>
-                  <span>2D VECTOR STAGE</span>
+                  <span id="disciplines-stage-mode-label">2D VECTOR STAGE</span>
                 </div>
 
-                <div class="dot-stage-slot">
-                  <!-- Build SVG -->
+                <div class="dot-stage-slot dot-stage-slot--disciplines" data-phase3-stage="disciplines">
+                  <canvas id="disciplines-particle-canvas" class="stage-canvas" aria-hidden="true" hidden></canvas>
+
+                  <!-- Build Fallback SVG: Nested Geometric Squares -->
                   <svg
                     id="discipline-svg-build"
                     class="stage-svg"
-                    viewBox="0 0 380 250"
+                    viewBox="0 0 380 260"
                     role="img"
-                    aria-label="Build discipline 2D vector diagram showing custom web storefront, safety hooks, and schema guard"
+                    aria-label="Minimal geometric nested squares diagram representing modular system architecture"
                   >
-                    <circle cx="40" cy="36" r="2.5" class="svg-dot-dark" />
-                    <circle cx="190" cy="36" r="2.5" class="svg-dot-dark" />
-                    <circle cx="340" cy="36" r="2.5" class="svg-dot-dark" />
-                    <circle cx="40" cy="214" r="2.5" class="svg-dot-dark" />
-                    <circle cx="190" cy="214" r="2.5" class="svg-dot-dark" />
-                    <circle cx="340" cy="214" r="2.5" class="svg-dot-dark" />
+                    <circle cx="38" cy="32" r="2" class="svg-dot-dark" />
+                    <circle cx="342" cy="32" r="2" class="svg-dot-dark" />
+                    <circle cx="38" cy="228" r="2" class="svg-dot-dark" />
+                    <circle cx="342" cy="228" r="2" class="svg-dot-dark" />
 
-                    <line x1="130" y1="125" x2="155" y2="125" class="svg-stroke-light" stroke-width="1.5" />
-                    <line x1="225" y1="125" x2="250" y2="125" class="svg-stroke-light" stroke-width="1.5" />
+                    <line x1="190" y1="36" x2="190" y2="224" class="svg-stroke-hairline-dark" stroke-width="1" stroke-dasharray="3 4" />
+                    <line x1="86" y1="130" x2="294" y2="130" class="svg-stroke-hairline-dark" stroke-width="1" stroke-dasharray="3 4" />
 
-                    <rect x="34" y="88" width="96" height="74" rx="6" fill="none" class="svg-stroke-hairline-dark" stroke-width="1.25" />
-                    <text x="82" y="121" text-anchor="middle" font-size="11" font-weight="600" class="svg-ink-on-dark">WEB UI</text>
-                    <text x="82" y="139" text-anchor="middle" font-size="9" class="svg-ink-on-dark-muted">Input Form</text>
-
-                    <rect x="155" y="76" width="70" height="98" rx="6" fill="none" class="svg-stroke-accent" stroke-width="1.75" />
-                    <circle cx="190" cy="112" r="6" class="svg-accent" />
-                    <text x="190" y="138" text-anchor="middle" font-size="10" font-weight="700" class="svg-ink-on-dark">HARNESS</text>
-                    <text x="190" y="154" text-anchor="middle" font-size="9" class="svg-ink-on-dark-muted">Verified</text>
-
-                    <rect x="250" y="88" width="96" height="74" rx="6" fill="none" class="svg-stroke-hairline-dark" stroke-width="1.25" />
-                    <text x="298" y="121" text-anchor="middle" font-size="11" font-weight="600" class="svg-ink-on-dark">OUTPUT</text>
-                    <text x="298" y="139" text-anchor="middle" font-size="9" class="svg-ink-on-dark-muted">Clean Schema</text>
+                    <rect x="114" y="54" width="152" height="152" fill="none" class="svg-stroke-light" stroke-width="1.35" />
+                    <rect x="134" y="74" width="112" height="112" fill="none" class="svg-stroke-gold" stroke-width="1.35" transform="rotate(15 190 130)" />
+                    <rect x="152" y="92" width="76" height="76" fill="none" class="svg-stroke-light" stroke-width="1.35" />
+                    <rect x="170" y="110" width="40" height="40" fill="none" class="svg-stroke-accent" stroke-width="1.75" transform="rotate(45 190 130)" />
+                    <circle cx="190" cy="130" r="4.5" class="svg-accent" />
                   </svg>
 
-                  <!-- Train SVG -->
+                  <!-- Train Fallback SVG: Concentric Circles -->
                   <svg
                     id="discipline-svg-train"
                     class="stage-svg"
-                    viewBox="0 0 380 250"
+                    viewBox="0 0 380 260"
                     role="img"
-                    aria-label="Train discipline 2D vector diagram showing owner and team guided by clear automation rules"
+                    aria-label="Minimal concentric circles diagram representing iterative workflow alignment"
                     hidden
                   >
-                    <circle cx="40" cy="36" r="2.5" class="svg-dot-dark" />
-                    <circle cx="190" cy="36" r="2.5" class="svg-dot-dark" />
-                    <circle cx="340" cy="36" r="2.5" class="svg-dot-dark" />
-                    <circle cx="40" cy="214" r="2.5" class="svg-dot-dark" />
-                    <circle cx="190" cy="214" r="2.5" class="svg-dot-dark" />
-                    <circle cx="340" cy="214" r="2.5" class="svg-dot-dark" />
+                    <circle cx="38" cy="32" r="2" class="svg-dot-dark" />
+                    <circle cx="342" cy="32" r="2" class="svg-dot-dark" />
+                    <circle cx="38" cy="228" r="2" class="svg-dot-dark" />
+                    <circle cx="342" cy="228" r="2" class="svg-dot-dark" />
 
-                    <rect x="52" y="64" width="276" height="122" rx="8" fill="none" class="svg-stroke-hairline-dark" stroke-width="1.25" />
-                    <line x1="114" y1="125" x2="266" y2="125" class="svg-stroke-accent" stroke-width="1.5" />
+                    <line x1="88" y1="130" x2="292" y2="130" class="svg-stroke-hairline-dark" stroke-width="1" stroke-dasharray="3 4" />
+                    <line x1="190" y1="36" x2="190" y2="224" class="svg-stroke-hairline-dark" stroke-width="1" stroke-dasharray="3 4" />
 
-                    <circle cx="114" cy="125" r="7" class="svg-ink-on-dark" />
-                    <text x="114" y="152" text-anchor="middle" font-size="10" font-weight="600" class="svg-ink-on-dark">OWNER</text>
-
-                    <circle cx="190" cy="125" r="8" class="svg-accent" />
-                    <text x="190" y="104" text-anchor="middle" font-size="10" font-weight="700" class="svg-ink-on-dark">HANDS-ON TRAINING</text>
-
-                    <circle cx="266" cy="125" r="7" class="svg-ink-on-dark" />
-                    <text x="266" y="152" text-anchor="middle" font-size="10" font-weight="600" class="svg-ink-on-dark">TEAM FLOW</text>
+                    <circle cx="190" cy="130" r="88" fill="none" class="svg-stroke-hairline-dark" stroke-width="1.25" />
+                    <circle cx="190" cy="130" r="68" fill="none" class="svg-stroke-light" stroke-width="1.35" />
+                    <circle cx="190" cy="130" r="48" fill="none" class="svg-stroke-gold" stroke-width="1.45" />
+                    <circle cx="190" cy="130" r="28" fill="none" class="svg-stroke-accent" stroke-width="1.65" />
+                    <circle cx="190" cy="130" r="6" class="svg-accent" />
                   </svg>
 
-                  <!-- Grow SVG -->
+                  <!-- Grow Fallback SVG: Overlapping Orbital Ellipses -->
                   <svg
                     id="discipline-svg-grow"
                     class="stage-svg"
-                    viewBox="0 0 380 250"
+                    viewBox="0 0 380 260"
                     role="img"
-                    aria-label="Grow discipline 2D vector diagram showing daily operational data revealing leaks and revenue levers"
+                    aria-label="Minimal overlapping orbital ellipses diagram representing connected operational growth"
                     hidden
                   >
-                    <circle cx="40" cy="36" r="2.5" class="svg-dot-dark" />
-                    <circle cx="190" cy="36" r="2.5" class="svg-dot-dark" />
-                    <circle cx="340" cy="36" r="2.5" class="svg-dot-dark" />
-                    <circle cx="40" cy="214" r="2.5" class="svg-dot-dark" />
-                    <circle cx="190" cy="214" r="2.5" class="svg-dot-dark" />
-                    <circle cx="340" cy="214" r="2.5" class="svg-dot-dark" />
+                    <circle cx="38" cy="32" r="2" class="svg-dot-dark" />
+                    <circle cx="342" cy="32" r="2" class="svg-dot-dark" />
+                    <circle cx="38" cy="228" r="2" class="svg-dot-dark" />
+                    <circle cx="342" cy="228" r="2" class="svg-dot-dark" />
 
-                    <line x1="60" y1="186" x2="320" y2="186" class="svg-stroke-hairline-dark" stroke-width="1.25" />
-                    <polyline points="72,162 148,144 224,114 304,76" fill="none" class="svg-stroke-accent" stroke-width="2" />
+                    <ellipse cx="190" cy="130" rx="108" ry="42" fill="none" class="svg-stroke-light" stroke-width="1.35" transform="rotate(-32 190 130)" />
+                    <ellipse cx="190" cy="130" rx="108" ry="42" fill="none" class="svg-stroke-gold" stroke-width="1.35" transform="rotate(32 190 130)" />
+                    <ellipse cx="190" cy="130" rx="108" ry="42" fill="none" class="svg-stroke-hairline-dark" stroke-width="1.25" />
 
-                    <circle cx="72" cy="162" r="5" class="svg-ink-on-dark" />
-                    <circle cx="148" cy="144" r="5" class="svg-ink-on-dark" />
-                    <circle cx="224" cy="114" r="6" class="svg-accent" />
-                    <circle cx="304" cy="76" r="7" class="svg-accent" />
-
-                    <text x="190" y="206" text-anchor="middle" font-size="10" font-weight="600" class="svg-ink-on-dark-muted">OPS LOGS TO DATA-DRIVEN GROWTH</text>
+                    <circle cx="190" cy="130" r="6" class="svg-accent" />
+                    <circle cx="136" cy="96" r="3.5" class="svg-ink-on-dark" />
+                    <circle cx="244" cy="164" r="3.5" class="svg-gold" />
+                    <circle cx="268" cy="98" r="3.5" class="svg-accent" />
                   </svg>
                 </div>
 
                 <div class="dot-stage-bottombar tabular-nums">
                   <span id="discipline-stage-footer">Custom Web + Verified Harness</span>
-                  <span>Phase 3 3D Slot</span>
+                  <span>Interactive 3D Stage</span>
                 </div>
               </div>
             </div>
@@ -804,18 +789,20 @@
 
         <div class="footer-bottom">
           <span class="footer-copyright">Dhruv. Workflow first, technology second.</span>
-          <button
-            type="button"
-            id="motion-toggle-pill"
-            class="motion-pill-desktop"
-            aria-pressed="false"
-          >
-            <span class="motion-pill-dot" aria-hidden="true"></span>
-            <span id="motion-pill-label">MOTION OFF</span>
-          </button>
         </div>
       </div>
     </footer>
+
+    <!-- Floating Master MOTION ON / OFF Toggle (Desktop >= 1024px) -->
+    <button
+      type="button"
+      id="motion-toggle-pill"
+      class="motion-pill-desktop"
+      aria-pressed="false"
+    >
+      <span class="motion-pill-dot" aria-hidden="true"></span>
+      <span id="motion-pill-label">MOTION OFF</span>
+    </button>
 
     <!-- Accessible Project Architecture Modal -->
     <dialog id="project-modal" class="project-dialog" aria-labelledby="modal-project-title">
@@ -859,6 +846,8 @@
       </div>
     </dialog>
 
+    <script src="js/particles.js"></script>
     <script src="js/main.js"></script>
+    <script type="module" src="./js/ship-hero.js"></script>
   </body>
 </html>
