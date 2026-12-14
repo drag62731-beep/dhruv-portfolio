@@ -1,6 +1,6 @@
 /* ==========================================================================
-   js/main.js: Phase 2 Static Portfolio Interactions Only
-   Zero GSAP, zero Lenis, zero 3D canvas code.
+   js/main.js: Portfolio Interactions and Motion Lifecycle
+   Stage 1 and Stage 2 canvases remain in their dedicated scripts.
    ========================================================================== */
 
 (function () {
@@ -95,6 +95,407 @@
     return String(text || "").replace(/\u2014/g, ": ");
   }
 
+  var motionContext = null;
+  var motionMedia = null;
+  var mobileRevealObserver = null;
+  var mobileRevealSeen = new WeakSet();
+  var cursorNode = null;
+  var cursorEnabled = false;
+  var cursorFrame = 0;
+  var cursorLastFrame = 0;
+  var cursorX = 0;
+  var cursorY = 0;
+  var cursorTargetX = 0;
+  var cursorTargetY = 0;
+
+  function createLabelSpan(label, className) {
+    var wrapper = document.createElement("span");
+    wrapper.className = className + " motion-text-label";
+    wrapper.setAttribute("aria-hidden", "true");
+    wrapper.textContent = label;
+    return wrapper;
+  }
+
+  function createMotionArrow(arrow, className) {
+    var arrowVisual = document.createElement("span");
+    arrowVisual.className = className;
+    if (arrow === "↗") arrowVisual.classList.add("motion-arrow--up-right");
+    arrowVisual.setAttribute("aria-hidden", "true");
+    arrowVisual.textContent = arrow;
+    return arrowVisual;
+  }
+
+  function prepareMotionControls() {
+    document.querySelectorAll('[data-motion-group~="a"]').forEach(function (element) {
+      var label = element.getAttribute("data-motion-label") || element.textContent.trim();
+      var arrow = element.getAttribute("data-motion-arrow") || "↗";
+      var inner = document.createElement("span");
+      inner.className = "btn-inner";
+      if (!element.hasAttribute("aria-label")) element.setAttribute("aria-label", label);
+      inner.append(
+        createLabelSpan(label, "motion-a-label"),
+        createMotionArrow(arrow, "motion-arrow")
+      );
+      element.replaceChildren(inner);
+    });
+
+    document.querySelectorAll('[data-motion-group~="b"]:not(.btn-ghost)').forEach(function (element) {
+      var label = element.getAttribute("data-motion-label") || element.textContent.trim();
+      var arrow = element.getAttribute("data-motion-arrow") || "→";
+      var leading = element.getAttribute("data-motion-arrow-position") === "leading" || arrow === "←";
+      var track = document.createElement("span");
+      var labelVisual = createLabelSpan(label, "swap-label motion-b-label");
+      var incomingArrow = createMotionArrow(arrow, "swap-arrow swap-arrow--in");
+      var outgoingArrow = createMotionArrow(arrow, "swap-arrow swap-arrow--out");
+      track.className = "arrow-swap-track" + (leading ? " arrow-swap-track--left" : "");
+      if (!element.hasAttribute("aria-label")) element.setAttribute("aria-label", label);
+      if (leading) track.append(outgoingArrow, labelVisual, incomingArrow);
+      else track.append(incomingArrow, labelVisual, outgoingArrow);
+      element.replaceChildren(track);
+    });
+
+    document.querySelectorAll('[data-motion-group~="b"].btn-ghost').forEach(function (element) {
+      var label = element.getAttribute("data-motion-label") || element.textContent.trim();
+      var arrow = element.getAttribute("data-motion-arrow") || "↓";
+      if (!element.hasAttribute("aria-label")) element.setAttribute("aria-label", label);
+      element.replaceChildren(
+        createLabelSpan(label, "motion-b-label"),
+        createMotionArrow(arrow, "motion-arrow")
+      );
+    });
+
+    document.querySelectorAll('[data-motion-group~="c"]:not([data-motion-group~="b"])').forEach(function (element) {
+      var label = element.getAttribute("data-motion-label") || element.textContent.trim();
+      if (!element.hasAttribute("aria-label")) element.setAttribute("aria-label", label);
+      element.replaceChildren(createLabelSpan(label, "motion-roll-label"));
+    });
+  }
+
+  function initRollingText() {
+    document.querySelectorAll("[data-roll-text]").forEach(function (element) {
+      if (element.getAttribute("data-roll-initialized") === "true") return;
+
+      var label = element.querySelector(".motion-text-label");
+      if (!label) return;
+
+      var originalText = label.textContent;
+      if (!element.hasAttribute("aria-label")) element.setAttribute("aria-label", originalText);
+      label.setAttribute("aria-hidden", "true");
+
+      var characters = Array.from(originalText);
+      var total = characters.length;
+      label.replaceChildren();
+
+      characters.forEach(function (character, index) {
+        if (character === " ") {
+          var space = document.createElement("span");
+          space.className = "roll-space";
+          space.setAttribute("aria-hidden", "true");
+          space.textContent = "\u00a0";
+          label.appendChild(space);
+          return;
+        }
+
+        var charMask = document.createElement("span");
+        charMask.className = "roll-char";
+        charMask.setAttribute("aria-hidden", "true");
+
+        var stack = document.createElement("span");
+        stack.className = "roll-stack";
+        stack.style.setProperty("--i", String(index));
+        stack.style.setProperty("--ri", String(total - 1 - index));
+
+        var glyph = document.createElement("span");
+        glyph.className = "roll-glyph";
+        glyph.textContent = character;
+
+        var clone = document.createElement("span");
+        clone.className = "roll-glyph roll-glyph--clone";
+        clone.textContent = character;
+
+        stack.append(glyph, clone);
+        charMask.appendChild(stack);
+        label.appendChild(charMask);
+      });
+
+      element.setAttribute("data-roll-initialized", "true");
+    });
+  }
+
+  function motionCanRun() {
+    return (
+      document.documentElement.getAttribute("data-motion") === "on" &&
+      window.matchMedia("(min-width: 768px)").matches &&
+      window.matchMedia("(pointer: fine)").matches &&
+      !window.matchMedia("(pointer: coarse)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+  }
+
+  function installScrollMotion() {
+    if (!window.gsap || !window.ScrollTrigger || motionMedia) return;
+
+    var gsap = window.gsap;
+    gsap.registerPlugin(window.ScrollTrigger);
+    motionMedia = gsap.matchMedia();
+    motionMedia.add(
+      "(min-width: 768px) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+      function () {
+        if (!motionCanRun()) return;
+
+        motionContext = gsap.context(function () {
+          var heroWords = document.querySelectorAll("#hero-heading .hero-word");
+          if (heroWords.length) {
+            gsap.fromTo(
+              heroWords,
+              { opacity: 0, y: 14, filter: "blur(5px)" },
+              {
+                opacity: 1,
+                y: 0,
+                filter: "blur(0px)",
+                duration: 0.65,
+                stagger: 0.04,
+                ease: "power3.out",
+                clearProps: "filter,transform,opacity"
+              }
+            );
+          }
+
+          var sectionRules = [
+            { id: "about", cards: "article, .analogy-callout, .disciplines-panel" },
+            { id: "process", cards: "article, .process-detail-box" },
+            { id: "fit", cards: "article, .fit-card" },
+            { id: "work", cards: "#prototypes-grid > *" },
+            { id: "contact", cards: ".contact-form-card" }
+          ];
+
+          sectionRules.forEach(function (rule) {
+            var section = document.getElementById(rule.id);
+            if (!section) return;
+
+            section.querySelectorAll(".section-title").forEach(function (heading) {
+              gsap.fromTo(
+                heading,
+                { opacity: 0, y: 18, filter: "blur(6px)" },
+                {
+                  opacity: 1,
+                  y: 0,
+                  filter: "blur(0px)",
+                  duration: 0.75,
+                  ease: "power3.out",
+                  clearProps: "filter,transform,opacity",
+                  scrollTrigger: { trigger: heading, start: "top 84%", once: true }
+                }
+              );
+            });
+
+            var cards = section.querySelectorAll(rule.cards);
+            if (cards.length) {
+              gsap.fromTo(
+                cards,
+                { opacity: 0, y: 16 },
+                {
+                  opacity: 1,
+                  y: 0,
+                  duration: 0.75,
+                  stagger: 0.08,
+                  ease: "power3.out",
+                  clearProps: "filter,transform,opacity",
+                  scrollTrigger: { trigger: section, start: "top 84%", once: true }
+                }
+              );
+            }
+          });
+        }, document);
+
+        window.ScrollTrigger.refresh();
+        return function () {
+          if (motionContext) {
+            motionContext.revert();
+            motionContext = null;
+          }
+        };
+      }
+    );
+  }
+
+  function createCursor() {
+    if (cursorNode) return;
+    cursorNode = document.createElement("span");
+    cursorNode.className = "amber-cursor";
+    cursorNode.setAttribute("aria-hidden", "true");
+    var dot = document.createElement("span");
+    dot.className = "amber-cursor-dot";
+    cursorNode.appendChild(dot);
+    document.body.appendChild(cursorNode);
+  }
+
+  function cursorInteractiveTarget(target) {
+    if (!(target instanceof Element)) return null;
+    return target.closest("a, button, [role='button'], input, select, textarea");
+  }
+
+  function hideCursor() {
+    if (cursorNode) {
+      cursorNode.classList.remove("is-visible");
+      cursorNode.removeAttribute("data-hover");
+    }
+  }
+
+  function onCursorPointerMove(event) {
+    cursorTargetX = event.clientX;
+    cursorTargetY = event.clientY;
+    if (cursorNode) {
+      var firstVisibleMove = !cursorNode.classList.contains("is-visible");
+      cursorNode.classList.add("is-visible");
+      if (cursorInteractiveTarget(event.target)) cursorNode.setAttribute("data-hover", "true");
+      else cursorNode.removeAttribute("data-hover");
+      if (firstVisibleMove) {
+        cursorX = cursorTargetX;
+        cursorY = cursorTargetY;
+        cursorNode.style.transform = "translate3d(" + cursorX + "px, " + cursorY + "px, 0)";
+      }
+      if (!cursorFrame) {
+        cursorFrame = window.requestAnimationFrame(updateCursorPosition);
+      }
+    }
+  }
+
+  function updateCursorPosition(now) {
+    cursorFrame = 0;
+    if (!cursorEnabled || !cursorNode) return;
+    var elapsed = cursorLastFrame ? Math.min(0.05, (now - cursorLastFrame) / 1000) : 1 / 60;
+    cursorLastFrame = now;
+    var ease = 1 - Math.exp(-22 * elapsed);
+    cursorX += (cursorTargetX - cursorX) * ease;
+    cursorY += (cursorTargetY - cursorY) * ease;
+    cursorNode.style.transform = "translate3d(" + cursorX + "px, " + cursorY + "px, 0)";
+
+    var dx = cursorTargetX - cursorX;
+    var dy = cursorTargetY - cursorY;
+    if (dx * dx + dy * dy < 0.04) {
+      cursorX = cursorTargetX;
+      cursorY = cursorTargetY;
+      cursorNode.style.transform = "translate3d(" + cursorX + "px, " + cursorY + "px, 0)";
+      cursorLastFrame = 0;
+      return;
+    }
+    cursorFrame = window.requestAnimationFrame(updateCursorPosition);
+  }
+
+  function stopCursor() {
+    if (!cursorEnabled) return;
+    cursorEnabled = false;
+    document.removeEventListener("pointermove", onCursorPointerMove, true);
+    document.removeEventListener("pointerleave", hideCursor, true);
+    window.removeEventListener("blur", hideCursor);
+    if (cursorFrame) window.cancelAnimationFrame(cursorFrame);
+    cursorFrame = 0;
+    cursorLastFrame = 0;
+    hideCursor();
+    document.documentElement.removeAttribute("data-custom-cursor");
+  }
+
+  function startCursor() {
+    if (cursorEnabled || !motionCanRun()) return;
+    createCursor();
+    cursorEnabled = true;
+    document.documentElement.setAttribute("data-custom-cursor", "true");
+    document.addEventListener("pointermove", onCursorPointerMove, true);
+    document.addEventListener("pointerleave", hideCursor, true);
+    window.addEventListener("blur", hideCursor);
+  }
+
+  function syncMotionEffects() {
+    if (motionCanRun()) {
+      installScrollMotion();
+      startCursor();
+      return;
+    }
+
+    stopCursor();
+    if (motionContext) {
+      motionContext.revert();
+      motionContext = null;
+    }
+    if (motionMedia) {
+      motionMedia.revert();
+      motionMedia = null;
+    }
+  }
+
+  function clearMobileScrollReveals() {
+    if (mobileRevealObserver) {
+      mobileRevealObserver.disconnect();
+      mobileRevealObserver = null;
+    }
+
+    document.querySelectorAll(".mobile-reveal").forEach(function (element) {
+      element.classList.remove("mobile-reveal", "is-revealed");
+    });
+    document.documentElement.removeAttribute("data-mobile-reveals");
+  }
+
+  function syncMobileScrollReveals() {
+    var mobileViewport =
+      window.matchMedia("(max-width: 767px)").matches ||
+      window.matchMedia("(pointer: coarse)").matches;
+    var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!mobileViewport || reducedMotion || !("IntersectionObserver" in window)) {
+      clearMobileScrollReveals();
+      return;
+    }
+
+    if (mobileRevealObserver) return;
+
+    var targets = Array.from(
+      document.querySelectorAll(
+        ".section-title, .dot-stage-dark, .analogy-callout, .disciplines-panel, " +
+          ".process-card, .fit-card, #prototypes-grid > .card, .contact-form-card"
+      )
+    );
+    var pendingTargets = [];
+
+    targets.forEach(function (element) {
+      element.classList.add("mobile-reveal");
+      if (mobileRevealSeen.has(element)) {
+        element.classList.add("is-revealed");
+      } else {
+        pendingTargets.push(element);
+      }
+    });
+
+    document.documentElement.setAttribute("data-mobile-reveals", "on");
+    if (!pendingTargets.length) return;
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        if (mobileRevealObserver !== observer) return;
+
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          mobileRevealSeen.add(entry.target);
+          entry.target.classList.add("is-revealed");
+          observer.unobserve(entry.target);
+        });
+
+        if (pendingTargets.every(function (element) {
+          return mobileRevealSeen.has(element);
+        })) {
+          observer.disconnect();
+          mobileRevealObserver = null;
+        }
+      },
+      { threshold: 0.12 }
+    );
+
+    mobileRevealObserver = observer;
+    pendingTargets.forEach(function (element) {
+      observer.observe(element);
+    });
+  }
+
   async function loadJson(path, fallback) {
     try {
       var res = await fetch(path, { cache: "no-store" });
@@ -115,17 +516,39 @@
     var scrim = document.getElementById("mobile-drawer-scrim");
     var iconBars = document.getElementById("menu-icon-bars");
     var iconClose = document.getElementById("menu-icon-close");
+    var closeTimer = 0;
 
     if (!toggleBtn || !drawer) return;
 
     function setOpen(open) {
-      drawer.hidden = !open;
+      if (closeTimer) {
+        window.clearTimeout(closeTimer);
+        closeTimer = 0;
+      }
       toggleBtn.setAttribute("aria-expanded", String(open));
       toggleBtn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
       setElHidden(iconBars, open);
       setElHidden(iconClose, !open);
-      if (open && closeBtn) {
-        closeBtn.focus();
+      if (open) {
+        drawer.hidden = false;
+        drawer.inert = false;
+        drawer.removeAttribute("aria-hidden");
+        window.requestAnimationFrame(function () {
+          if (toggleBtn.getAttribute("aria-expanded") === "true") {
+            drawer.classList.add("is-open");
+          }
+        });
+        if (closeBtn) closeBtn.focus();
+      } else {
+        drawer.classList.remove("is-open");
+        drawer.inert = true;
+        drawer.setAttribute("aria-hidden", "true");
+        closeTimer = window.setTimeout(function () {
+          if (toggleBtn.getAttribute("aria-expanded") === "false") {
+            drawer.hidden = true;
+          }
+          closeTimer = 0;
+        }, 240);
       }
     }
 
@@ -425,9 +848,9 @@
           pillsHtml +
           "</div>" +
           '<div class="card-footer">' +
-          '<button type="button" class="btn btn-secondary js-open-prototype" data-project-id="' +
+          '<button type="button" class="btn btn-secondary js-open-prototype motion-group-b" data-motion-group="b" data-motion-label="View Architecture" data-motion-arrow="→" aria-label="View Architecture" data-project-id="' +
           escapeHtml(proj.id) +
-          '">View Architecture &rarr;</button>' +
+          '">View Architecture →</button>' +
           "</div>" +
           "</article>"
         );
@@ -742,6 +1165,8 @@
       if (window.DhruvParticles && typeof window.DhruvParticles.syncState === "function") {
         window.DhruvParticles.syncState();
       }
+      syncMotionEffects();
+      syncMobileScrollReveals();
     }
 
     if (pill) {
@@ -777,7 +1202,6 @@
     initMobileDrawer();
     initDisciplineTabs();
     initProcessShowcase();
-    initMotionSwitch();
 
     var results = await Promise.all([
       loadJson("site_config.json", FALLBACK_CONFIG),
@@ -789,6 +1213,9 @@
 
     initConfigAndPrototypes(config, projects);
     initDiagnosticForm(config);
+    prepareMotionControls();
+    initRollingText();
+    initMotionSwitch();
   }
 
   if (document.readyState === "loading") {

@@ -391,11 +391,13 @@
   }
 
   function isDesktopParticleCapable() {
-    var desktop = window.matchMedia("(min-width: 1024px)").matches;
+    var splitScreenOrDesktop = window.matchMedia("(min-width: 768px)").matches;
+    var fine = window.matchMedia("(pointer: fine)").matches;
     var coarse = window.matchMedia("(pointer: coarse)").matches;
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var shipEligible = document.documentElement.getAttribute("data-ship-eligible") === "true";
     var motionAttr = document.documentElement.getAttribute("data-motion") === "on";
-    return desktop && !coarse && !reduced && motionAttr;
+    return splitScreenOrDesktop && fine && !coarse && !reduced && shipEligible && motionAttr;
   }
 
   function syncState() {
@@ -452,6 +454,23 @@
   }
 
   document.addEventListener("visibilitychange", syncState);
+  document.addEventListener("shipcapabilitychange", syncState);
+
+  [
+    "(min-width: 768px)",
+    "(pointer: fine)",
+    "(pointer: coarse)",
+    "(prefers-reduced-motion: reduce)"
+  ].forEach(function (query) {
+    var mediaQuery = window.matchMedia(query);
+    if (typeof mediaQuery.addEventListener === "function") {
+      mediaQuery.addEventListener("change", syncState);
+    } else if (typeof mediaQuery.addListener === "function") {
+      mediaQuery.addListener(syncState);
+    }
+  });
+
+  window.addEventListener("resize", syncState, { passive: true });
 
   window.DhruvParticles = {
     syncState: syncState,

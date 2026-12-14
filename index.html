@@ -43,15 +43,15 @@
         </a>
 
         <nav class="nav-links" aria-label="Primary Navigation">
-          <a href="#about" class="nav-link">About</a>
-          <a href="#process" class="nav-link">Process</a>
-          <a href="#fit" class="nav-link">Workflow Fit</a>
-          <a href="#work" class="nav-link" data-prototypes-nav>Prototypes</a>
-          <a href="#contact" class="nav-link">Contact</a>
+          <a href="#about" class="nav-link motion-group-c" data-motion-group="c" data-motion-label="About" data-roll-text aria-label="About">About</a>
+          <a href="#process" class="nav-link motion-group-c" data-motion-group="c" data-motion-label="Process" data-roll-text aria-label="Process">Process</a>
+          <a href="#fit" class="nav-link motion-group-c" data-motion-group="c" data-motion-label="Workflow Fit" data-roll-text aria-label="Workflow Fit">Workflow Fit</a>
+          <a href="#work" class="nav-link motion-group-c" data-motion-group="c" data-motion-label="Prototypes" data-roll-text aria-label="Prototypes" data-prototypes-nav>Prototypes</a>
+          <a href="#contact" class="nav-link motion-group-c" data-motion-group="c" data-motion-label="Contact" data-roll-text aria-label="Contact">Contact</a>
         </nav>
 
         <div class="nav-actions">
-          <a href="#contact" class="btn btn-pill nav-desktop-cta">Let's talk &rarr;</a>
+          <a href="#contact" class="btn btn-pill nav-desktop-cta motion-group-b motion-group-c" data-motion-group="b c" data-motion-label="Let's talk" data-motion-arrow="→" data-roll-text aria-label="Let's talk">Let's talk →</a>
           <button
             type="button"
             class="menu-toggle-btn"
@@ -118,7 +118,7 @@
           </nav>
 
           <div class="mobile-drawer-foot">
-            <a href="#contact" class="btn btn-primary mobile-drawer-cta">Check Workflow Fit &rarr;</a>
+            <a href="#contact" class="btn btn-primary motion-group-a mobile-drawer-cta" data-motion-group="a" data-motion-label="Check Workflow Fit" data-motion-arrow="↗" data-roll-text data-roll-stagger="reverse" aria-label="Check Workflow Fit">Check Workflow Fit ↗</a>
             <div class="mobile-drawer-meta tabular-nums">
               <a href="https://wa.me/919166124064" class="drawer-contact-link" data-config-whatsapp>WhatsApp: +91 9166 124 064</a>
               <a href="mailto:bha201542@gmail.com" class="drawer-contact-link" data-config-email>bha201542@gmail.com</a>
@@ -135,8 +135,15 @@
           <div class="hero-grid">
             <div class="hero-top-left">
               <span class="eyebrow" data-slop-allow="hero-kicker-eyebrow">LONG-TERM AUTOMATION &amp; WEB PARTNER</span>
-              <h1 id="hero-heading" class="hero-title" data-slop-allow="mixed-style-headline">
-                We build systems that help your <em>business</em> grow.
+              <h1 id="hero-heading" class="hero-title" aria-label="We build systems that help your business grow." data-slop-allow="mixed-style-headline">
+                <span class="hero-word" aria-hidden="true">We</span>
+                <span class="hero-word" aria-hidden="true">build</span>
+                <span class="hero-word" aria-hidden="true">systems</span>
+                <span class="hero-word" aria-hidden="true">that</span>
+                <span class="hero-word" aria-hidden="true">help</span>
+                <span class="hero-word" aria-hidden="true">your</span>
+                <span class="hero-word" aria-hidden="true"><em>business</em></span>
+                <span class="hero-word" aria-hidden="true">grow.</span>
               </h1>
             </div>
 
@@ -147,8 +154,8 @@
                 training your team, and helping your business grow with your own data.
               </p>
               <div class="cta-row">
-                <a href="#contact" class="btn btn-primary">Check Workflow Fit &rarr;</a>
-                <a href="#process" class="btn btn-ghost">How We Work &darr;</a>
+                <a href="#contact" class="btn btn-primary motion-group-a" data-motion-group="a" data-motion-label="Check Workflow Fit" data-motion-arrow="↗" data-roll-text data-roll-stagger="reverse" aria-label="Check Workflow Fit">Check Workflow Fit ↗</a>
+                <a href="#process" class="btn btn-ghost motion-group-b" data-motion-group="b" data-motion-label="How We Work" data-motion-arrow="↓" data-roll-text aria-label="How We Work">How We Work ↓</a>
               </div>
             </div>
 
@@ -160,44 +167,17 @@
                     <span>HARNESS ARCHITECTURE</span>
                     <span class="stage-status-pill">
                       <span class="stage-status-dot" aria-hidden="true"></span>
-                      <span id="hero-stage-mode-label">STATIC SVG FALLBACK</span>
+                      <span id="hero-stage-mode-label">3D SHIP PREVIEW</span>
                     </span>
                   </div>
 
                   <div class="dot-stage-slot dot-stage-slot--hero" data-phase3-stage="hero">
                     <canvas id="hero-particle-canvas" class="stage-canvas hero-ship-canvas" aria-hidden="true" hidden></canvas>
-                    <svg
-                      id="hero-fallback-svg"
-                      class="stage-svg"
-                      viewBox="0 0 380 310"
-                      role="img"
-                      aria-label="Minimal 2D architectural line-art silhouette of a three-mast tall ship"
-                    >
-                      <circle cx="38" cy="36" r="2" class="svg-dot-dark" />
-                      <circle cx="114" cy="36" r="2" class="svg-dot-dark" />
-                      <circle cx="196" cy="36" r="2" class="svg-dot-dark" />
-                      <circle cx="274" cy="36" r="2" class="svg-dot-dark" />
-                      <circle cx="342" cy="36" r="2" class="svg-dot-dark" />
-                      <circle cx="38" cy="274" r="2" class="svg-dot-dark" />
-                      <circle cx="342" cy="274" r="2" class="svg-dot-dark" />
-                      <line x1="34" y1="252" x2="346" y2="252" class="svg-stroke-hairline-dark" stroke-width="1" stroke-dasharray="3 4" />
-                      <line x1="114" y1="214" x2="114" y2="96" class="svg-stroke-light" stroke-width="1.35" />
-                      <line x1="196" y1="224" x2="196" y2="48" class="svg-stroke-light" stroke-width="1.5" />
-                      <line x1="274" y1="215" x2="274" y2="76" class="svg-stroke-light" stroke-width="1.35" />
-                      <line x1="100" y1="112" x2="138" y2="112" class="svg-stroke-light" stroke-width="1.15" />
-                      <line x1="176" y1="64" x2="224" y2="64" class="svg-stroke-light" stroke-width="1.15" />
-                      <line x1="170" y1="120" x2="236" y2="120" class="svg-stroke-light" stroke-width="1.25" />
-                      <line x1="256" y1="92" x2="304" y2="92" class="svg-stroke-light" stroke-width="1.15" />
-                      <path d="M114 114 Q142 148 114 188 L154 184 Q170 148 144 114 Z" fill="none" class="svg-stroke-gold" stroke-width="1.35" stroke-linejoin="round" />
-                      <path d="M196 122 Q232 160 196 202 L242 197 Q262 158 238 122 Z" fill="none" class="svg-stroke-accent" stroke-width="1.65" stroke-linejoin="round" />
-                      <path d="M196 66 Q224 90 196 114 L230 111 Q244 90 226 66 Z" fill="none" class="svg-stroke-accent" stroke-width="1.45" stroke-linejoin="round" />
-                      <path d="M274 94 Q306 136 274 186 L314 182 Q332 136 306 94 Z" fill="none" class="svg-stroke-gold" stroke-width="1.35" stroke-linejoin="round" />
-                      <path d="M274 80 L344 184 L300 206" fill="none" class="svg-stroke-hairline-dark" stroke-width="1.15" />
-                      <path d="M56 198 L98 198 L104 214 Q196 226 306 208 L290 244 Q184 250 74 244 L56 198 Z" fill="none" class="svg-stroke-light" stroke-width="1.5" stroke-linejoin="round" />
-                      <line x1="306" y1="208" x2="352" y2="182" class="svg-stroke-light" stroke-width="1.5" stroke-linecap="round" />
-                      <line x1="68" y1="229" x2="294" y2="226" class="svg-stroke-accent" stroke-width="1.25" />
-                      <circle cx="62" cy="192" r="3" class="svg-accent" />
-                    </svg>
+                    <img
+                      src="./assets/ship-fallback.png"
+                      alt="The Black Pearl sailing ship in warm late-afternoon light"
+                      class="hero-ship-fallback"
+                    />
                   </div>
 
                   <div class="dot-stage-bottombar tabular-nums">
@@ -351,7 +331,8 @@
 
                 <div class="dot-stage-bottombar tabular-nums">
                   <span id="discipline-stage-footer">Custom Web + Verified Harness</span>
-                  <span>Interactive 3D Stage</span>
+                  <span class="stage-footer-label--3d">Interactive 3D Stage</span>
+                  <span class="stage-footer-label--2d">Interactive 2D Stage</span>
                 </div>
               </div>
             </div>
@@ -361,27 +342,45 @@
               <div class="discipline-tabs" role="group" aria-label="Studio Engagement Disciplines">
                 <button
                   type="button"
-                  class="discipline-tab js-discipline-tab"
+                  class="discipline-tab js-discipline-tab motion-group-a"
+                  data-motion-group="a"
+                  data-motion-label="Build"
+                  data-motion-arrow="↗"
+                  data-roll-text
+                  data-roll-stagger="reverse"
+                  aria-label="Build"
                   aria-pressed="true"
                   data-discipline="build"
                 >
-                  Build
+                  Build ↗
                 </button>
                 <button
                   type="button"
-                  class="discipline-tab js-discipline-tab"
+                  class="discipline-tab js-discipline-tab motion-group-a"
+                  data-motion-group="a"
+                  data-motion-label="Train"
+                  data-motion-arrow="↗"
+                  data-roll-text
+                  data-roll-stagger="reverse"
+                  aria-label="Train"
                   aria-pressed="false"
                   data-discipline="train"
                 >
-                  Train
+                  Train ↗
                 </button>
                 <button
                   type="button"
-                  class="discipline-tab js-discipline-tab"
+                  class="discipline-tab js-discipline-tab motion-group-a"
+                  data-motion-group="a"
+                  data-motion-label="Grow"
+                  data-motion-arrow="↗"
+                  data-roll-text
+                  data-roll-stagger="reverse"
+                  aria-label="Grow"
                   aria-pressed="false"
                   data-discipline="grow"
                 >
-                  Grow
+                  Grow ↗
                 </button>
               </div>
 
@@ -450,18 +449,25 @@
               <button
                 type="button"
                 id="process-prev"
-                class="btn btn-secondary process-nav-btn"
+                class="btn btn-secondary process-nav-btn motion-group-b"
+                data-motion-group="b"
+                data-motion-label="Prev"
+                data-motion-arrow="←"
+                data-motion-arrow-position="leading"
                 aria-label="Previous engagement step"
               >
-                &larr; Prev
+                ← Prev
               </button>
               <button
                 type="button"
                 id="process-next"
-                class="btn btn-secondary process-nav-btn"
+                class="btn btn-secondary process-nav-btn motion-group-b"
+                data-motion-group="b"
+                data-motion-label="Next"
+                data-motion-arrow="→"
                 aria-label="Next engagement step"
               >
-                Next &rarr;
+                Next →
               </button>
             </div>
           </div>
@@ -711,7 +717,7 @@
                 </div>
 
                 <div class="form-actions">
-                  <button type="submit" class="btn btn-primary">Request Workflow Review &rarr;</button>
+                  <button type="submit" class="btn btn-primary motion-group-a" data-motion-group="a" data-motion-label="Request Workflow Review" data-motion-arrow="↗" data-roll-text data-roll-stagger="reverse" aria-label="Request Workflow Review">Request Workflow Review ↗</button>
                 </div>
               </form>
 
@@ -846,8 +852,10 @@
       </div>
     </dialog>
 
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
     <script src="js/particles.js"></script>
-    <script src="js/main.js"></script>
+    <script defer src="js/main.js"></script>
     <script type="module" src="./js/ship-hero.js"></script>
   </body>
 </html>

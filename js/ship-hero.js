@@ -1,10 +1,7 @@
 const stage = document.getElementById("hero-dot-stage");
 const slot = stage?.querySelector(".dot-stage-slot--hero");
 const canvas = document.getElementById("hero-particle-canvas");
-const fallback =
-  document.querySelector(".hero-ship-fallback") ||
-  document.getElementById("hero-fallback-img") ||
-  document.getElementById("hero-fallback-svg");
+const fallback = document.querySelector(".hero-ship-fallback");
 const modeLabel = document.getElementById("hero-stage-mode-label");
 
 if (stage && slot && canvas && fallback) {
@@ -142,11 +139,7 @@ if (stage && slot && canvas && fallback) {
   function showFallback() {
     setHidden(canvas, true);
     setHidden(fallback, false);
-    if (modeLabel) {
-      modeLabel.textContent = fallback.tagName === "IMG"
-        ? "STATIC IMAGE FALLBACK"
-        : "STATIC SVG FALLBACK";
-    }
+    if (modeLabel) modeLabel.textContent = "3D SHIP PREVIEW";
   }
 
   function disposeRenderer() {
@@ -590,6 +583,7 @@ if (stage && slot && canvas && fallback) {
     setHidden(fallback, true);
     if (modeLabel) modeLabel.textContent = "3D SHIP MODEL";
     setModelStatus("loaded");
+
     syncMotionState();
   }
 
