@@ -27,6 +27,7 @@
   /* Single Brand Accent */
   --accent-amber: #C86428;       /* 4 PM Amber */
   --accent-amber-hover: #A94E18; /* Deep 4 PM Amber hover & accessible text accent */
+  --accent-amber-footer-hover: #E7A05B; /* High contrast warm amber for dark footer text */
   --accent-amber-tint: #F4E6D8;  /* Warm amber soft tint for subtle active backgrounds */
   --accent-gold: #E29855;        /* Sunlit Gold for 4 PM particle stages */
 
@@ -53,7 +54,7 @@
   --grid-line-light: rgba(27, 25, 23, 0.06);
   --grid-line-dark: rgba(251, 248, 243, 0.08);
   --scrim-backdrop: rgba(27, 25, 23, 0.56);
-  --sticky-surface-bg: rgba(245, 239, 230, 0.94);
+  --sticky-surface-bg: rgba(245, 239, 230, 0.96);
 
   /* ------------------------------------------------------------------------
      2. TYPOGRAPHY SCALE — 2 Fonts Max (Newsreader + Plus Jakarta Sans)
@@ -99,6 +100,7 @@
   --space-8: 2rem;      /* 32px */
   --space-10: 2.5rem;   /* 40px */
   --space-12: 3rem;     /* 48px */
+  --space-14: 3.5rem;   /* 56px */
   --space-16: 4rem;     /* 64px */
   --space-20: 5rem;     /* 80px */
   --space-24: 6rem;     /* 96px */
@@ -131,7 +133,7 @@
   --z-sticky: 20;
   --z-header: 40;
   --z-drawer: 60;
-  --z-modal: 80;
+  --z-modal: 1000;
 
   --duration-instant: 0ms;
   --duration-fast: 150ms;

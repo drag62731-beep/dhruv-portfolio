@@ -38,9 +38,9 @@
     var cs = getComputedStyle(document.documentElement);
     return {
       amberDeep: parseCssColorToRgb(cs.getPropertyValue("--accent-amber"), [200, 100, 40]),
-      amberBright: [217, 122, 52],
+      amberBright: parseCssColorToRgb(cs.getPropertyValue("--accent-gold"), [226, 152, 85]),
       cream: parseCssColorToRgb(cs.getPropertyValue("--bg-page"), [245, 239, 230]),
-      stone: [194, 181, 166]
+      stone: parseCssColorToRgb(cs.getPropertyValue("--dot-grid-light"), [212, 199, 182])
     };
   }
 
@@ -437,7 +437,6 @@
       },
       { threshold: 0.05 }
     );
-;
     if (discStageEl) io.observe(discStageEl);
   }
 
@@ -449,7 +448,6 @@
         syncState();
       }
     });
-;
     if (discStageEl) ro.observe(discStageEl);
   }
 

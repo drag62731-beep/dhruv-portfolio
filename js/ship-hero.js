@@ -19,7 +19,7 @@ if (stage && slot && canvas && fallback) {
   const CAMERA_FOV = 34;
   const TARGET_WIDTH_FILL = 0.85;
   const TARGET_HEIGHT_FILL = 0.9;
-  const CAMERA_FRAME_TIGHTENING = 1.43;
+  const CAMERA_FRAME_TIGHTENING = 1.3;
   const TARGET_SHIP_HEIGHT = 3.8;
   const POINTER_YAW_LIMIT = 0.26;
   const POINTER_PITCH_LIMIT = 0.14;
@@ -57,6 +57,8 @@ if (stage && slot && canvas && fallback) {
   let resizeObserver = null;
   let activeModelRequest = null;
   let loadGeneration = 0;
+  let cachedModelData = null;
+  let cachedGltf = null;
   let webglAvailable = null;
   let lastDeviceEligible = null;
 
@@ -133,13 +135,31 @@ if (stage && slot && canvas && fallback) {
   }
 
   function canRender() {
-    return renderer && scene && camera && shipRoot && inView && !document.hidden;
+    return isDeviceEligible() && renderer && scene && camera && shipRoot && inView && !document.hidden;
   }
 
   function showFallback() {
+    const fallbackSrc = fallback.getAttribute("data-src");
+    if (fallbackSrc && !fallback.getAttribute("src")) {
+      fallback.setAttribute("src", fallbackSrc);
+    }
     setHidden(canvas, true);
     setHidden(fallback, false);
     if (modeLabel) modeLabel.textContent = "3D SHIP PREVIEW";
+  }
+
+  function pauseRenderer() {
+    if (rafId) {
+      window.cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    if (activeModelRequest) {
+      loadGeneration += 1;
+      activeModelRequest.abort();
+      activeModelRequest = null;
+      loading = false;
+    }
+    showFallback();
   }
 
   function disposeRenderer() {
@@ -237,9 +257,11 @@ if (stage && slot && canvas && fallback) {
     const amberColor = new THREE.Color(readTokenColor("--accent-amber"));
     const vertexShader = `
       varying vec2 vUv;
+      varying vec4 vClipPosition;
       void main() {
         vUv = uv;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        vClipPosition = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        gl_Position = vClipPosition;
       }
     `;
     const fragmentShader = `
@@ -248,15 +270,21 @@ if (stage && slot && canvas && fallback) {
       uniform float uOpacity;
       uniform float uHalfWidth;
       varying vec2 vUv;
+      varying vec4 vClipPosition;
 
       void main() {
+        vec2 screenUv = (vClipPosition.xy / vClipPosition.w) * 0.5 + 0.5;
         float edgeX = smoothstep(0.0, 0.1, vUv.x) * (1.0 - smoothstep(0.9, 1.0, vUv.x));
         float edgeY = smoothstep(0.0, 0.1, vUv.y) * (1.0 - smoothstep(0.9, 1.0, vUv.y));
+        float screenFadeX = smoothstep(0.03, 0.16, screenUv.x) *
+          (1.0 - smoothstep(0.84, 0.97, screenUv.x));
+        float screenFadeTop = 1.0 - smoothstep(0.78, 0.95, screenUv.y);
         float sourceFade = smoothstep(0.0, 0.2, vUv.y);
         float distanceFade = 1.0 - smoothstep(0.58, 0.94, vUv.y);
         float lateral = exp(-pow((vUv.x - 0.5) / uHalfWidth, 2.0) * 1.4);
         float softShoulder = exp(-pow((vUv.x - 0.5) / (uHalfWidth * 2.4), 2.0));
-        float alpha = uOpacity * edgeX * edgeY * sourceFade * distanceFade * (0.82 * lateral + 0.12 * softShoulder);
+        float alpha = uOpacity * edgeX * edgeY * screenFadeX * screenFadeTop *
+          sourceFade * distanceFade * (0.82 * lateral + 0.12 * softShoulder);
         float warmShift = smoothstep(0.0, 1.0, vUv.y) * 0.16;
         vec3 rayColor = mix(uGoldColor, uAmberColor, warmShift);
         gl_FragColor = vec4(rayColor, alpha);
@@ -531,7 +559,7 @@ if (stage && slot && canvas && fallback) {
       return false;
     }
 
-    renderer.setClearColor(0x000000, 0);
+    renderer.setClearColor(new THREE.Color(readTokenColor("--bg-dark")), 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.15;
@@ -547,7 +575,11 @@ if (stage && slot && canvas && fallback) {
   }
 
   function frameLoaded(gltf) {
-    if (!isDeviceEligible() || !renderer) return;
+    if (!renderer) return;
+    if (!isDeviceEligible()) {
+      cachedGltf = gltf;
+      return;
+    }
 
     const model = gltf.scene;
     const modelFrame = new THREE.Group();
@@ -595,8 +627,42 @@ if (stage && slot && canvas && fallback) {
     showFallback();
   }
 
+  function parseModelData(modelData, generation) {
+    const loader = new GLTFLoader();
+    const modelDirectory = new URL("./assets/models/", document.baseURI).href;
+    loader.parse(
+      modelData,
+      modelDirectory,
+      (gltf) => {
+        if (generation !== loadGeneration) return;
+        cachedGltf = gltf;
+        cachedModelData = null;
+        loading = false;
+        if (isDeviceEligible()) {
+          frameLoaded(gltf);
+        } else {
+          setModelStatus("skipped");
+        }
+      },
+      (error) => {
+        if (generation !== loadGeneration) return;
+        onLoadError(error);
+      }
+    );
+  }
+
   function initialize() {
-    if (!isDeviceEligible() || failed || renderer || loading) return;
+    if (!isDeviceEligible() || failed) return;
+    if (renderer && shipRoot) {
+      setHidden(canvas, false);
+      setHidden(fallback, true);
+      if (modeLabel) modeLabel.textContent = "3D SHIP MODEL";
+      setModelStatus("loaded");
+      syncMotionState();
+      return;
+    }
+    if (loading) return;
+
     loading = true;
     setModelStatus("loading");
     const generation = ++loadGeneration;
@@ -614,8 +680,18 @@ if (stage && slot && canvas && fallback) {
 
       THREE = threeModule;
       GLTFLoader = loaderModule.GLTFLoader;
-      if (!setupRenderer()) {
+      if (!renderer && !setupRenderer()) {
         loading = false;
+        return;
+      }
+
+      if (cachedGltf) {
+        loading = false;
+        frameLoaded(cachedGltf);
+        return;
+      }
+      if (cachedModelData) {
+        parseModelData(cachedModelData, generation);
         return;
       }
 
@@ -628,29 +704,9 @@ if (stage && slot && canvas && fallback) {
         })
         .then((modelData) => {
           if (generation !== loadGeneration) return;
-          if (!isDeviceEligible()) {
-            activeModelRequest = null;
-            loading = false;
-            setModelStatus("skipped");
-            return;
-          }
-
           activeModelRequest = null;
-          const loader = new GLTFLoader();
-          const modelDirectory = new URL("./assets/models/", document.baseURI).href;
-          loader.parse(
-            modelData,
-            modelDirectory,
-            (gltf) => {
-              if (generation !== loadGeneration) return;
-              loading = false;
-              frameLoaded(gltf);
-            },
-            (error) => {
-              if (generation !== loadGeneration) return;
-              onLoadError(error);
-            }
-          );
+          cachedModelData = modelData;
+          parseModelData(modelData, generation);
         })
         .catch((error) => {
           if (generation !== loadGeneration) return;
@@ -680,8 +736,8 @@ if (stage && slot && canvas && fallback) {
       return;
     }
 
-    if (lastDeviceEligible !== false || renderer || loading || activeModelRequest) {
-      disposeRenderer();
+    if (lastDeviceEligible !== false || activeModelRequest) {
+      pauseRenderer();
     }
     lastDeviceEligible = false;
     if (!failed) setModelStatus("skipped");

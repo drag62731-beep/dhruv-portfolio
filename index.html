@@ -174,9 +174,10 @@
                   <div class="dot-stage-slot dot-stage-slot--hero" data-phase3-stage="hero">
                     <canvas id="hero-particle-canvas" class="stage-canvas hero-ship-canvas" aria-hidden="true" hidden></canvas>
                     <img
-                      src="./assets/ship-fallback.png"
+                      data-src="./assets/ship-fallback.png"
                       alt="The Black Pearl sailing ship in warm late-afternoon light"
                       class="hero-ship-fallback"
+                      hidden
                     />
                   </div>
 
@@ -671,7 +672,7 @@
                       name="business"
                       type="text"
                       class="input"
-                      placeholder="e.g., Solar EPC, Clinic, Distribution"
+                      placeholder="e.g., Solar EPC, Clinic, Agency"
                       required
                     />
                     <p id="error-business" class="field-error" hidden></p>
@@ -697,7 +698,7 @@
                       name="contact"
                       type="text"
                       class="input"
-                      placeholder="+91 9166 124 064 or name@company.com"
+                      placeholder="Phone or work email"
                       required
                     />
                     <p id="error-contact" class="field-error" hidden></p>
@@ -737,6 +738,7 @@
                       Continue on WhatsApp (+91 9166 124 064)
                     </a>
                     <a
+                      id="form-email-followup"
                       href="mailto:bha201542@gmail.com"
                       class="btn btn-ghost"
                     >
@@ -811,46 +813,67 @@
     </button>
 
     <!-- Accessible Project Architecture Modal -->
-    <dialog id="project-modal" class="project-dialog" aria-labelledby="modal-project-title">
-      <div class="drawer-head">
-        <div class="stack-xs">
-          <span id="modal-project-category" class="eyebrow">TECHNICAL PROTOTYPE</span>
-          <h3 id="modal-project-title" class="card-title">Prototype Details</h3>
-        </div>
-        <button
-          type="button"
-          id="modal-close-btn"
-          class="menu-toggle-btn"
-          aria-label="Close prototype details"
-        >
-          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-            <line x1="6" y1="6" x2="18" y2="18" />
-            <line x1="18" y1="6" x2="6" y2="18" />
-          </svg>
-        </button>
-      </div>
-
-      <div class="drawer-body">
-        <p id="modal-project-summary" class="card-muted"></p>
-        <div class="drawer-split">
-          <div class="drawer-block">
-            <span class="detail-meta-label">Workflow Bottleneck</span>
-            <p id="modal-project-problem" class="card-muted"></p>
+    <div
+      id="project-modal"
+      class="project-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-labelledby="modal-project-title"
+      hidden
+      inert
+    >
+      <div class="project-dialog-panel">
+        <div class="drawer-head">
+          <div class="stack-xs">
+            <span id="modal-project-category" class="eyebrow">TECHNICAL PROTOTYPE</span>
+            <h3 id="modal-project-title" class="card-title">Prototype Details</h3>
           </div>
-          <div class="drawer-block">
-            <span class="detail-meta-label">Harness Solution</span>
-            <p id="modal-project-solution" class="card-muted"></p>
-          </div>
+          <button
+            type="button"
+            id="modal-close-btn"
+            class="menu-toggle-btn"
+            aria-label="Close prototype details"
+          >
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="18" y1="6" x2="6" y2="18" />
+            </svg>
+          </button>
         </div>
-        <div id="modal-project-metrics" class="prototype-stat-strip tabular-nums"></div>
-        <div id="modal-project-pills" class="cluster"></div>
-      </div>
 
-      <div class="drawer-foot">
-        <span id="modal-project-status" class="status-badge status-badge--success"></span>
-        <a href="#contact" id="modal-request-link" class="btn btn-primary">Discuss Similar Workflow &rarr;</a>
+        <div class="drawer-body">
+          <p id="modal-project-summary" class="card-muted"></p>
+          <div class="drawer-split">
+            <div class="drawer-block">
+              <span class="detail-meta-label">Workflow Bottleneck</span>
+              <p id="modal-project-problem" class="card-muted"></p>
+            </div>
+            <div class="drawer-block">
+              <span class="detail-meta-label">Harness Solution</span>
+              <p id="modal-project-solution" class="card-muted"></p>
+            </div>
+          </div>
+          <div id="modal-project-metrics" class="prototype-stat-strip tabular-nums"></div>
+          <div id="modal-project-pills" class="cluster"></div>
+        </div>
+
+        <div class="drawer-foot">
+          <span id="modal-project-status" class="status-badge status-badge--success"></span>
+          <a
+            href="#contact"
+            id="modal-request-link"
+            class="btn btn-primary motion-group-a"
+            data-motion-group="a"
+            data-motion-label="Discuss Similar Workflow"
+            data-motion-arrow="↗"
+            data-roll-text
+            data-roll-stagger="reverse"
+            aria-label="Discuss Similar Workflow"
+          >Discuss Similar Workflow ↗</a>
+        </div>
       </div>
-    </dialog>
+    </div>
 
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>

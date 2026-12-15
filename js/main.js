@@ -97,6 +97,7 @@
 
   var motionContext = null;
   var motionMedia = null;
+  var motionRevealStarted = new WeakSet();
   var mobileRevealObserver = null;
   var mobileRevealSeen = new WeakSet();
   var cursorNode = null;
@@ -245,9 +246,12 @@
 
         motionContext = gsap.context(function () {
           var heroWords = document.querySelectorAll("#hero-heading .hero-word");
-          if (heroWords.length) {
+          var pendingHeroWords = Array.from(heroWords).filter(function (word) {
+            return !motionRevealStarted.has(word);
+          });
+          if (pendingHeroWords.length) {
             gsap.fromTo(
-              heroWords,
+              pendingHeroWords,
               { opacity: 0, y: 14, filter: "blur(5px)" },
               {
                 opacity: 1,
@@ -256,6 +260,11 @@
                 duration: 0.65,
                 stagger: 0.04,
                 ease: "power3.out",
+                onStart: function () {
+                  pendingHeroWords.forEach(function (word) {
+                    motionRevealStarted.add(word);
+                  });
+                },
                 clearProps: "filter,transform,opacity"
               }
             );
@@ -274,6 +283,7 @@
             if (!section) return;
 
             section.querySelectorAll(".section-title").forEach(function (heading) {
+              if (motionRevealStarted.has(heading)) return;
               gsap.fromTo(
                 heading,
                 { opacity: 0, y: 18, filter: "blur(6px)" },
@@ -283,13 +293,68 @@
                   filter: "blur(0px)",
                   duration: 0.75,
                   ease: "power3.out",
+                  onStart: function () {
+                    motionRevealStarted.add(heading);
+                  },
                   clearProps: "filter,transform,opacity",
                   scrollTrigger: { trigger: heading, start: "top 84%", once: true }
                 }
               );
             });
 
-            var cards = section.querySelectorAll(rule.cards);
+            var cards = Array.from(section.querySelectorAll(rule.cards)).filter(function (card) {
+              return !motionRevealStarted.has(card);
+            });
+            if (rule.id === "process") {
+              var processCards = cards.filter(function (card) {
+                return card.classList.contains("process-card");
+              });
+              var processDetails = cards.filter(function (card) {
+                return !card.classList.contains("process-card");
+              });
+
+              if (processCards.length) {
+                gsap.fromTo(
+                  processCards,
+                  { y: 16 },
+                  {
+                    y: 0,
+                    duration: 0.75,
+                    stagger: 0.08,
+                    ease: "power3.out",
+                    onStart: function () {
+                      processCards.forEach(function (card) {
+                        motionRevealStarted.add(card);
+                      });
+                    },
+                    clearProps: "transform",
+                    scrollTrigger: { trigger: section, start: "top 84%", once: true }
+                  }
+                );
+              }
+
+              if (processDetails.length) {
+                gsap.fromTo(
+                  processDetails,
+                  { opacity: 0, y: 16 },
+                  {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.75,
+                    ease: "power3.out",
+                    onStart: function () {
+                      processDetails.forEach(function (card) {
+                        motionRevealStarted.add(card);
+                      });
+                    },
+                    clearProps: "transform,opacity",
+                    scrollTrigger: { trigger: section, start: "top 84%", once: true }
+                  }
+                );
+              }
+              return;
+            }
+
             if (cards.length) {
               gsap.fromTo(
                 cards,
@@ -300,6 +365,11 @@
                   duration: 0.75,
                   stagger: 0.08,
                   ease: "power3.out",
+                  onStart: function () {
+                    cards.forEach(function (card) {
+                      motionRevealStarted.add(card);
+                    });
+                  },
                   clearProps: "filter,transform,opacity",
                   scrollTrigger: { trigger: section, start: "top 84%", once: true }
                 }
@@ -517,6 +587,8 @@
     var iconBars = document.getElementById("menu-icon-bars");
     var iconClose = document.getElementById("menu-icon-close");
     var closeTimer = 0;
+    var drawerTransitionsEnabled = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    var desktopNavigationQuery = window.matchMedia("(min-width: 900px)");
 
     if (!toggleBtn || !drawer) return;
 
@@ -530,6 +602,8 @@
       setElHidden(iconBars, open);
       setElHidden(iconClose, !open);
       if (open) {
+        document.documentElement.classList.add("drawer-scroll-locked");
+        document.body.classList.add("drawer-scroll-locked");
         drawer.hidden = false;
         drawer.inert = false;
         drawer.removeAttribute("aria-hidden");
@@ -540,6 +614,8 @@
         });
         if (closeBtn) closeBtn.focus();
       } else {
+        document.documentElement.classList.remove("drawer-scroll-locked");
+        document.body.classList.remove("drawer-scroll-locked");
         drawer.classList.remove("is-open");
         drawer.inert = true;
         drawer.setAttribute("aria-hidden", "true");
@@ -548,8 +624,21 @@
             drawer.hidden = true;
           }
           closeTimer = 0;
-        }, 240);
+        }, drawerTransitionsEnabled.matches ? 240 : 0);
       }
+    }
+
+    function closeWhenDesktopNavigationAppears() {
+      if (
+        !desktopNavigationQuery.matches ||
+        toggleBtn.getAttribute("aria-expanded") !== "true"
+      ) {
+        return;
+      }
+
+      setOpen(false);
+      var firstDesktopLink = document.querySelector(".site-header .nav-links .nav-link");
+      if (firstDesktopLink) firstDesktopLink.focus({ preventScroll: true });
     }
 
     toggleBtn.addEventListener("click", function () {
@@ -583,6 +672,12 @@
         toggleBtn.focus();
       }
     });
+
+    if (typeof desktopNavigationQuery.addEventListener === "function") {
+      desktopNavigationQuery.addEventListener("change", closeWhenDesktopNavigationAppears);
+    } else if (typeof desktopNavigationQuery.addListener === "function") {
+      desktopNavigationQuery.addListener(closeWhenDesktopNavigationAppears);
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -872,18 +967,20 @@
     var metricsEl = document.getElementById("modal-project-metrics");
     var pillsEl = document.getElementById("modal-project-pills");
     var statusEl = document.getElementById("modal-project-status");
+    var bottleneckInput = document.getElementById("field-bottleneck");
 
     if (!dialog) return;
 
     var lastTrigger = null;
 
-    function closeModal() {
-      if (typeof dialog.close === "function" && dialog.open) {
-        dialog.close();
-      } else {
-        dialog.removeAttribute("open");
-      }
-      if (lastTrigger && typeof lastTrigger.focus === "function") {
+    function closeModal(restoreFocus) {
+      dialog.classList.remove("is-open");
+      dialog.hidden = true;
+      dialog.inert = true;
+      dialog.setAttribute("aria-hidden", "true");
+      document.documentElement.classList.remove("modal-scroll-locked");
+      document.body.classList.remove("modal-scroll-locked");
+      if (restoreFocus !== false && lastTrigger && typeof lastTrigger.focus === "function") {
         lastTrigger.focus();
       }
     }
@@ -933,11 +1030,12 @@
           "</span>";
       }
 
-      if (typeof dialog.showModal === "function") {
-        dialog.showModal();
-      } else {
-        dialog.setAttribute("open", "");
-      }
+      dialog.hidden = false;
+      dialog.inert = false;
+      dialog.setAttribute("aria-hidden", "false");
+      dialog.classList.add("is-open");
+      document.documentElement.classList.add("modal-scroll-locked");
+      document.body.classList.add("modal-scroll-locked");
       if (closeBtn) closeBtn.focus();
     }
 
@@ -956,24 +1054,63 @@
     }
 
     if (requestLink) {
-      requestLink.addEventListener("click", function () {
-        if (typeof dialog.close === "function" && dialog.open) {
-          dialog.close();
+      requestLink.addEventListener("click", function (event) {
+        event.preventDefault();
+        var prototypeTitle = titleEl ? titleEl.textContent.trim() : "this prototype";
+        if (bottleneckInput && !bottleneckInput.value.trim()) {
+          bottleneckInput.value = "Interested in a workflow similar to " + prototypeTitle + ": ";
+        }
+        closeModal(false);
+        var contactSection = document.getElementById("contact");
+        if (contactSection) {
+          var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          contactSection.scrollIntoView({
+            behavior: prefersReducedMotion ? "auto" : "smooth",
+            block: "start"
+          });
         }
       });
     }
 
-    // Backdrop click closes dialog cleanly
+    // Backdrop click closes the accessible overlay cleanly.
     dialog.addEventListener("click", function (event) {
       if (event.target === dialog) {
         closeModal();
       }
     });
 
-    // Ensure focus restores cleanly on Escape key close
-    dialog.addEventListener("cancel", function (event) {
-      event.preventDefault();
-      closeModal();
+    document.addEventListener("keydown", function (event) {
+      if (!dialog.classList.contains("is-open")) return;
+
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeModal();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+      var focusable = Array.from(
+        dialog.querySelectorAll(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter(function (element) {
+        return !element.hidden && element.getAttribute("aria-hidden") !== "true";
+      });
+      if (!focusable.length) {
+        event.preventDefault();
+        dialog.focus();
+        return;
+      }
+
+      var first = focusable[0];
+      var last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
     });
   }
 
@@ -985,6 +1122,7 @@
     var banner = document.getElementById("form-confirmation");
     var bannerText = document.getElementById("form-confirmation-text");
     var waFollowup = document.getElementById("form-whatsapp-followup");
+    var emailFollowup = document.getElementById("form-email-followup");
 
     if (!form) return;
 
@@ -1092,6 +1230,7 @@
         "Team Size: " + sizeVal + "\n" +
         "Contact: " + contactVal + "\n" +
         "Bottleneck: " + bottleneckVal;
+      var emailSubject = "Workflow Review Request";
 
       if (waFollowup) {
         waFollowup.setAttribute(
@@ -1099,6 +1238,15 @@
           "https://wa.me/" + waNum + "?text=" + encodeURIComponent(waMessage)
         );
         waFollowup.textContent = "Continue on WhatsApp (" + waDisplay + ")";
+      }
+      if (emailFollowup) {
+        var email = (config && config.email) || "bha201542@gmail.com";
+        emailFollowup.setAttribute(
+          "href",
+          "mailto:" + email +
+            "?subject=" + encodeURIComponent(emailSubject) +
+            "&body=" + encodeURIComponent(waMessage)
+        );
       }
 
       if (bannerText) {
