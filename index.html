@@ -30,6 +30,7 @@
       href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&text=Dhruv&display=swap" />
     <link rel="stylesheet" href="tokens.css" />
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -38,7 +39,17 @@
     <header class="site-header" id="top">
       <div class="container navbar-inner">
         <a href="#top" class="brand-link" aria-label="Dhruv Home">
-          <span class="brand-mark" aria-hidden="true">D</span>
+          <svg class="brand-mark-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
+            <circle cx="32" cy="32" r="32" fill="var(--accent-amber)" />
+            <path
+              d="M 19 48 H 32 A 16 16 0 0 0 32 16 H 21 Q 19 16 19 18 V 39 Q 19 41 21 41 H 32 A 6 6 0 0 0 32 29 H 25.5 V 22.5 H 35.5"
+              fill="none"
+              stroke="var(--ink-on-dark)"
+              stroke-width="3.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
           <span class="brand-name" data-config-brand>Dhruv</span>
         </a>
 
@@ -78,7 +89,17 @@
         <aside class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Navigation Menu">
           <div class="mobile-drawer-head">
             <span class="brand-link">
-              <span class="brand-mark" aria-hidden="true">D</span>
+              <svg class="brand-mark-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
+                <circle cx="32" cy="32" r="32" fill="var(--accent-amber)" />
+                <path
+                  d="M 19 48 H 32 A 16 16 0 0 0 32 16 H 21 Q 19 16 19 18 V 39 Q 19 41 21 41 H 32 A 6 6 0 0 0 32 29 H 25.5 V 22.5 H 35.5"
+                  fill="none"
+                  stroke="var(--ink-on-dark)"
+                  stroke-width="3.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
               <span class="brand-name" data-config-brand>Dhruv</span>
             </span>
             <button
@@ -257,6 +278,7 @@
 
                 <div class="dot-stage-slot dot-stage-slot--disciplines" data-phase3-stage="disciplines">
                   <canvas id="disciplines-particle-canvas" class="stage-canvas" aria-hidden="true" hidden></canvas>
+                  <canvas id="discipline-grow-blueprint-canvas" class="stage-canvas" aria-hidden="true" hidden></canvas>
 
                   <!-- Build Fallback SVG: Nested Geometric Squares -->
                   <svg
@@ -305,29 +327,31 @@
                     <circle cx="190" cy="130" r="6" class="svg-accent" />
                   </svg>
 
-                  <!-- Grow Fallback SVG: Overlapping Orbital Ellipses -->
-                  <svg
-                    id="discipline-svg-grow"
-                    class="stage-svg"
-                    viewBox="0 0 380 260"
-                    role="img"
-                    aria-label="Minimal overlapping orbital ellipses diagram representing connected operational growth"
+                  <img
+                    id="discipline-grow-fallback"
+                    class="stage-image--grow"
+                    data-src="assets/f1-blueprint-fallback.png"
+                    alt="3D CAD blueprint of Formula 1 car"
                     hidden
-                  >
-                    <circle cx="38" cy="32" r="2" class="svg-dot-dark" />
-                    <circle cx="342" cy="32" r="2" class="svg-dot-dark" />
-                    <circle cx="38" cy="228" r="2" class="svg-dot-dark" />
-                    <circle cx="342" cy="228" r="2" class="svg-dot-dark" />
-
-                    <ellipse cx="190" cy="130" rx="108" ry="42" fill="none" class="svg-stroke-light" stroke-width="1.35" transform="rotate(-32 190 130)" />
-                    <ellipse cx="190" cy="130" rx="108" ry="42" fill="none" class="svg-stroke-gold" stroke-width="1.35" transform="rotate(32 190 130)" />
-                    <ellipse cx="190" cy="130" rx="108" ry="42" fill="none" class="svg-stroke-hairline-dark" stroke-width="1.25" />
-
-                    <circle cx="190" cy="130" r="6" class="svg-accent" />
-                    <circle cx="136" cy="96" r="3.5" class="svg-ink-on-dark" />
-                    <circle cx="244" cy="164" r="3.5" class="svg-gold" />
-                    <circle cx="268" cy="98" r="3.5" class="svg-accent" />
-                  </svg>
+                  />
+                  <div class="grow-blueprint-fx" aria-hidden="true">
+                    <span class="grow-blueprint-corner grow-blueprint-corner--tl"></span>
+                    <span class="grow-blueprint-corner grow-blueprint-corner--tr"></span>
+                    <span class="grow-blueprint-corner grow-blueprint-corner--bl"></span>
+                    <span class="grow-blueprint-corner grow-blueprint-corner--br"></span>
+                    <span class="grow-blueprint-baseline"></span>
+                    <svg
+                      class="grow-blueprint-airflow"
+                      viewBox="0 0 600 400"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path class="grow-airflow-line grow-airflow-line--amber-a" d="M24 304 C 142 251, 210 206, 308 171 S 478 123, 572 66" />
+                      <path class="grow-airflow-line grow-airflow-line--amber-b" d="M32 332 C 148 274, 225 235, 325 201 S 488 154, 580 100" />
+                      <path class="grow-airflow-line grow-airflow-line--telemetry" d="M22 270 C 128 219, 211 190, 306 155 S 475 110 570 46" />
+                    </svg>
+                  </div>
                 </div>
 
                 <div class="dot-stage-bottombar tabular-nums">
@@ -758,8 +782,18 @@
       <div class="container">
         <div class="footer-grid">
           <div class="stack-sm">
-            <div class="cluster">
-              <span class="brand-mark footer-brand-mark" aria-hidden="true">D</span>
+            <div class="cluster footer-brand-lockup">
+              <svg class="brand-mark-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
+                <circle cx="32" cy="32" r="32" fill="var(--accent-amber)" />
+                <path
+                  d="M 19 48 H 32 A 16 16 0 0 0 32 16 H 21 Q 19 16 19 18 V 39 Q 19 41 21 41 H 32 A 6 6 0 0 0 32 29 H 25.5 V 22.5 H 35.5"
+                  fill="none"
+                  stroke="var(--ink-on-dark)"
+                  stroke-width="3.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
               <span class="brand-name" data-config-brand>Dhruv</span>
             </div>
             <p class="footer-muted">

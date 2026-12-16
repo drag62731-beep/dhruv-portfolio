@@ -17,6 +17,7 @@
   --ink-primary: #1B1917;        /* Black Pearl Charcoal */
   --ink-muted: #5C554E;          /* Warm Slate */
   --ink-on-dark: #FBF8F3;        /* Warm Linen text on dark surface */
+  --text-light: var(--ink-on-dark); /* Crisp warm cream for dark-stage linework */
   --ink-on-dark-muted: #C9C0B4;  /* Soft Warm Stone text on dark surface */
   --ink-on-accent: #FBF8F3;      /* High-contrast text on hover accent */
 

@@ -1,9 +1,8 @@
 /* ==========================================================================
-   js/particles.js: Stage 2 3D Math Particle Fields
+   js/particles.js: Stage 2 Math Fields + Grow F1 CAD Blueprint
    Zero hardcoded #hex literals (reads tokens.css + calibrated RGB tones).
-   Stage 2 (#disciplines-dot-stage): 3,000 micro-dots (0.8-1.4px) rendering
-     3D undulating wave grid (Build), radial ripple bowl (Train), and
-     breathing spherical constellation (Grow) with Gaussian pointer ripple.
+   Stage 2 (#disciplines-dot-stage): 3,000 micro-dots (0.8-1.4px) render the
+     Build wave grid and Train ripple bowl; Grow uses a hidden-line F1 model.
    ========================================================================== */
 
 (function () {
@@ -16,6 +15,48 @@
     } else {
       el.removeAttribute("hidden");
     }
+  }
+
+  var canvasFadeTimers = new WeakMap();
+
+  function fadeStageCanvas(canvas, show, onFinish) {
+    if (!canvas) return;
+    var timer = canvasFadeTimers.get(canvas);
+    if (timer) {
+      window.clearTimeout(timer);
+      canvasFadeTimers.delete(canvas);
+    }
+
+    canvas.style.transition = "opacity 280ms var(--ease-standard)";
+    canvas.style.willChange = "opacity";
+    canvas.style.pointerEvents = "none";
+
+    if (show) {
+      var wasHidden = canvas.hasAttribute("hidden");
+      if (wasHidden) {
+        canvas.style.opacity = "0";
+        setHidden(canvas, false);
+      }
+      window.requestAnimationFrame(function () {
+        canvas.style.opacity = "1";
+      });
+      if (typeof onFinish === "function") onFinish();
+      return;
+    }
+
+    if (canvas.hasAttribute("hidden")) {
+      if (typeof onFinish === "function") onFinish();
+      return;
+    }
+
+    canvas.style.opacity = "0";
+    timer = window.setTimeout(function () {
+      setHidden(canvas, true);
+      canvas.style.willChange = "auto";
+      canvasFadeTimers.delete(canvas);
+      if (typeof onFinish === "function") onFinish();
+    }, 300);
+    canvasFadeTimers.set(canvas, timer);
   }
 
   function parseCssColorToRgb(value, fallbackRgb) {
@@ -64,10 +105,10 @@
   }
 
   /* ========================================================================
-     STAGE 2: 3-TAB 3D MATHEMATICAL DOT FIELDS (~3,000 ULTRA-FINE MICRO-DOTS)
+   STAGE 2: BUILD / TRAIN 3D MATHEMATICAL DOT FIELDS
      - Build: Undulating 3D wave grid
      - Train: Radial bowl dipping to center with pulsing rings
-     - Grow:  Breathing 3D spherical constellation cloud
+     - Grow:  Hidden-line F1 CAD blueprint (separate WebGL controller below)
      ======================================================================== */
   function createDisciplinesStage(stageEl, canvasEl, palette) {
     var ctx = canvasEl.getContext("2d");
@@ -108,22 +149,6 @@
         if (radiusT < 0.24 || ripple > 0.58) {
           rgb = radiusT < 0.18 ? palette.amberDeep : palette.amberBright;
         } else if (radiusT < 0.82) {
-          rgb = palette.cream;
-        } else {
-          rgb = palette.stone;
-        }
-      } else {
-        /* Grow: Breathing 3D spherical cloud */
-        var latitude = Math.PI * u;
-        var angleG = v * Math.PI * 2;
-        var r = 0.9 + 0.035 * Math.sin(time + angleG * 3);
-        x = r * Math.sin(latitude) * Math.cos(angleG);
-        y = r * Math.cos(latitude);
-        z = r * Math.sin(latitude) * Math.sin(angleG);
-
-        if (idx % 11 === 0) {
-          rgb = palette.amberBright;
-        } else if (Math.sin(latitude) > 0.5) {
           rgb = palette.cream;
         } else {
           rgb = palette.stone;
@@ -342,6 +367,14 @@
       setHidden(canvasEl, true);
     }
 
+    function pause() {
+      running = false;
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    }
+
     function setInView(visible) {
       inView = visible;
       if (running && inView && !rafId) {
@@ -356,9 +389,363 @@
     return {
       start: start,
       stop: stop,
+      pause: pause,
       resize: resize,
       setDiscipline: setDiscipline,
       setInView: setInView,
+      destroy: function () {
+        stop();
+        stageEl.removeEventListener("pointermove", onPointerMove);
+        stageEl.removeEventListener("pointerleave", onPointerLeave);
+      }
+    };
+  }
+
+  function createGrowBlueprint(stageEl, canvasEl, canShow, onReady, onError) {
+    var THREE = null;
+    var GLTFLoader = null;
+    var renderer = null;
+    var scene = null;
+    var camera = null;
+    var vehicle = null;
+    var framingBounds = null;
+    var loadPromise = null;
+    var modelBuffer = null;
+    var loadFailed = false;
+    var running = false;
+    var inView = true;
+    var rafId = 0;
+    var lastFrameTime = 0;
+    var turntable = 0;
+    var renderWidth = 0;
+    var renderHeight = 0;
+    var presented = false;
+    var pointerX = 0;
+    var pointerY = 0;
+    var tiltX = 0;
+    var tiltY = 0;
+    var stageBackground = "";
+
+    function isCurrent() {
+      return running && inView && canShow();
+    }
+
+    function updateFrame(now) {
+      if (!isCurrent() || !renderer || !scene || !camera || !vehicle) {
+        rafId = 0;
+        return;
+      }
+
+      var deltaSeconds = lastFrameTime ? Math.min(0.05, (now - lastFrameTime) * 0.001) : 0.016;
+      lastFrameTime = now;
+      turntable += deltaSeconds * 0.16;
+      tiltX += ((-pointerY * 0.055) - tiltX) * (1 - Math.exp(-5 * deltaSeconds));
+      tiltY += ((pointerX * 0.095) - tiltY) * (1 - Math.exp(-5 * deltaSeconds));
+      vehicle.rotation.x = 0.35 + tiltX;
+      vehicle.rotation.y = -0.65 + turntable + tiltY;
+      renderer.render(scene, camera);
+      rafId = window.requestAnimationFrame(updateFrame);
+    }
+
+    function resize() {
+      if (!renderer || !camera) return;
+      var rect = canvasEl.parentElement.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+      var nextWidth = Math.round(rect.width);
+      var nextHeight = Math.round(rect.height);
+      if (nextWidth === renderWidth && nextHeight === renderHeight) return;
+      renderWidth = nextWidth;
+      renderHeight = nextHeight;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(renderWidth, renderHeight, false);
+      camera.aspect = renderWidth / renderHeight;
+      camera.updateProjectionMatrix();
+      if (vehicle) fitCamera();
+      if (scene && vehicle) renderer.render(scene, camera);
+    }
+
+    function fitCamera() {
+      if (!camera || !vehicle || !framingBounds || !THREE) return;
+
+      var center = framingBounds.getCenter(new THREE.Vector3());
+      var min = framingBounds.min;
+      var max = framingBounds.max;
+      var corners = [
+        new THREE.Vector3(min.x, min.y, min.z),
+        new THREE.Vector3(min.x, min.y, max.z),
+        new THREE.Vector3(min.x, max.y, min.z),
+        new THREE.Vector3(min.x, max.y, max.z),
+        new THREE.Vector3(max.x, min.y, min.z),
+        new THREE.Vector3(max.x, min.y, max.z),
+        new THREE.Vector3(max.x, max.y, min.z),
+        new THREE.Vector3(max.x, max.y, max.z)
+      ];
+      var xTilts = [0.35 - 0.055, 0.35, 0.35 + 0.055];
+      var verticalHalfFov = THREE.MathUtils.degToRad(camera.fov * 0.5);
+      var aspect = Math.max(camera.aspect, 0.1);
+      var horizontalHalfFov = Math.atan(Math.tan(verticalHalfFov) * aspect);
+      var widthDistance = 1;
+      var heightDistance = 1;
+      var rotation = new THREE.Euler(0, 0, 0, "XYZ");
+      var orientation = new THREE.Quaternion();
+
+      for (var tiltIndex = 0; tiltIndex < xTilts.length; tiltIndex++) {
+        rotation.x = xTilts[tiltIndex];
+        for (var yawIndex = 0; yawIndex < 72; yawIndex++) {
+          rotation.y = (yawIndex / 72) * Math.PI * 2;
+          orientation.setFromEuler(rotation);
+
+          for (var cornerIndex = 0; cornerIndex < corners.length; cornerIndex++) {
+            var point = corners[cornerIndex]
+              .clone()
+              .sub(center)
+              .multiplyScalar(vehicle.scale.x)
+              .applyQuaternion(orientation);
+            widthDistance = Math.max(
+              widthDistance,
+              point.z + Math.abs(point.x) / (Math.tan(horizontalHalfFov) * 0.8502)
+            );
+            heightDistance = Math.max(
+              heightDistance,
+              point.z + Math.abs(point.y) / (Math.tan(verticalHalfFov) * 0.82)
+            );
+          }
+        }
+      }
+
+      var distance = Math.max(widthDistance, heightDistance, 1);
+      camera.position.set(0, 0, distance);
+      camera.near = Math.max(0.01, distance / 100);
+      camera.far = distance * 20;
+      camera.lookAt(0, 0, 0);
+      camera.updateProjectionMatrix();
+    }
+
+    function buildBlueprint(gltf) {
+      var tokenStyles = getComputedStyle(document.documentElement);
+      stageBackground = tokenStyles.getPropertyValue("--bg-dark").trim();
+      var creamLine = tokenStyles.getPropertyValue("--text-light").trim();
+      var amberLine = tokenStyles.getPropertyValue("--accent-amber-footer-hover").trim();
+
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(stageBackground);
+      camera = new THREE.PerspectiveCamera(34, 1, 0.01, 100);
+      vehicle = new THREE.Group();
+      var model = gltf.scene.clone(true);
+      vehicle.add(model);
+
+      var sourceBounds = new THREE.Box3().setFromObject(model);
+      if (sourceBounds.isEmpty()) throw new Error("The F1 model has no visible geometry.");
+      var sourceCenter = sourceBounds.getCenter(new THREE.Vector3());
+      model.position.sub(sourceCenter);
+      vehicle.rotation.set(0, 0, 0);
+      scene.add(vehicle);
+
+      vehicle.updateMatrixWorld(true);
+      var centeredBounds = new THREE.Box3().setFromObject(vehicle);
+      var localCenter = centeredBounds.getCenter(new THREE.Vector3());
+      model.position.sub(localCenter);
+      vehicle.updateMatrixWorld(true);
+      framingBounds = new THREE.Box3().setFromObject(vehicle);
+
+      vehicle.rotation.set(0.35, -0.65, 0);
+      vehicle.updateMatrixWorld(true);
+      var initialBounds = new THREE.Box3().setFromObject(vehicle);
+      var initialSize = initialBounds.getSize(new THREE.Vector3());
+      var normalizedScale = 5.1775 / Math.max(initialSize.x, 0.001);
+      vehicle.scale.setScalar(normalizedScale);
+      vehicle.position.set(0, 0, 0);
+      vehicle.updateMatrixWorld(true);
+
+      var coreMaterial = new THREE.MeshBasicMaterial({
+        color: stageBackground,
+        colorWrite: false,
+        polygonOffset: true,
+        polygonOffsetFactor: 1,
+        polygonOffsetUnits: 1,
+        depthWrite: true,
+        depthTest: true,
+        side: THREE.DoubleSide,
+        toneMapped: false
+      });
+      var mainLineMaterial = new THREE.LineBasicMaterial({
+        color: creamLine,
+        transparent: true,
+        opacity: 0.85,
+        depthTest: true,
+        depthWrite: false,
+        toneMapped: false
+      });
+      var accentLineMaterial = new THREE.LineBasicMaterial({
+        color: amberLine,
+        transparent: true,
+        opacity: 0.82,
+        depthTest: true,
+        depthWrite: false,
+        toneMapped: false
+      });
+
+      model.traverse(function (mesh) {
+        if (!mesh.isMesh || !mesh.geometry) return;
+        var ancestry = [];
+        var parent = mesh;
+        while (parent && parent !== model.parent) {
+          ancestry.push(parent.name || "");
+          parent = parent.parent;
+        }
+        mesh.material = coreMaterial;
+        mesh.renderOrder = 1;
+
+        var edges = new THREE.EdgesGeometry(mesh.geometry, 20);
+        var edgeLines = new THREE.LineSegments(edges, mainLineMaterial);
+        edgeLines.renderOrder = 2;
+        mesh.add(edgeLines);
+
+        if (/(front|rear|drs|sidepod)/i.test(ancestry.join(" "))) {
+          var accentEdges = new THREE.EdgesGeometry(mesh.geometry, 20);
+          var accentLines = new THREE.LineSegments(accentEdges, accentLineMaterial);
+          accentLines.renderOrder = 3;
+          mesh.add(accentLines);
+        }
+      });
+
+      fitCamera();
+      resize();
+    }
+
+    function presentBlueprint() {
+      if (!isCurrent() || !renderer || !vehicle) return;
+      resize();
+      renderer.render(scene, camera);
+      fadeStageCanvas(canvasEl, true);
+      if (!presented) {
+        presented = true;
+        if (typeof onReady === "function") onReady();
+      }
+      if (!rafId) {
+        lastFrameTime = 0;
+        rafId = window.requestAnimationFrame(updateFrame);
+      }
+    }
+
+    function fail(error) {
+      loadFailed = true;
+      running = false;
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      fadeStageCanvas(canvasEl, false);
+      if (canShow() && typeof onError === "function") onError(error);
+    }
+
+    function loadModel() {
+      if (vehicle) return Promise.resolve(true);
+      if (loadFailed) return Promise.resolve(false);
+      if (loadPromise) return loadPromise;
+
+      loadPromise = Promise.all([
+        import("three"),
+        import("three/addons/loaders/GLTFLoader.js")
+      ]).then(function (modules) {
+        if (!canShow()) return null;
+        THREE = modules[0];
+        GLTFLoader = modules[1].GLTFLoader;
+        renderer = new THREE.WebGLRenderer({
+          canvas: canvasEl,
+          antialias: true,
+          alpha: true,
+          powerPreference: "low-power"
+        });
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.setClearColor(stageBackground || getComputedStyle(document.documentElement).getPropertyValue("--bg-dark").trim(), 1);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+        if (!modelBuffer) {
+          return fetch("./assets/models/f1_car.glb").then(function (response) {
+            if (!response.ok) throw new Error("F1 model request failed: " + response.status);
+            return response.arrayBuffer();
+          });
+        }
+        return modelBuffer;
+      }).then(function (buffer) {
+        if (!buffer) return null;
+        modelBuffer = buffer;
+        var loader = new GLTFLoader();
+        var modelDirectory = new URL("./assets/models/", document.baseURI).href;
+        return new Promise(function (resolve, reject) {
+          loader.parse(
+            buffer,
+            modelDirectory,
+            resolve,
+            reject
+          );
+        });
+      }).then(function (gltf) {
+        if (!gltf) return false;
+        buildBlueprint(gltf);
+        if (isCurrent()) presentBlueprint();
+        return true;
+      }).catch(function (error) {
+        fail(error);
+        return false;
+      }).finally(function () {
+        loadPromise = null;
+      });
+
+      return loadPromise;
+    }
+
+    function start() {
+      if (!canShow() || loadFailed) return;
+      running = true;
+      if (vehicle) {
+        presentBlueprint();
+      } else {
+        loadModel();
+      }
+    }
+
+    function stop() {
+      running = false;
+      presented = false;
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      fadeStageCanvas(canvasEl, false);
+    }
+
+    function setInView(visible) {
+      inView = visible;
+      if (!inView && rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      } else if (inView && running && vehicle) {
+        presentBlueprint();
+      }
+    }
+
+    function onPointerMove(event) {
+      var rect = stageEl.getBoundingClientRect();
+      pointerX = Math.max(-1, Math.min(1, (event.clientX - rect.left) / rect.width * 2 - 1));
+      pointerY = Math.max(-1, Math.min(1, (event.clientY - rect.top) / rect.height * 2 - 1));
+    }
+
+    function onPointerLeave() {
+      pointerX = 0;
+      pointerY = 0;
+    }
+
+    stageEl.addEventListener("pointermove", onPointerMove);
+    stageEl.addEventListener("pointerleave", onPointerLeave);
+
+    return {
+      start: start,
+      stop: stop,
+      resize: resize,
+      setInView: setInView,
+      isFailed: function () { return loadFailed; },
       destroy: function () {
         stop();
         stageEl.removeEventListener("pointermove", onPointerMove);
@@ -373,6 +760,8 @@
   var palette = getPalette();
   var discStageEl = document.getElementById("disciplines-dot-stage");
   var discCanvasEl = document.getElementById("disciplines-particle-canvas");
+  var growCanvasEl = document.getElementById("discipline-grow-blueprint-canvas");
+  var growFallbackEl = document.getElementById("discipline-grow-fallback");
   var discModeLabel = document.getElementById("disciplines-stage-mode-label");
 
   var activeDiscipline = "build";
@@ -382,12 +771,48 @@
       ? createDisciplinesStage(discStageEl, discCanvasEl, palette)
       : null;
 
+  var growCtrl =
+    discStageEl && growCanvasEl
+      ? createGrowBlueprint(
+          discStageEl,
+          growCanvasEl,
+          function () {
+            return (
+              activeDiscipline === "grow" &&
+              isDesktopParticleCapable() &&
+              document.visibilityState !== "hidden"
+            );
+          },
+          function () {
+            setHidden(growFallbackEl, true);
+            if (discModeLabel) discModeLabel.textContent = "3D CAD BLUEPRINT";
+            fadeStageCanvas(discCanvasEl, false, function () {
+              if (activeDiscipline === "grow" && isDesktopParticleCapable() && discCtrl) {
+                discCtrl.stop();
+              }
+            });
+          },
+          function () {
+            if (discCtrl) discCtrl.stop();
+            syncDisciplineFallbacks(true);
+            if (discModeLabel) discModeLabel.textContent = "2D VECTOR STAGE";
+          }
+        )
+      : null;
+
   function syncDisciplineFallbacks(showFallback) {
     ["build", "train", "grow"].forEach(function (key) {
       var svg = document.getElementById("discipline-svg-" + key);
       if (!svg) return;
       setHidden(svg, !(showFallback && key === activeDiscipline));
     });
+
+    var showGrowFallback = showFallback && activeDiscipline === "grow";
+    setHidden(growFallbackEl, !showGrowFallback);
+    if (showGrowFallback && growFallbackEl && !growFallbackEl.hasAttribute("src")) {
+      var fallbackSrc = growFallbackEl.getAttribute("data-src");
+      if (fallbackSrc) growFallbackEl.setAttribute("src", fallbackSrc);
+    }
   }
 
   function isDesktopParticleCapable() {
@@ -405,25 +830,45 @@
 
     if (discCtrl) {
       if (active) {
-        syncDisciplineFallbacks(false);
-        discCtrl.start();
-        if (discModeLabel) discModeLabel.textContent = "3D MATH FIELD";
+        if (activeDiscipline === "grow" && growCtrl) {
+          discCtrl.pause();
+          if (growCtrl.isFailed()) {
+            syncDisciplineFallbacks(true);
+            if (discModeLabel) discModeLabel.textContent = "2D VECTOR STAGE";
+          } else {
+            syncDisciplineFallbacks(false);
+            growCtrl.start();
+            if (discModeLabel && growCanvasEl.hasAttribute("hidden")) {
+              discModeLabel.textContent = "F1 BLUEPRINT LOADING";
+            }
+          }
+        } else {
+          var crossfadeFromGrow = growCanvasEl && !growCanvasEl.hasAttribute("hidden");
+          if (growCtrl) growCtrl.stop();
+          syncDisciplineFallbacks(false);
+          discCtrl.start();
+          if (crossfadeFromGrow) {
+            fadeStageCanvas(discCanvasEl, true);
+          } else {
+            discCanvasEl.style.opacity = "1";
+            discCanvasEl.style.willChange = "auto";
+          }
+          if (discModeLabel) discModeLabel.textContent = "3D MATH FIELD";
+        }
       } else {
+        if (growCtrl) growCtrl.stop();
         discCtrl.stop();
-        syncDisciplineFallbacks(true);
-        if (discModeLabel) discModeLabel.textContent = "2D VECTOR STAGE";
+        var showFallback = !isDesktopParticleCapable();
+        syncDisciplineFallbacks(showFallback);
+        if (discModeLabel && showFallback) discModeLabel.textContent = "2D VECTOR STAGE";
       }
     }
   }
 
   function setDiscipline(key) {
     activeDiscipline = key;
-    if (discCtrl) discCtrl.setDiscipline(key);
-    if (!isDesktopParticleCapable()) {
-      syncDisciplineFallbacks(true);
-    } else {
-      syncDisciplineFallbacks(false);
-    }
+    if (discCtrl && key !== "grow") discCtrl.setDiscipline(key);
+    syncState();
   }
 
   if ("IntersectionObserver" in window) {
@@ -432,6 +877,7 @@
         entries.forEach(function (entry) {
           if (entry.target === discStageEl && discCtrl) {
             discCtrl.setInView(entry.isIntersecting);
+            if (growCtrl) growCtrl.setInView(entry.isIntersecting);
           }
         });
       },
@@ -444,6 +890,7 @@
     var ro = new ResizeObserver(function () {
       if (isDesktopParticleCapable()) {
         if (discCtrl) discCtrl.resize();
+        if (growCtrl) growCtrl.resize();
       } else {
         syncState();
       }
@@ -476,6 +923,7 @@
     isActive: isDesktopParticleCapable,
     destroy: function () {
       if (discCtrl) discCtrl.destroy();
+      if (growCtrl) growCtrl.destroy();
     }
   };
 })();

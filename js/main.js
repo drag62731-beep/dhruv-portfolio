@@ -687,6 +687,7 @@
     var tabs = document.querySelectorAll(".js-discipline-tab");
     var stageTag = document.getElementById("discipline-stage-tag");
     var stageFooter = document.getElementById("discipline-stage-footer");
+    var growFallback = document.getElementById("discipline-grow-fallback");
 
     var meta = {
       build: {
@@ -721,6 +722,14 @@
           var svg = document.getElementById("discipline-svg-" + btnKey);
           if (panel) panel.hidden = !isSelected;
           if (svg) setElHidden(svg, particlesActive || !isSelected);
+          if (btnKey === "grow" && growFallback) {
+            var showGrowFallback = isSelected && !particlesActive;
+            setElHidden(growFallback, !showGrowFallback);
+            if (showGrowFallback && !growFallback.hasAttribute("src")) {
+              var fallbackSrc = growFallback.getAttribute("data-src");
+              if (fallbackSrc) growFallback.setAttribute("src", fallbackSrc);
+            }
+          }
         });
 
         if (window.DhruvParticles && typeof window.DhruvParticles.setDiscipline === "function") {
