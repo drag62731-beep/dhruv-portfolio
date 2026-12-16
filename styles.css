@@ -1802,9 +1802,52 @@ body.modal-scroll-locked {
   display: inline-flex;
   align-items: center;
   min-height: var(--tap-min);
+  min-width: 0;
   font-size: var(--text-body);
   font-weight: var(--weight-semibold);
   text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.email-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.copy-email-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 5.25rem;
+  min-height: var(--tap-min);
+  padding-inline: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: var(--text-label);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.copy-email-button:hover {
+  color: var(--accent-amber-hover);
+}
+
+.hp-field {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
@@ -1901,6 +1944,30 @@ body.modal-scroll-locked {
   gap: var(--space-3);
 }
 
+.form-submit:disabled {
+  cursor: wait;
+  opacity: 0.82;
+}
+
+.form-submit.is-loading {
+  position: relative;
+}
+
+.form-submit.is-loading .btn-inner {
+  visibility: hidden;
+}
+
+.form-submit.is-loading::after {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--space-5);
+  content: attr(data-loading-label);
+  white-space: nowrap;
+}
+
 .banner-success {
   display: flex;
   align-items: flex-start;
@@ -1912,6 +1979,12 @@ body.modal-scroll-locked {
   color: var(--color-success);
   font-size: var(--text-small);
   font-weight: var(--weight-medium);
+}
+
+.banner-success.banner-status--fallback {
+  border-color: var(--color-warning-border);
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
 }
 
 /* Footer */

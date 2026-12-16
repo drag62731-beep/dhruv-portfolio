@@ -142,7 +142,7 @@
             <a href="#contact" class="btn btn-primary motion-group-a mobile-drawer-cta" data-motion-group="a" data-motion-label="Check Workflow Fit" data-motion-arrow="↗" data-roll-text data-roll-stagger="reverse" aria-label="Check Workflow Fit">Check Workflow Fit ↗</a>
             <div class="mobile-drawer-meta tabular-nums">
               <a href="https://wa.me/919166124064" class="drawer-contact-link" data-config-whatsapp>WhatsApp: +91 9166 124 064</a>
-              <a href="mailto:bha201542@gmail.com" class="drawer-contact-link" data-config-email>bha201542@gmail.com</a>
+              <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=bha201542%40gmail.com" class="drawer-contact-link" data-config-email target="_blank" rel="noopener noreferrer">bha201542@gmail.com</a>
             </div>
           </div>
         </aside>
@@ -661,19 +661,33 @@
                 </div>
                 <div class="channel-row">
                   <span class="channel-label">Email</span>
-                  <a
-                    href="mailto:bha201542@gmail.com"
-                    class="channel-link"
-                    data-config-email
-                  >
-                    bha201542@gmail.com
-                  </a>
+                  <div class="email-actions">
+                    <a
+                      href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=bha201542%40gmail.com"
+                      class="channel-link"
+                      data-config-email
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      bha201542@gmail.com
+                    </a>
+                    <button
+                      id="copy-email-button"
+                      type="button"
+                      class="copy-email-button"
+                      data-copy-email
+                      aria-label="Copy email address"
+                      aria-live="polite"
+                      aria-atomic="true"
+                    >Copy Email</button>
+                  </div>
                 </div>
               </div>
             </div>
 
             <div class="contact-form-card">
               <form id="workflow-fit-form" class="form-grid" novalidate>
+                <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field" />
                 <div class="form-grid-2">
                   <div class="field">
                     <label for="field-name" class="field-label">Name</label>
@@ -683,6 +697,7 @@
                       type="text"
                       class="input"
                       autocomplete="name"
+                      maxlength="120"
                       placeholder="Your name"
                       required
                     />
@@ -696,6 +711,7 @@
                       name="business"
                       type="text"
                       class="input"
+                      maxlength="160"
                       placeholder="e.g., Solar EPC, Clinic, Agency"
                       required
                     />
@@ -716,16 +732,18 @@
                   </div>
 
                   <div class="field">
-                    <label for="field-contact" class="field-label">Phone / Email</label>
+                    <label for="field-email" class="field-label">Email</label>
                     <input
-                      id="field-contact"
-                      name="contact"
-                      type="text"
+                      id="field-email"
+                      name="email"
+                      type="email"
                       class="input"
-                      placeholder="Phone or work email"
+                      autocomplete="email"
+                      maxlength="254"
+                      placeholder="Work email"
                       required
                     />
-                    <p id="error-contact" class="field-error" hidden></p>
+                    <p id="error-email" class="field-error" hidden></p>
                   </div>
                 </div>
 
@@ -736,13 +754,14 @@
                     name="bottleneck"
                     class="textarea"
                     placeholder="Describe the repetitive manual task slowing your team down today."
+                    maxlength="4000"
                     required
                   ></textarea>
                   <p id="error-bottleneck" class="field-error" hidden></p>
                 </div>
 
                 <div class="form-actions">
-                  <button type="submit" class="btn btn-primary motion-group-a" data-motion-group="a" data-motion-label="Request Workflow Review" data-motion-arrow="↗" data-roll-text data-roll-stagger="reverse" aria-label="Request Workflow Review">Request Workflow Review ↗</button>
+                  <button type="submit" class="btn btn-primary motion-group-a form-submit" data-form-submit data-loading-label="Sending brief..." data-motion-group="a" data-motion-label="Request Workflow Review" data-motion-arrow="↗" data-roll-text data-roll-stagger="reverse" aria-label="Request Workflow Review">Request Workflow Review ↗</button>
                 </div>
               </form>
 
@@ -763,10 +782,12 @@
                     </a>
                     <a
                       id="form-email-followup"
-                      href="mailto:bha201542@gmail.com"
+                      href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=bha201542%40gmail.com"
                       class="btn btn-ghost"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
-                      bha201542@gmail.com
+                      Open in Gmail
                     </a>
                   </div>
                 </div>
@@ -821,7 +842,7 @@
                 </a>
               </li>
               <li>
-                <a href="mailto:bha201542@gmail.com" class="footer-link" data-config-email>
+                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=bha201542%40gmail.com" class="footer-link" data-config-email target="_blank" rel="noopener noreferrer">
                   bha201542@gmail.com
                 </a>
               </li>

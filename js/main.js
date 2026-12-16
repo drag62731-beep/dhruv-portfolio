@@ -91,6 +91,24 @@
       .replace(/'/g, "&#39;");
   }
 
+  function gmailComposeUrl(email, subject, body) {
+    return (
+      "https://mail.google.com/mail/?view=cm&fs=1&to=" +
+      encodeURIComponent(email) +
+      "&su=" +
+      encodeURIComponent(subject || "Workflow review inquiry") +
+      "&body=" +
+      encodeURIComponent(body || "Hi Dhruv,\n\n")
+    );
+  }
+
+  function setGmailLink(link, email, subject, body) {
+    if (!link) return;
+    link.setAttribute("href", gmailComposeUrl(email, subject, body));
+    link.setAttribute("target", "_blank");
+    link.setAttribute("rel", "noopener noreferrer");
+  }
+
   function sanitizeDash(text) {
     return String(text || "").replace(/\u2014/g, ": ");
   }
@@ -871,9 +889,39 @@
     });
 
     document.querySelectorAll("[data-config-email]").forEach(function (el) {
-      el.setAttribute("href", "mailto:" + email);
+      setGmailLink(el, email);
       el.textContent = email;
     });
+
+    var copyEmailButton = document.getElementById("copy-email-button");
+    if (copyEmailButton) {
+      var copyTimer = 0;
+      copyEmailButton.addEventListener("click", function () {
+        if (!window.navigator.clipboard || !window.navigator.clipboard.writeText) {
+          copyEmailButton.textContent = "Select Email";
+          copyEmailButton.setAttribute("aria-label", "Clipboard unavailable; select the email address");
+          window.clearTimeout(copyTimer);
+          copyTimer = window.setTimeout(function () {
+            copyEmailButton.textContent = "Copy Email";
+            copyEmailButton.setAttribute("aria-label", "Copy email address");
+          }, 2000);
+          return;
+        }
+
+        window.navigator.clipboard.writeText(email).then(function () {
+          copyEmailButton.textContent = "Copied!";
+          copyEmailButton.setAttribute("aria-label", "Email address copied");
+          window.clearTimeout(copyTimer);
+          copyTimer = window.setTimeout(function () {
+            copyEmailButton.textContent = "Copy Email";
+            copyEmailButton.setAttribute("aria-label", "Copy email address");
+          }, 2000);
+        }).catch(function () {
+          copyEmailButton.textContent = "Copy Email";
+          copyEmailButton.setAttribute("aria-label", "Copy unavailable; select the email address");
+        });
+      });
+    }
 
     // 1-switch hide/show for #work and nav links
     var workSection = document.getElementById("work");
@@ -1132,6 +1180,7 @@
     var bannerText = document.getElementById("form-confirmation-text");
     var waFollowup = document.getElementById("form-whatsapp-followup");
     var emailFollowup = document.getElementById("form-email-followup");
+    var submitButton = form ? form.querySelector("[data-form-submit]") : null;
 
     if (!form) return;
 
@@ -1158,16 +1207,12 @@
         }
       },
       {
-        input: document.getElementById("field-contact"),
-        error: document.getElementById("error-contact"),
+        input: document.getElementById("field-email"),
+        error: document.getElementById("error-email"),
         validate: function (val) {
-          var clean = val.trim();
-          var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean);
-          var phoneDigits = clean.replace(/\D/g, "");
-          var phoneOk = phoneDigits.length >= 10 && phoneDigits.length <= 15;
-          return emailOk || phoneOk
+          return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim())
             ? ""
-            : "Please enter a valid email address or 10-digit phone number.";
+            : "Please enter a valid email address.";
         }
       },
       {
@@ -1206,7 +1251,7 @@
       });
     });
 
-    form.addEventListener("submit", function (event) {
+    form.addEventListener("submit", async function (event) {
       event.preventDefault();
       var firstInvalid = null;
 
@@ -1227,50 +1272,97 @@
       var nameVal = fields[0].input.value.trim();
       var bizVal = fields[1].input.value.trim();
       var sizeVal = fields[2].input.value.trim();
-      var contactVal = fields[3].input.value.trim();
+      var emailVal = fields[3].input.value.trim();
       var bottleneckVal = fields[4].input.value.trim();
-
+      var payload = {
+        name: nameVal,
+        email: emailVal,
+        business: bizVal,
+        team_size: sizeVal,
+        bottleneck: bottleneckVal,
+        website: form.elements.website ? form.elements.website.value : ""
+      };
       var waNum = (config && config.whatsapp_number) || "919166124064";
       var waDisplay = (config && config.whatsapp_display) || "+91 9166 124 064";
-      var waMessage =
-        "Workflow Review Request\n" +
-        "Name: " + nameVal + "\n" +
-        "Business: " + bizVal + "\n" +
-        "Team Size: " + sizeVal + "\n" +
-        "Contact: " + contactVal + "\n" +
-        "Bottleneck: " + bottleneckVal;
-      var emailSubject = "Workflow Review Request";
+      var email = (config && config.email) || "bha201542@gmail.com";
+      var briefFields = [
+        ["Name", payload.name],
+        ["Email", payload.email],
+        ["Business Type", payload.business],
+        ["Team Size", payload.team_size],
+        ["Biggest Manual Bottleneck", payload.bottleneck]
+      ];
+      var briefBody = "Workflow Fit Brief\n\n" + briefFields.map(function (entry) {
+        return entry[0] + ": " + entry[1];
+      }).join("\n\n");
+      var emailSubject = "Workflow Fit Brief: " + nameVal;
 
       if (waFollowup) {
         waFollowup.setAttribute(
           "href",
-          "https://wa.me/" + waNum + "?text=" + encodeURIComponent(waMessage)
+          "https://wa.me/" + waNum + "?text=" + encodeURIComponent(briefBody)
         );
         waFollowup.textContent = "Continue on WhatsApp (" + waDisplay + ")";
       }
       if (emailFollowup) {
-        var email = (config && config.email) || "bha201542@gmail.com";
-        emailFollowup.setAttribute(
-          "href",
-          "mailto:" + email +
-            "?subject=" + encodeURIComponent(emailSubject) +
-            "&body=" + encodeURIComponent(waMessage)
-        );
+        setGmailLink(emailFollowup, email, emailSubject, briefBody);
       }
 
-      if (bannerText) {
-        bannerText.textContent =
-          "Thank you, " +
-          nameVal +
-          ". Your workflow review for " +
-          bizVal +
-          " (" +
-          sizeVal +
-          " team) is ready. For the fastest response, continue directly via WhatsApp or email below.";
+      if (banner) {
+        banner.hidden = true;
+        banner.classList.remove("banner-status--fallback");
       }
 
-      if (banner) banner.hidden = false;
-      form.reset();
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.classList.add("is-loading");
+        submitButton.setAttribute("aria-label", "Sending brief...");
+      }
+      form.setAttribute("aria-busy", "true");
+
+      var succeeded = false;
+      try {
+        var response = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        var data = await response.json();
+        succeeded = Boolean(response.ok && data && data.ok);
+      } catch (error) {
+        succeeded = false;
+      }
+
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.classList.remove("is-loading");
+        submitButton.setAttribute("aria-label", "Request Workflow Review");
+      }
+      form.removeAttribute("aria-busy");
+
+      if (succeeded) {
+        if (bannerText) {
+          bannerText.textContent =
+            "Brief sent directly to Dhruv. For a faster reply, you can also send it on WhatsApp below.";
+        }
+        if (banner) {
+          banner.classList.remove("banner-status--fallback");
+          banner.hidden = false;
+        }
+        form.reset();
+        fields.forEach(function (item) {
+          setFieldError(item, "");
+        });
+      } else {
+        if (bannerText) {
+          bannerText.textContent =
+            "I couldn't send this directly right now. Please use Open in Gmail or WhatsApp below; your brief is prefilled.";
+        }
+        if (banner) {
+          banner.classList.add("banner-status--fallback");
+          banner.hidden = false;
+        }
+      }
     });
   }
 
