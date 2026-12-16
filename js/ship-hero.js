@@ -30,6 +30,8 @@ if (stage && slot && canvas && fallback) {
 
   let THREE = null;
   let GLTFLoader = null;
+  let DRACOLoader = null;
+  let dracoLoader = null;
   let renderer = null;
   let scene = null;
   let camera = null;
@@ -629,6 +631,7 @@ if (stage && slot && canvas && fallback) {
 
   function parseModelData(modelData, generation) {
     const loader = new GLTFLoader();
+    loader.setDRACOLoader(dracoLoader);
     const modelDirectory = new URL("./assets/models/", document.baseURI).href;
     loader.parse(
       modelData,
@@ -669,8 +672,9 @@ if (stage && slot && canvas && fallback) {
 
     Promise.all([
       import("three"),
-      import("three/addons/loaders/GLTFLoader.js")
-    ]).then(([threeModule, loaderModule]) => {
+      import("three/addons/loaders/GLTFLoader.js"),
+      import("three/addons/loaders/DRACOLoader.js")
+    ]).then(([threeModule, loaderModule, dracoModule]) => {
       if (generation !== loadGeneration) return;
       if (!isDeviceEligible()) {
         loading = false;
@@ -680,6 +684,9 @@ if (stage && slot && canvas && fallback) {
 
       THREE = threeModule;
       GLTFLoader = loaderModule.GLTFLoader;
+      DRACOLoader = dracoModule.DRACOLoader;
+      dracoLoader = new DRACOLoader();
+      dracoLoader.setDecoderPath("https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/libs/draco/");
       if (!renderer && !setupRenderer()) {
         loading = false;
         return;

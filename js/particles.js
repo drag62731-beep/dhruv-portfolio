@@ -404,6 +404,8 @@
   function createGrowBlueprint(stageEl, canvasEl, canShow, onReady, onError) {
     var THREE = null;
     var GLTFLoader = null;
+    var DRACOLoader = null;
+    var dracoLoader = null;
     var renderer = null;
     var scene = null;
     var camera = null;
@@ -646,11 +648,15 @@
 
       loadPromise = Promise.all([
         import("three"),
-        import("three/addons/loaders/GLTFLoader.js")
+        import("three/addons/loaders/GLTFLoader.js"),
+        import("three/addons/loaders/DRACOLoader.js")
       ]).then(function (modules) {
         if (!canShow()) return null;
         THREE = modules[0];
         GLTFLoader = modules[1].GLTFLoader;
+        DRACOLoader = modules[2].DRACOLoader;
+        dracoLoader = new DRACOLoader();
+        dracoLoader.setDecoderPath("https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/libs/draco/");
         renderer = new THREE.WebGLRenderer({
           canvas: canvasEl,
           antialias: true,
@@ -672,6 +678,7 @@
         if (!buffer) return null;
         modelBuffer = buffer;
         var loader = new GLTFLoader();
+        loader.setDRACOLoader(dracoLoader);
         var modelDirectory = new URL("./assets/models/", document.baseURI).href;
         return new Promise(function (resolve, reject) {
           loader.parse(
