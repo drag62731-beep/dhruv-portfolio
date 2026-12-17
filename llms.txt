@@ -1,0 +1,21 @@
+# Dhruv
+
+> Long-term automation and web partner. Dhruv builds custom websites and verified AI workflow harnesses around real business workflows, trains teams, and supports data-driven growth.
+
+Live website: https://dhruv-portfolio-chi-ten.vercel.app/
+
+## Core services
+
+- **Build:** Custom web development and workflow-specific AI automation.
+- **Train:** Team onboarding and practical workflow training.
+- **Grow:** Use business operations data to find bottlenecks and opportunities.
+
+## Technical prototypes
+
+- *SuryaGrid: 15/15 Verified AI Lead Qualifier Harness* — a prototype evaluated against 15 verification scenarios.
+- *Live Solar Owner Dashboard* — a prototype operational interface for solar business owners.
+
+## Contact
+
+- Email: [bha201542@gmail.com](mailto:bha201542@gmail.com)
+- WhatsApp: [+91 9166 124 064](https://wa.me/919166124064)

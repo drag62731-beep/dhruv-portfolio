@@ -76,6 +76,25 @@ a {
   box-shadow: var(--focus-ring-shadow);
 }
 
+.skip-link {
+  position: fixed;
+  z-index: calc(var(--z-modal) + 1);
+  top: var(--space-3);
+  left: var(--space-3);
+  transform: translateY(calc(-100% - var(--space-3)));
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sharp);
+  background-color: var(--bg-dark);
+  color: var(--ink-on-dark);
+  box-shadow: var(--shadow-elevated);
+  text-decoration: none;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
 /* Layout Primitives & Overflow Guards */
 .container {
   width: 100%;
@@ -224,7 +243,7 @@ a {
   padding-inline: var(--space-5) var(--space-6);
 }
 
-@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 768px) and (any-hover: hover) and (any-pointer: fine) {
   .btn-primary:hover {
     background-color: var(--bg-dark-elevated);
   }
@@ -374,7 +393,7 @@ html:not([data-motion="on"]) .roll-stack {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .roll-stack {
+  html:not([data-motion="on"]) .roll-stack {
     transition: none !important;
     transform: translateY(0%);
   }
@@ -457,7 +476,7 @@ html:not([data-motion="on"]) .roll-stack {
   border-radius: var(--radius-xs);
 }
 
-@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 768px) and (any-hover: hover) and (any-pointer: fine) {
   .nav-link:hover {
     color: var(--ink-primary);
     background-color: var(--bg-surface);
@@ -489,7 +508,7 @@ html:not([data-motion="on"]) .roll-stack {
   cursor: pointer;
 }
 
-@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 768px) and (any-hover: hover) and (any-pointer: fine) {
   .menu-toggle-btn:hover {
     border-color: var(--ink-primary);
   }
@@ -598,7 +617,7 @@ body.modal-scroll-locked {
   transform: translateY(0);
 }
 
-@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 768px) and (any-hover: hover) and (any-pointer: fine) {
   .mobile-drawer-link:hover {
     background-color: var(--bg-page);
     color: var(--accent-amber-hover);
@@ -637,7 +656,7 @@ body.modal-scroll-locked {
   text-decoration: none;
 }
 
-@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 768px) and (any-hover: hover) and (any-pointer: fine) {
   .drawer-contact-link:hover {
     color: var(--accent-amber-hover);
   }
@@ -1059,7 +1078,7 @@ body.modal-scroll-locked {
   border-top-color: var(--border-hairline);
 }
 
-@media (min-width: 768px) and (pointer: fine) {
+@media (min-width: 768px) and (any-pointer: fine) {
   .hero-ship-stage .dot-stage-slot--hero {
     aspect-ratio: 6 / 5;
   }
@@ -1445,7 +1464,7 @@ body.modal-scroll-locked {
 
 }
 
-@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 768px) and (any-hover: hover) and (any-pointer: fine) {
   .process-card[data-pos="left"]:hover,
   .process-card[data-pos="right"]:hover {
     opacity: 0.78;
@@ -1850,7 +1869,7 @@ body.modal-scroll-locked {
   border: 0;
 }
 
-@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 768px) and (any-hover: hover) and (any-pointer: fine) {
   .channel-link:hover {
     color: var(--accent-amber-hover);
   }
@@ -2041,7 +2060,7 @@ body.modal-scroll-locked {
   }
 }
 
-@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 768px) and (any-hover: hover) and (any-pointer: fine) {
   .footer-link:hover {
     color: var(--accent-amber-footer-hover);
   }
@@ -2069,7 +2088,7 @@ body.modal-scroll-locked {
   display: none;
 }
 
-@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 768px) and (any-pointer: fine) {
   html[data-ship-eligible="true"] .motion-pill-desktop {
     position: fixed;
     right: 24px;
@@ -2113,7 +2132,7 @@ body.modal-scroll-locked {
   }
 }
 
-@media (hover: hover) and (pointer: fine) and (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+@media (any-hover: hover) and (any-pointer: fine) and (min-width: 768px) {
   html[data-motion="on"] .motion-group-a {
     position: relative;
     overflow: hidden;
@@ -2331,7 +2350,7 @@ body.modal-scroll-locked {
   display: none;
 }
 
-@media (max-width: 767px), (pointer: coarse) {
+@media (max-width: 767px), (not (any-pointer: fine)) {
   .roll-glyph--clone {
     display: none;
   }
@@ -2359,7 +2378,7 @@ html[data-motion="off"] .stage-footer-label--2d {
 }
 
 @media (max-width: 767px) and (prefers-reduced-motion: no-preference),
-  (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  (not (any-pointer: fine)) and (prefers-reduced-motion: no-preference) {
   .btn-primary,
   .btn-secondary,
   .discipline-tab,
@@ -2404,7 +2423,7 @@ html[data-motion="off"] .stage-footer-label--2d {
   }
 }
 
-@media (max-width: 767px), (pointer: coarse) {
+@media (max-width: 767px), (not (any-pointer: fine)) {
   html[data-mobile-reveals="on"] .mobile-reveal:not(.is-revealed) {
     opacity: 0;
     transform: translateY(12px);

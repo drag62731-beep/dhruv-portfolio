@@ -7,9 +7,7 @@ const modeLabel = document.getElementById("hero-stage-mode-label");
 if (stage && slot && canvas && fallback) {
   const root = document.documentElement;
   const desktopQuery = window.matchMedia("(min-width: 768px)");
-  const coarseQuery = window.matchMedia("(pointer: coarse)");
-  const finePointerQuery = window.matchMedia("(pointer: fine)");
-  const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const finePointerQuery = window.matchMedia("(any-pointer: fine)");
 
   // Tweak SHIP_YAW or SIDE_VIEW_OFFSET if the broadside faces the wrong way.
   const SHIP_YAW = 0.24;
@@ -91,8 +89,7 @@ if (stage && slot && canvas && fallback) {
   function isViewportPointerEligible() {
     return (
       desktopQuery.matches &&
-      finePointerQuery.matches &&
-      !coarseQuery.matches
+      finePointerQuery.matches
     );
   }
 
@@ -130,10 +127,7 @@ if (stage && slot && canvas && fallback) {
   }
 
   function canAnimate() {
-    return (
-      document.documentElement.getAttribute("data-motion") === "on" &&
-      !reducedMotionQuery.matches
-    );
+    return document.documentElement.getAttribute("data-motion") === "on";
   }
 
   function canRender() {
@@ -771,7 +765,7 @@ if (stage && slot && canvas && fallback) {
     attributeFilter: ["data-motion"]
   });
 
-  [desktopQuery, coarseQuery, finePointerQuery, reducedMotionQuery].forEach((query) => {
+  [desktopQuery, finePointerQuery].forEach((query) => {
     if (typeof query.addEventListener === "function") {
       query.addEventListener("change", syncDeviceState);
     } else if (typeof query.addListener === "function") {

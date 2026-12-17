@@ -198,7 +198,7 @@
       if (!label) return;
 
       var originalText = label.textContent;
-      if (!element.hasAttribute("aria-label")) element.setAttribute("aria-label", originalText);
+      element.setAttribute("aria-label", originalText.trim());
       label.setAttribute("aria-hidden", "true");
 
       var characters = Array.from(originalText);
@@ -221,15 +221,18 @@
 
         var stack = document.createElement("span");
         stack.className = "roll-stack";
+        stack.setAttribute("aria-hidden", "true");
         stack.style.setProperty("--i", String(index));
         stack.style.setProperty("--ri", String(total - 1 - index));
 
         var glyph = document.createElement("span");
         glyph.className = "roll-glyph";
+        glyph.setAttribute("aria-hidden", "true");
         glyph.textContent = character;
 
         var clone = document.createElement("span");
         clone.className = "roll-glyph roll-glyph--clone";
+        clone.setAttribute("aria-hidden", "true");
         clone.textContent = character;
 
         stack.append(glyph, clone);
@@ -245,9 +248,7 @@
     return (
       document.documentElement.getAttribute("data-motion") === "on" &&
       window.matchMedia("(min-width: 768px)").matches &&
-      window.matchMedia("(pointer: fine)").matches &&
-      !window.matchMedia("(pointer: coarse)").matches &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      window.matchMedia("(any-pointer: fine)").matches
     );
   }
 
@@ -258,7 +259,7 @@
     gsap.registerPlugin(window.ScrollTrigger);
     motionMedia = gsap.matchMedia();
     motionMedia.add(
-      "(min-width: 768px) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+      "(min-width: 768px) and (any-pointer: fine)",
       function () {
         if (!motionCanRun()) return;
 
@@ -527,7 +528,7 @@
   function syncMobileScrollReveals() {
     var mobileViewport =
       window.matchMedia("(max-width: 767px)").matches ||
-      window.matchMedia("(pointer: coarse)").matches;
+      !window.matchMedia("(any-pointer: fine)").matches;
     var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (!mobileViewport || reducedMotion || !("IntersectionObserver" in window)) {
@@ -1374,10 +1375,10 @@
     var label = document.getElementById("motion-pill-label");
     var STORAGE_KEY = "dhruv_motion_pref";
     var desktopQuery = window.matchMedia("(min-width: 768px)");
-    var finePointerQuery = window.matchMedia("(pointer: fine)");
-    var coarsePointerQuery = window.matchMedia("(pointer: coarse)");
+    var finePointerQuery = window.matchMedia("(any-pointer: fine)");
     var desktopDefaultQuery = window.matchMedia("(min-width: 1024px)");
     var reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var userMotionOverride = false;
 
     function readPref() {
       try {
@@ -1399,15 +1400,16 @@
       return (
         desktopQuery.matches &&
         finePointerQuery.matches &&
-        !coarsePointerQuery.matches &&
-        !reducedMotionQuery.matches &&
         document.documentElement.getAttribute("data-ship-eligible") === "true"
       );
     }
 
     function applyMotionState() {
       var pref = readPref();
-      var active = canRunMotion() && (pref === "on" || (pref !== "off" && desktopDefaultQuery.matches));
+      var shouldDefaultToMotion =
+        !reducedMotionQuery.matches &&
+        (pref === "on" || (pref !== "off" && desktopDefaultQuery.matches));
+      var active = canRunMotion() && (userMotionOverride ? pref === "on" : shouldDefaultToMotion);
       document.documentElement.setAttribute("data-motion", active ? "on" : "off");
       if (pill) pill.setAttribute("aria-pressed", String(active));
       if (label) label.textContent = active ? "MOTION ON" : "MOTION OFF";
@@ -1426,12 +1428,13 @@
         }
         var current = document.documentElement.getAttribute("data-motion") === "on";
         var next = !current;
+        userMotionOverride = true;
         writePref(next ? "on" : "off");
         applyMotionState();
       });
     }
 
-    [desktopQuery, finePointerQuery, coarsePointerQuery, desktopDefaultQuery, reducedMotionQuery].forEach(
+    [desktopQuery, finePointerQuery, desktopDefaultQuery, reducedMotionQuery].forEach(
       function (query) {
         if (typeof query.addEventListener === "function") {
           query.addEventListener("change", applyMotionState);

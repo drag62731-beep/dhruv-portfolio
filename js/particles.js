@@ -1,6 +1,6 @@
 /* ==========================================================================
    js/particles.js: Stage 2 Math Fields + Grow F1 CAD Blueprint
-   Zero hardcoded #hex literals (reads tokens.css + calibrated RGB tones).
+   Zero hardcoded color literals (reads color tokens from tokens.css).
    Stage 2 (#disciplines-dot-stage): 3,000 micro-dots (0.8-1.4px) render the
      Build wave grid and Train ripple bowl; Grow uses a hidden-line F1 model.
    ========================================================================== */
@@ -59,30 +59,46 @@
     canvasFadeTimers.set(canvas, timer);
   }
 
-  function parseCssColorToRgb(value, fallbackRgb) {
+  function parseCssColorChannels(value) {
     var v = (value || "").trim();
-    if (/^#[0-9a-fA-F]{6}$/.test(v)) {
+    var match = v.match(/^#([0-9a-fA-F]{6})$/);
+    if (match) {
+      var hex = match[1];
       return [
-        parseInt(v.slice(1, 3), 16),
-        parseInt(v.slice(3, 5), 16),
-        parseInt(v.slice(5, 7), 16)
+        parseInt(hex.slice(0, 2), 16),
+        parseInt(hex.slice(2, 4), 16),
+        parseInt(hex.slice(4, 6), 16)
       ];
     }
-    var m = v.match(/rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
-    if (m) {
-      return [Number(m[1]), Number(m[2]), Number(m[3])];
-    }
-    return fallbackRgb;
+    return null;
+  }
+
+  function canvasColor(channels, alpha) {
+    return (
+      "color(srgb " +
+      (channels[0] / 255).toFixed(4) +
+      " " +
+      (channels[1] / 255).toFixed(4) +
+      " " +
+      (channels[2] / 255).toFixed(4) +
+      " / " +
+      alpha +
+      ")"
+    );
   }
 
   function getPalette() {
     var cs = getComputedStyle(document.documentElement);
-    return {
-      amberDeep: parseCssColorToRgb(cs.getPropertyValue("--accent-amber"), [200, 100, 40]),
-      amberBright: parseCssColorToRgb(cs.getPropertyValue("--accent-gold"), [226, 152, 85]),
-      cream: parseCssColorToRgb(cs.getPropertyValue("--bg-page"), [245, 239, 230]),
-      stone: parseCssColorToRgb(cs.getPropertyValue("--dot-grid-light"), [212, 199, 182])
+    var palette = {
+      amberDeep: parseCssColorChannels(cs.getPropertyValue("--accent-amber")),
+      amberBright: parseCssColorChannels(cs.getPropertyValue("--accent-gold")),
+      cream: parseCssColorChannels(cs.getPropertyValue("--bg-page")),
+      stone: parseCssColorChannels(cs.getPropertyValue("--dot-grid-light"))
     };
+    if (Object.keys(palette).some(function (key) { return !palette[key]; })) {
+      throw new Error("Particle stage color tokens are missing or invalid.");
+    }
+    return palette;
   }
 
   function drawCursorSunlightGlow(ctx, mouse, width, height, palette) {
@@ -91,13 +107,13 @@
     var grad = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, glowR);
     grad.addColorStop(
       0,
-      "rgba(" + palette.amberBright[0] + "," + palette.amberBright[1] + "," + palette.amberBright[2] + ",0.18)"
+      canvasColor(palette.amberBright, 0.18)
     );
     grad.addColorStop(
       0.45,
-      "rgba(" + palette.amberDeep[0] + "," + palette.amberDeep[1] + "," + palette.amberDeep[2] + ",0.07)"
+      canvasColor(palette.amberDeep, 0.07)
     );
-    grad.addColorStop(1, "rgba(0,0,0,0)");
+    grad.addColorStop(1, canvasColor(palette.amberDeep, 0));
     ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.arc(mouse.x, mouse.y, glowR, 0, Math.PI * 2);
@@ -326,16 +342,10 @@
         var dotR = Math.max(0.8, Math.min(1.4, p.baseR * (0.72 + persp * 0.42)));
         var depthAlpha = Math.max(0.24, Math.min(0.95, 0.28 + (persp - 0.56) * 1.45 + influence * 0.2));
 
-        ctx.fillStyle =
-          "rgba(" +
-          Math.round(p.cr) +
-          "," +
-          Math.round(p.cg) +
-          "," +
-          Math.round(p.cb) +
-          "," +
-          depthAlpha.toFixed(3) +
-          ")";
+        ctx.fillStyle = canvasColor(
+          [Math.round(p.cr), Math.round(p.cg), Math.round(p.cb)],
+          depthAlpha.toFixed(3)
+        );
         ctx.beginPath();
         ctx.arc(sxBase + p.ox, syBase + p.oy, dotR, 0, Math.PI * 2);
         ctx.fill();
@@ -824,12 +834,10 @@
 
   function isDesktopParticleCapable() {
     var splitScreenOrDesktop = window.matchMedia("(min-width: 768px)").matches;
-    var fine = window.matchMedia("(pointer: fine)").matches;
-    var coarse = window.matchMedia("(pointer: coarse)").matches;
-    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var fine = window.matchMedia("(any-pointer: fine)").matches;
     var shipEligible = document.documentElement.getAttribute("data-ship-eligible") === "true";
     var motionAttr = document.documentElement.getAttribute("data-motion") === "on";
-    return splitScreenOrDesktop && fine && !coarse && !reduced && shipEligible && motionAttr;
+    return splitScreenOrDesktop && fine && shipEligible && motionAttr;
   }
 
   function syncState() {
@@ -910,9 +918,7 @@
 
   [
     "(min-width: 768px)",
-    "(pointer: fine)",
-    "(pointer: coarse)",
-    "(prefers-reduced-motion: reduce)"
+    "(any-pointer: fine)"
   ].forEach(function (query) {
     var mediaQuery = window.matchMedia(query);
     if (typeof mediaQuery.addEventListener === "function") {

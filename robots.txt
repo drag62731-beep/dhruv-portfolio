@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dhruv-portfolio-chi-ten.vercel.app/sitemap.xml

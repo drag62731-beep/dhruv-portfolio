@@ -2,7 +2,7 @@
 
 **Active Workspace:** `C:\Users\lenovo\Desktop\dhruv-portfolio`  
 **Stack:** Plain HTML, CSS, Vanilla JS (Static Layout First)  
-**Last Updated:** 2026-12-16
+**Last Updated:** 2026-12-17
 **Current Phase:** Phase 3 in progress — Motion, PNG fallback, Pass 1 rolling text, and Pass 2 Group A/B controls implemented; live browser visual QA is still pending
 
 ---
@@ -52,6 +52,10 @@
 
 ## Phase 5: Final QA, Performance & Launch
 - [ ] Audit typography loading (`display=swap`), Open Graph previews, and asset optimization
+- [x] Production polish v1.1: canonical URL, Open Graph/Twitter cards, Person JSON-LD, crawler files, and accessible skip/rolling text treatment
+- [x] Resize/compress the social preview to exact 1200×630 as `assets/og-preview.jpg` (170,487 bytes; 166.5 KiB, JPEG quality 96; original PNG was 892,858 bytes)
+- [x] Update desktop eligibility to `(min-width: 768px) and (any-pointer: fine)`; reduced-motion preference defaults MOTION OFF while leaving the desktop toggle available for explicit opt-in
+- [x] Confirm phone/coarse-only capability stays outside all Three.js/Draco/GLB fetch gates; 375px headless Chrome netlog showed no 3D requests
 - [x] Compress `assets/models/f1_car.glb` and `assets/models/the_black_pearl.glb` for eligible desktop loading
 - [ ] Run final `375px` / `768px` / `1440px` responsive & zero-slop review
 - [ ] Deploy and confirm live links (`WhatsApp +91 9166 124 064`, `bha201542@gmail.com`)
@@ -59,6 +63,7 @@
 ---
 
 ## Hot-Swap Handoff Notes
+- **Production polish v1.1 (2026-12-17):** Modified `index.html`, `design-system.html`, `styles.css`, `js/main.js`, `js/ship-hero.js`, `js/particles.js`, and this file; added `robots.txt`, `sitemap.xml`, `llms.txt`, and `assets/og-preview.jpg`. The source preview existed at 2400×1260 (892,858 bytes / 872.0 KiB) and was replaced with a 1200×630 JPEG at quality 96 (170,487 bytes / 166.5 KiB); `og:image` and `twitter:image` use the saved `.jpg` filename. Added canonical, OG/Twitter metadata, Person JSON-LD, crawler discovery files, a first-focusable skip link, and explicit hidden semantics/name handling for rolling glyphs. The design-system swatch text now demonstrates `var(...)` token references instead of literal hex strings. Desktop motion and 3D eligibility now use width ≥768px plus `any-pointer: fine`, including mixed-pointer Windows laptops. Reduced-motion desktops default to MOTION OFF and keep the pill available; a current-session click explicitly opts into motion. Phones and devices without a fine pointer remain outside the dynamic Three.js/Draco/GLB load path. Checks: all three edited JS files pass `node --check`; `git diff --check`, JSON-LD/XML parsing, and the code color scan pass. A 375px headless Chrome network log contained no Three.js, GLTF, Draco, or GLB requests. **Next action:** deploy, then check a live social-card fetch/cache in WhatsApp and X. No user choices are pending.
 - **Current implementation:** Stage 1 uses the local GLB on eligible fine-pointer desktop and the transparent PNG at narrow/coarse/unsupported states. Stage 2 keeps Build and Train particle fields and their SVGs; Grow uses the cached local F1 GLB blueprint on eligible desktop and hydrates `assets/f1-blueprint-fallback.png` only when its 2D fallback is shown. `tokens.css`, page grids, and copy remain unchanged.
 - **Motion lifecycle:** `js/main.js` gates GSAP reveals and the custom cursor through the shared `data-motion` switch, fine pointer, `768px` breakpoint, and reduced-motion query. Scroll reveals live inside `gsap.matchMedia()` and `gsap.context()`; OFF and ineligible states call `ctx.revert()`. GSAP 3.15 and ScrollTrigger 3.15 load from jsDelivr without a build pipeline.
 - **Button/accessibility details:** Motion controls get visual text and arrow spans at bootstrap with `aria-label` on each control and `aria-hidden` on decorative spans/clones. The Pass 1 roll engine splits only marked text labels into masked original/clone glyphs, preserves spaces, and is idempotent across motion toggles. Generated `View Architecture` buttons receive the dual-arrow Group B structure after prototype rendering. Existing `aria-pressed` state on Build/Train/Grow remains intact.
