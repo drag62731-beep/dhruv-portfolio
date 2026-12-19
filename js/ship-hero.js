@@ -521,7 +521,7 @@ if (stage && slot && canvas && fallback) {
   }
 
   function updatePointerTracking() {
-    const shouldAttach = isDeviceEligible() && !reducedMotionQuery.matches;
+    const shouldAttach = isDeviceEligible() && canAnimate();
     if (shouldAttach === pointerTrackingAttached) return;
 
     if (shouldAttach) {
@@ -759,7 +759,10 @@ if (stage && slot && canvas && fallback) {
   }
 
   document.addEventListener("visibilitychange", syncMotionState);
-  const motionObserver = new MutationObserver(syncMotionState);
+  const motionObserver = new MutationObserver(() => {
+    updatePointerTracking();
+    syncMotionState();
+  });
   motionObserver.observe(document.documentElement, {
     attributes: true,
     attributeFilter: ["data-motion"]

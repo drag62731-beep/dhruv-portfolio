@@ -2,7 +2,7 @@
 
 **Active Workspace:** `C:\Users\lenovo\Desktop\dhruv-portfolio`  
 **Stack:** Plain HTML, CSS, Vanilla JS (Static Layout First)  
-**Last Updated:** 2026-12-17
+**Last Updated:** 2026-12-19
 **Current Phase:** Phase 3 in progress — Motion, PNG fallback, Pass 1 rolling text, and Pass 2 Group A/B controls implemented; live browser visual QA is still pending
 
 ---
@@ -63,6 +63,7 @@
 ---
 
 ## Hot-Swap Handoff Notes
+- **Ship startup fix (2026-12-19):** Modified `js/ship-hero.js` and this file. Pointer tracking now follows the existing `canAnimate()` motion state and refreshes when `data-motion` changes. This removes the stale `reducedMotionQuery` reference while preserving explicit motion opt-in. A 1280×800 headless Chrome run reported WebGL available, ship status `loaded`, a visible canvas, and zero console or uncaught page errors. A scope scan found no unresolved identifiers in the repository JavaScript files. No layout, copy, or colors changed. No user choices are pending.
 - **Production polish v1.1 (2026-12-17):** Modified `index.html`, `design-system.html`, `styles.css`, `js/main.js`, `js/ship-hero.js`, `js/particles.js`, and this file; added `robots.txt`, `sitemap.xml`, `llms.txt`, and `assets/og-preview.jpg`. The source preview existed at 2400×1260 (892,858 bytes / 872.0 KiB) and was replaced with a 1200×630 JPEG at quality 96 (170,487 bytes / 166.5 KiB); `og:image` and `twitter:image` use the saved `.jpg` filename. Added canonical, OG/Twitter metadata, Person JSON-LD, crawler discovery files, a first-focusable skip link, and explicit hidden semantics/name handling for rolling glyphs. The design-system swatch text now demonstrates `var(...)` token references instead of literal hex strings. Desktop motion and 3D eligibility now use width ≥768px plus `any-pointer: fine`, including mixed-pointer Windows laptops. Reduced-motion desktops default to MOTION OFF and keep the pill available; a current-session click explicitly opts into motion. Phones and devices without a fine pointer remain outside the dynamic Three.js/Draco/GLB load path. Checks: all three edited JS files pass `node --check`; `git diff --check`, JSON-LD/XML parsing, and the code color scan pass. A 375px headless Chrome network log contained no Three.js, GLTF, Draco, or GLB requests. **Next action:** deploy, then check a live social-card fetch/cache in WhatsApp and X. No user choices are pending.
 - **Current implementation:** Stage 1 uses the local GLB on eligible fine-pointer desktop and the transparent PNG at narrow/coarse/unsupported states. Stage 2 keeps Build and Train particle fields and their SVGs; Grow uses the cached local F1 GLB blueprint on eligible desktop and hydrates `assets/f1-blueprint-fallback.png` only when its 2D fallback is shown. `tokens.css`, page grids, and copy remain unchanged.
 - **Motion lifecycle:** `js/main.js` gates GSAP reveals and the custom cursor through the shared `data-motion` switch, fine pointer, `768px` breakpoint, and reduced-motion query. Scroll reveals live inside `gsap.matchMedia()` and `gsap.context()`; OFF and ineligible states call `ctx.revert()`. GSAP 3.15 and ScrollTrigger 3.15 load from jsDelivr without a build pipeline.
